@@ -54,6 +54,20 @@ three.js 的三维毛毡偶渲染器（路线 D），没有改演员和导演的
 
 它仍然是时间的纯函数。没写 `acting: 2` 的旧演出逐帧不变，由 `tests/golden-acting1.json` 的指纹守着（`tools/golden.mjs`）。
 
+## 1.6 表演层 3（`"acting": 3`）
+
+| 部分 | 在哪里 | 做什么 |
+|---|---|---|
+| 真口型 | `director/visemes.js`（由 `tools/visemes.py` 从配音词典导出）、`acting3.js` 的 `articulate` | 3765 个汉字的声母/韵母口型类别；双唇音字头闭嘴，复韵母有两个嘴形，字和字之间不回到全闭 |
+| 接话和速度 | `replyGap`、`tempoAt`、`speechPlan` 的 `patter` | 空当 = 反应快慢 × 语气 ÷ 速度²；语速只跟着小幅变（合成语音加速有上限） |
+| 身体对话 | `interplay`、`midThought` | 写在独立的附加轨 `leanB / twistB / rollB / pitchB / fxB` 上，叠加在剧本动作之上，不会互相打断 |
+| 走位 | `clearLine`、`formation`、动词 `press` | 让出对话线、队形、步步紧逼 |
+| 分镜 | `coverage`（`camera.js` 调用）、`shaken` | 对白拍自动正反打；震镜头是镜头轨外面的一层，仍是 t 的纯函数 |
+| 个人步态、坐姿 | `persona.js` 的 `walk`、`seat`、`brow` | 乘在步态参数上，不影响落脚点，所以不滑步 |
+| 配音提示 | `tools/events.mjs` 的 `delivery` → `voice.py` | 重音加响、情绪移调、机器人腔。旧演出不带新字段，声音不过期 |
+
+用 acting 1、2 的十一段演出有逐帧指纹（`tests/golden-acting1.json`），升级引擎不会动到它们。
+
 ## 2. 导演（`director/`）
 
 `compile.js` 把脚本变成时间轨。它做的事分四层：

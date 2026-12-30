@@ -43,11 +43,12 @@ function tableGoods(ctx, P) { // 果盘、糖盒（靠左后，给道具留出�
   const y = 0.42, z = 0.2; const q = P([0.78, y, z]), s = q[2]; ctx.fillStyle = '#e9e2d2'; ctx.beginPath(); ctx.ellipse(q[0], q[1] - 0.02 * s, 0.12 * s, 0.03 * s, 0, 0, TAU); ctx.fill();
   for (const [dx, dy] of [[-0.06, 0.05], [0, 0.05], [0.06, 0.05], [-0.03, 0.105], [0.03, 0.105], [0, 0.155]]) { const cx = q[0] + dx * s, cy = q[1] - dy * s; ctx.fillStyle = '#ee8c2a'; ctx.beginPath(); ctx.arc(cx, cy, 0.036 * s, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,225,160,0.5)'; ctx.beginPath(); ctx.arc(cx - 0.012 * s, cy - 0.012 * s, 0.012 * s, 0, TAU); ctx.fill(); ctx.fillStyle = '#4d8a3f'; ctx.fillRect(cx - 0.004 * s, cy - 0.04 * s, 0.012 * s, 0.01 * s); } }
 
+export { quad, text, lantern, RED, GOLD, GOLD2 }; // 过年的装饰件，别的布景也用（spring_platform）
 const lit = (env) => env.lightK ?? 1;
 export default {
   ...base, id: 'spring_home', name: '除夕夜的客厅',
   desc: '过年的小客厅，除夕夜，灯亮着。和 living_room 是同一间屋子（同样的家具、站位和灯光规则），布置成过年的样子：大福字、窗花、灯笼、彩旗、对联、果盘。左侧入户门（从 off_left 经 door 进来），右侧是里屋和厨房（从 off_right 进来）。窗外可以放烟花（cue: fireworks，触发后一直放到结束）。站人最宽敞的是沙发左边的空地（x -2.4..0.3），四个人排开没问题；茶几和沙发在右半边。',
-  marks: { ...base.marks, off_right: [5.7, 0.4] },
+  formAt: [-0.55, 0.5], marks: { ...base.marks, off_right: [5.7, 0.4] },
   cues: { ...base.cues, fireworks: '窗外放烟花（一朵接一朵，直到演出结束）' },
   surfaces: { ...base.surfaces, table: { y: 0.42, pos: [1.22, 0.34] } },
   looks: { ...base.looks, fu: [1.12, 1.72, ZB], fireworks: [-0.72, 1.8, ZB] },

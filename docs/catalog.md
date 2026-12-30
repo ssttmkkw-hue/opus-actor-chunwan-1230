@@ -66,6 +66,18 @@
 - 门洞 portals（exit 的 to：走进去并淡出）：`front_door`——入户门（出门去玄关）
 - 灯光：env.lightK 即室内灯亮度：0 = 关灯（冷蓝月光从窗来，演员是带冷色轮廓的剪影但脸可读），1 = 开灯（吊灯 + 落地灯的暖黄光）。剧本顶层 "light": 0 设初值；用 {"light": 0|1, "dur": 0.15} 开关灯。
 
+### `spring_platform` 过年的冬夜小站
+
+下雪的小镇火车站台，年三十的夜。和 platform_night 是同一个车站（同样的站位、长椅和列车规则），挂着“欢迎回家过年”的红横幅和灯笼。下车出站的人从 off_right 进来，镇上来接站的人从 off_left 进来。站牌“雾溪”在左后方。
+
+- 活动范围：x -3.4..3，z -1.7..1（x 向右，z 朝观众；单位米）
+- 站位标记 marks：`center`[0,-0.1]、`left`[-1.5,-0.15]、`right`[1.7,-0.2]、`far_left`[-2.8,-0.2]、`far_right`[2.8,-0.1]、`off_left`[-4.5,-0.18]、`off_right`[4.7,-0.1]、`front`[0.2,0.75]、`back`[0.3,-1.5]、`bench`[0.72,-0.44]、`bench_left`[0.2,-0.44]、`bench_right`[1.05,-0.44]、`lamp`[1.5,-0.55]、`sign`[-2.6,-1]、`edge`[0.2,0.95]、`door`[-1.25,-1.75]
+- 可坐 seats：`bench`（座位点：`bench`、`bench_left`、`bench_right`）
+- 台面 surfaces（put_down 的 on / 道具初始 on）：`bench`、`ground`
+- 可注视的景物 looks：`sky`、`tracks`、`far_left`、`far_right`、`clock`、`train`、`banner`、`fireworks`、`sign`
+- 舞台提示 cues：`train`——背景轨道上一列火车自右向左进站，约 9 秒停稳，之后车门打开，暖光洒在站台上；`train_leave`——（列车停稳后）车门关闭，列车向左驶离，约 9 秒出画；`fireworks`——远处镇子上空放烟花（一朵接一朵，直到演出结束）
+- 门洞 portals（exit 的 to：走进去并淡出）：`train_door`——停稳的列车车门（上车）
+
 ## 角色造型 look
 
 - `xiaoman` 小满：二十岁上下的女孩：米色大衣、红围巾、短发
@@ -81,15 +93,15 @@
 
 ## 道具 type
 
-`envelope`信封、`ticket`车票、`redpack`红包、`dumplings`饺子、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
+`envelope`信封、`ticket`车票、`redpack`红包、`dumplings`饺子、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`placard`接站牌、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
 
 ## 动作 act
 
-`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`robot`、`tear`、`sweat`、`release`、`hug`
+`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`press`、`robot`、`tear`、`sweat`、`release`、`hug`
 
 ## 手势 gesture.name
 
-`nod`、`shake`、`tilt`、`sigh`、`deep_breath`、`shrug`、`bow`、`wave`、`point`、`point_self`、`rub_hands`、`breathe_on_hands`、`scratch_head`、`hand_on_chest`、`cover_mouth`、`wipe_eye`、`facepalm`、`think`、`clench`、`shiver`、`laugh`、`chuckle`、`startle`、`lean_in`、`lean_back`、`peek`、`look_around`、`check_watch`、`cross_arms`、`hands_on_hips`、`hands_behind`、`hands_in_pockets`、`relax`、`hang_head`、`straighten`、`slump`、`puff_chest`、`clap`、`jump`、`cheer`、`stomp`、`beckon`、`stop_hand`、`hide_face`、`clutch`、`hug_self`、`fidget`、`crouch`、`rise`、`yawn`、`stretch`、`drink`、`eat`、`sneeze`、`raise`、`lower`、`swing`、`cover_head`、`duck`、`peek_over`、`pop_up`、`demand`、`listen`、`cup_fist`、`double_take`、`slow_burn`、`deadpan`、`weak_knees`、`chest_thump`、`open_pocket`、`rub_belly`、`smooth_apron`、`hand_on_hip_beat`、`hands_folded`、`nod_slow`、`bounce`、`swing_arms`、`tuck_hair`、`push_glasses`、`freeze`、`tremble`
+`nod`、`shake`、`tilt`、`sigh`、`deep_breath`、`shrug`、`bow`、`wave`、`point`、`point_self`、`rub_hands`、`breathe_on_hands`、`scratch_head`、`hand_on_chest`、`cover_mouth`、`wipe_eye`、`facepalm`、`think`、`clench`、`shiver`、`laugh`、`chuckle`、`startle`、`lean_in`、`lean_back`、`peek`、`look_around`、`check_watch`、`cross_arms`、`hands_on_hips`、`hands_behind`、`hands_in_pockets`、`relax`、`hang_head`、`straighten`、`slump`、`puff_chest`、`clap`、`jump`、`cheer`、`stomp`、`beckon`、`stop_hand`、`hide_face`、`clutch`、`hug_self`、`fidget`、`crouch`、`rise`、`yawn`、`stretch`、`drink`、`eat`、`sneeze`、`raise`、`lower`、`swing`、`cover_head`、`duck`、`peek_over`、`pop_up`、`demand`、`listen`、`cup_fist`、`double_take`、`slow_burn`、`deadpan`、`weak_knees`、`chest_thump`、`open_pocket`、`big_take`、`hold_laugh`、`gulp`、`eye_roll`、`smile_drop`、`clear_throat`、`mic_up`、`cover_top`、`count_fingers`、`rub_belly`、`smooth_apron`、`hand_on_hip_beat`、`hands_folded`、`nod_slow`、`bounce`、`swing_arms`、`tuck_hair`、`push_glasses`、`freeze`、`tremble`
 
 ## 情绪 emo
 

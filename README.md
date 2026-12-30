@@ -21,10 +21,12 @@ npm run serve
 
 ## 节目单
 
-**春晚小品（2026-12-30 起，表演层 2，进展见 [`docs/progress.md`](docs/progress.md)）**
+**春晚小品（2026-12-30 起，进展见 [`docs/progress.md`](docs/progress.md)）**
 
 | 剧目 | 类型 | 布景 | 时长 | 剧本来源 | 成片 |
 |---|---|---|---|---|---|
+| **接站** | 小品 · 三人 · 租男友回家、认错人 | 过年的冬夜小站 | 228.2 s | Claude Opus（开发期） | [视频](docs/media/video/gala-station.mp4) · [联系表](docs/media/sheets/gala-station.jpg) |
+| **家庭新闻发布会** | 小品 · 四人 · 亲戚盘问、八岁的发言人 | 除夕夜的客厅 | 213.5 s | Claude Opus（开发期） | [视频](docs/media/video/gala-press.mp4) · [联系表](docs/media/sheets/gala-press.jpg) |
 | **厚红包** | 小品 · 四人 · 推让红包、私房钱 | 除夕夜的客厅 | 155.9 s | Claude Opus（开发期） | [视频](docs/media/video/gala-redpack.mp4) · [联系表](docs/media/sheets/gala-redpack.jpg) |
 | **机器人回家过年** | 小品 · 三人 · 真人假扮机器人 | 除夕夜的客厅 | 189.6 s | Claude Opus（开发期） | [视频](docs/media/video/gala-robot.mp4) · [联系表](docs/media/sheets/gala-robot.jpg) |
 
@@ -48,7 +50,7 @@ npm run serve
 |---|---|
 | **真实的在线模型调用** | `node tools/generate.mjs new --id x --story "…" --provider anthropic`。代码写好了，但**没有实际跑过**：开发环境里没有密钥，也没有得到使用付费接口的授权。节目单里没有任何一段属于这一类，播放器也不在播放时调用任何模型 |
 | **开发期生成的数据** | 五个 `shows/gen-*.json`。开发期间由独立的模型实例生成：它们只拿到格式文档、资源目录、一段故事和检查器的文字反馈，看不到画面和引擎代码。脚本**原样保存，没有人工修改**，每个文件里的 `origin` 字段记录了模型档位、轮数和原始故事；逐轮反馈在 `shows/gen/*.log.json` |
-| **人工编写的脚本 / 本地规则** | 两个春晚小品（`gala-*`，由 Claude Opus 在开发期写成，并看着画面反复修改，不是一次生成）；四个原有剧本（`two-tickets`、`umbrella`、`surprise`、`casket`）；以及全部"表演"本身——走位、够不够得着、听的人的反应、镜头——都是本地的确定性规则，不是模型实时生成的 |
+| **人工编写的脚本 / 本地规则** | 四个春晚小品（`gala-*`，由 Claude Opus 在开发期写成，并看着画面反复修改，不是一次生成）；四个原有剧本（`two-tickets`、`umbrella`、`surprise`、`casket`）；以及全部"表演"本身——走位、够不够得着、听的人的反应、镜头——都是本地的确定性规则，不是模型实时生成的 |
 
 播放器里每段演出都带着来源标记，不会把后两类显示成"实时 AI"。详见 `shows/gen/README.md`。
 
@@ -67,7 +69,7 @@ npm run serve
   大、中、小三档模型都写出了能演的版本，差别在戏的密度而不是能不能跑。
 - **戏剧上的要求是被"规则"保证的，而不是被某一出戏的手工调整保证的。** 不说话的人在听、在看、在让位；
   递东西时手真的碰到；走路不滑步、不穿人、不进家具；镜头不切头、不让一个人挡住另一个人的脸。
-  这些都有数值质检盯着（`tools/qa.mjs`），九段演出全部零问题。
+  这些都有数值质检盯着（`tools/qa.mjs`），十三段演出全部零问题。
 - **关掉声音和字幕也能看懂**关键段落（上图）。
 
 **还没有成立的部分**
@@ -95,7 +97,7 @@ npm run serve
 | 5 | 剧本与表演指令格式 | `docs/script-format.md`、自动生成的资源目录 `docs/catalog.md` |
 | 6 | 技术路线比较报告 | `docs/route-comparison.md`；三条候选路线的样片和笔记在 `research/`；路线 D 在 `render3d/NOTES.md` |
 | 7 | 截图、代表帧、视频 | `docs/media/`：`video/`（成片）、`sheets/`（联系表）、`iterations/`（改前改后）、`routes/`、`route-d/`、`cast/`、`sets/` |
-| 8 | 自动化测试与性能结果 | `npm test`（37 项）；`npm run qa`；`docs/perf.md` |
+| 8 | 自动化测试与性能结果 | `npm test`（47 项）；`npm run qa`；`docs/perf.md` |
 | 9 | 已解决与未解决的问题 | `docs/iteration-log.md`（逐轮记录 + 未解决清单）；下文摘要 |
 | 10 | 后续发展方向 | 下文 |
 
@@ -113,8 +115,8 @@ npm run serve
 ## 质检
 
 - **数值质检** `tools/qa.mjs`：把编译好的演出按 30 fps 走一遍，量位置瞬移、手速、头部跳动、脚滑、道具跳变和离手、演员重叠、
-  出界、走进家具、镜头切头、脸被挡、台词重叠。每一项都来自一次真实的看图返工。九段演出全部零问题。
-- **自动测试** `npm test`：27 项——每段演出的编译/质检/"同一时刻渲染两次结果一致"，加上历次缺陷的回归测试。
+  出界、走进家具、镜头切头、脸被挡、台词重叠。每一项都来自一次真实的看图返工。十三段演出全部零问题。
+- **自动测试** `npm test`：47 项——每段演出的编译/质检/"同一时刻渲染两次结果一致"，加上历次缺陷的回归测试。
 - **看图迭代**：七轮，逐轮的"看到什么 → 改成什么规则 → 结果 → 没解决的"在 `docs/iteration-log.md`。
 - **性能** `docs/perf.md`：开发机没有 GPU。软件光栅化下全分辨率单帧中位 85–161 ms（6–12 fps）；播放器会按帧耗时自动降内部分辨率，
   实测按下播放键后是 10–19 fps，演出时间基本不被拖慢（10 秒里走 9.1–10 秒）。也就是说**在没有 GPU 的机器上能看但不流畅**；
@@ -160,7 +162,7 @@ npm run serve
 index.html  main.js        播放器
 engine/                    演员（通道轨、步态、IK、视线、表情）、渲染、道具、角色造型
 director/                  导演编译器、动词库与手势、镜头
-sets/                      四个布景
+sets/                      六个布景（两个是过年的换装版）
 shows/                     剧本（语义数据）；gen/ 是模型生成实验的原始记录
 audio/                     离线声音管线和产物
 tools/                     质检、生成循环、抓帧、导出、性能、资源目录

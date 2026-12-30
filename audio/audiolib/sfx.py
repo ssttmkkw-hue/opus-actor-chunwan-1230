@@ -12,7 +12,7 @@ GAINS = {
     'step': -19, 'cloth': -24, 'paper': -23, 'breath': -23, 'sigh': -20, 'whistle': -19, 'rub': -25,
     'laugh': -20, 'clap': -15, 'sip': -24, 'thud': -13, 'tap': -20, 'lift': -19, 'whoosh': -21,
     'creak': -22, 'stomp': -13, 'click': -24, 'door': -17, 'thunder': -11, 'sneeze': -16,
-    'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20,
+    'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20, 'cough': -20,
 }
 
 
@@ -348,6 +348,17 @@ def sneeze(rng, ev, voice=None):
     return dsp.fade(_norm(x), 0.01, 0.04)
 
 
+def cough(rng, ev, voice=None):
+    """清嗓子的一声“咳”：声门一爆 + 短促的共振气流，尾巴带一点嗓音。"""
+    s = _vt(voice)
+    n = _n(0.2)
+    t = _t(n)
+    f = 150 * s ** 3 * (1.15 - 0.9 * t / 0.2 * 0.4)
+    glot = sum(np.sin(h * 2 * math.pi * np.cumsum(f) / SR) / h for h in range(1, 12))
+    x = _formants(dsp.noise(n, rng) * 1.4 + glot * 0.5 * np.exp(-t / 0.07), [700 * s, 1350 * s, 2700 * s], [3, 4, 4], [1, 0.7, 0.35])
+    return dsp.fade(_norm(x * dsp.env_ahd(n, 0.004, 0.03, 0.05)), 0.001, 0.04)
+
+
 # ---------- 小品现场 ----------
 def _crowd(rng, n, k, voices):
     """一片人在笑：几十个人各自的“哈哈哈”，起笑时间、音高、节奏都不同，叠成一片。"""
@@ -458,7 +469,7 @@ def firework(rng, ev):
 
 SIMPLE = {'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
           'whoosh': whoosh, 'creak': creak}
-VOCAL = {'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
+VOCAL = {'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
 
 
 def build(ev, profile, chars, ctx, warn):

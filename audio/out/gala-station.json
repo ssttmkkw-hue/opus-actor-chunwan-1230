@@ -1,0 +1,3367 @@
+{
+ "id": "gala-station",
+ "title": "接站",
+ "dur": 228.248,
+ "set": "spring_platform",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 16:44:10",
+ "events_hash": "15ea81184cd81883",
+ "stems": {
+  "ambience": {
+   "lufs": -34.45,
+   "peak_db": -16.2,
+   "rms_db": -35.04,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -33.9,
+   "peak_db": -13.37,
+   "rms_db": -40.93,
+   "dc": 8e-05
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -25.9,
+   "peak_db": -10.66,
+   "rms_db": -39.02,
+   "dc": 0.0
+  },
+  "voice": {
+   "lufs": -15.85,
+   "peak_db": -3.07,
+   "rms_db": -21.43,
+   "dc": 3e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/gala-station.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-call-light",
+    "t0": 10.69,
+    "t1": 21.51,
+    "key": "G",
+    "mode": "major",
+    "tempo": 100.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-caught-warm",
+    "t0": 182.73,
+    "t1": 196.91,
+    "key": "G",
+    "mode": "major",
+    "tempo": 100.0,
+    "bars": 4,
+    "notes": 25,
+    "tonic": 67
+   },
+   {
+    "id": "auto-coda",
+    "t0": 221.25,
+    "t1": 228.25,
+    "key": "G",
+    "mode": "major",
+    "tempo": 100.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 48,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "wind",
+   "gain_db": -35
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "step": 1,
+   "audience": 15,
+   "cloth": 7,
+   "paper": 2,
+   "thud": 2,
+   "tap": 3,
+   "stomp": 1,
+   "breath": 1,
+   "cough": 4,
+   "beep": 1,
+   "sigh": 1,
+   "lift": 1,
+   "firework": 1,
+   "applause": 1
+  },
+  "skipped": {},
+  "steps": 88,
+  "surface": "snow",
+  "from_cues": []
+ },
+ "cues": [
+  {
+   "type": "sfx",
+   "cue": "fireworks",
+   "t0": 215.499
+  }
+ ],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "alan": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_003",
+    "pitch": -0.5,
+    "gender": "female",
+    "age": "adult"
+   },
+   "laozhou": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_011",
+    "pitch": -1.5,
+    "gender": "male",
+    "age": "old"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "师傅让我来接他闺女。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "师傅让我来接他闺女",
+      "t0": 3.5,
+      "slot": 2.25,
+      "natural": 1.975,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.957,
+      "final": 2.155,
+      "overrun": -0.095,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "师傅让我来接他闺女",
+       "paraformer": "师傅让我来接他闺女"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "师傅让我来接他闺女",
+     "paraformer": "师傅让我来接他闺女"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "长啥样？没说。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "长啥样",
+      "t0": 6.66,
+      "slot": 0.75,
+      "natural": 0.765,
+      "strategy": "carrier",
+      "tts_speed": 1.05,
+      "stretch": 1.02,
+      "final": 0.75,
+      "overrun": 0.0,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "长啥样",
+       "paraformer": "长啥样"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "没说",
+      "t0": 7.75,
+      "slot": 0.5,
+      "natural": 0.54,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.08,
+      "final": 0.5,
+      "overrun": 0.0,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "没说",
+       "paraformer": "没说"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "整啥样没说",
+     "paraformer": "长啥样没说"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "喂？举牌子的那个，是吧？",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "喂",
+      "t0": 12.917,
+      "slot": 0.316,
+      "natural": 0.475,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.04,
+      "final": 0.365,
+      "overrun": 0.049,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "喂",
+       "paraformer": "喂"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0125
+     },
+     {
+      "text": "举牌子的那个",
+      "t0": 13.551,
+      "slot": 1.316,
+      "natural": 1.425,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 0.92,
+      "final": 1.245,
+      "overrun": -0.071,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "举牌子的那个",
+       "paraformer": "举牌子的那个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "是吧",
+      "t0": 15.054,
+      "slot": 0.439,
+      "natural": 0.575,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 0.445,
+      "overrun": 0.006,
+      "speedup_total": 1.31,
+      "heard": {
+       "sensevoice": "是吧",
+       "paraformer": "是吧"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0275
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "喂举牌子的那个是吧",
+     "paraformer": "喂举牌子的那个是吧"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "好了，看见了。",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "好了",
+      "t0": 15.931,
+      "slot": 0.439,
+      "natural": 0.58,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.031,
+      "final": 0.45,
+      "overrun": 0.011,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "好了",
+       "paraformer": "好了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0175
+     },
+     {
+      "text": "看见了",
+      "t0": 16.557,
+      "slot": 0.658,
+      "natural": 0.805,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.136,
+      "final": 0.625,
+      "overrun": -0.033,
+      "speedup_total": 1.29,
+      "heard": {
+       "sensevoice": "看见了",
+       "paraformer": "看见了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "好了看见了",
+     "paraformer": "好了看见了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "您好，我是来接——",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "您好",
+      "t0": 21.308,
+      "slot": 0.473,
+      "natural": 0.565,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.258,
+      "final": 0.48,
+      "overrun": 0.007,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "您好",
+       "paraformer": "您好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "我是来接",
+      "t0": 21.949,
+      "slot": 1.336,
+      "natural": 0.995,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.999,
+      "final": 1.075,
+      "overrun": -0.261,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我是来杰",
+       "paraformer": "我是来接"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "您好我是来杰",
+     "paraformer": "您好我是来接"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "接我的，我知道。",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "接我的",
+      "t0": 23.065,
+      "slot": 0.658,
+      "natural": 0.715,
+      "strategy": "carrier",
+      "tts_speed": 1.2,
+      "stretch": 1.144,
+      "final": 0.67,
+      "overrun": 0.012,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "接我的",
+       "paraformer": "接我到"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "我知道",
+      "t0": 23.876,
+      "slot": 0.658,
+      "natural": 0.81,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.296,
+      "final": 0.61,
+      "overrun": -0.048,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "我知道",
+       "paraformer": "我知道"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "接我的我知道",
+     "paraformer": "接我的我知道"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "您怎么知道？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "您怎么知道",
+      "t0": 25.114,
+      "slot": 1.139,
+      "natural": 1.095,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.014,
+      "final": 1.135,
+      "overrun": -0.004,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "您怎么知道",
+       "paraformer": "您怎么知道"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "您怎么知道",
+     "paraformer": "您怎么知道"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "钱都付了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "钱都付了",
+      "t0": 26.738,
+      "slot": 0.877,
+      "natural": 1.1,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 0.969,
+      "final": 0.88,
+      "overrun": 0.003,
+      "speedup_total": 1.25,
+      "heard": {
+       "sensevoice": "钱都付了",
+       "paraformer": "钱都付了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "钱都付了",
+     "paraformer": "钱都付了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "师傅还给钱了？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "师傅还给钱了",
+      "t0": 28.439,
+      "slot": 1.316,
+      "natural": 1.485,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.128,
+      "final": 1.32,
+      "overrun": 0.004,
+      "speedup_total": 1.13,
+      "heard": {
+       "sensevoice": "师父还给钱了",
+       "paraformer": "师傅还给钱了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "师父还给钱了",
+     "paraformer": "师傅还给钱了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "照片上，比你精神。",
+    "tone": "cold",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "照片上",
+      "t0": 33.832,
+      "slot": 0.759,
+      "natural": 0.86,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.111,
+      "final": 0.76,
+      "overrun": 0.001,
+      "speedup_total": 1.11,
+      "heard": {
+       "sensevoice": "照片上",
+       "paraformer": "照片上"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "比你精神",
+      "t0": 34.792,
+      "slot": 1.013,
+      "natural": 1.035,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 1.03,
+      "overrun": 0.017,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "比你精神",
+       "paraformer": "比你精神"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "照片上比拟精神",
+     "paraformer": "照片上比你精神"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "还有照片？",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "还有照片",
+      "t0": 36.267,
+      "slot": 1.087,
+      "natural": 1.055,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.985,
+      "final": 1.14,
+      "overrun": 0.053,
+      "speedup_total": 0.93,
+      "heard": {
+       "sensevoice": "还有照片",
+       "paraformer": "还有照片"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "还有照片",
+     "paraformer": "还有照片"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "行吧，凑合过年。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "行吧",
+      "t0": 39.556,
+      "slot": 0.481,
+      "natural": 0.605,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 0.998,
+      "final": 0.47,
+      "overrun": -0.011,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "平板",
+       "paraformer": "平板"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "凑合过年",
+      "t0": 40.233,
+      "slot": 0.962,
+      "natural": 1.13,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 0.977,
+      "final": 0.965,
+      "overrun": 0.003,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "凑合过年",
+       "paraformer": "凑合过年"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "行吧凑合过年",
+     "paraformer": "行吧凑合过年"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "听好。从现在起，你是我男朋友。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "听好",
+      "t0": 43.478,
+      "slot": 0.481,
+      "natural": 0.57,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 1.112,
+      "final": 0.485,
+      "overrun": 0.004,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "听好",
+       "paraformer": "听好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "从现在起",
+      "t0": 44.292,
+      "slot": 0.962,
+      "natural": 1.185,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 1.065,
+      "final": 0.96,
+      "overrun": -0.002,
+      "speedup_total": 1.23,
+      "heard": {
+       "sensevoice": "从现在起",
+       "paraformer": "从现在起"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "你是我男朋友",
+      "t0": 45.45,
+      "slot": 1.442,
+      "natural": 1.675,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 0.94,
+      "final": 1.44,
+      "overrun": -0.002,
+      "speedup_total": 1.16,
+      "heard": {
+       "sensevoice": "你是我男朋友",
+       "paraformer": "你是我男朋友"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "听好从现在起你是我男朋友",
+     "paraformer": "听好从现在起你是我男朋友"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "啊？！",
+    "tone": "shout",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "啊",
+      "t0": 48.616,
+      "slot": 0.36,
+      "natural": 0.41,
+      "strategy": "vowel-synth",
+      "tts_speed": 1.15,
+      "stretch": 1.0,
+      "final": 0.41,
+      "overrun": 0.05,
+      "speedup_total": 1.0,
+      "heard": {
+       "sensevoice": "啊",
+       "paraformer": "啊"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "啊",
+     "paraformer": "啊"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "谈了三年了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "谈了三年了",
+      "t0": 51.916,
+      "slot": 1.201,
+      "natural": 1.295,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.974,
+      "final": 1.2,
+      "overrun": -0.001,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "谈了三年了",
+       "paraformer": "谈了三年了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "谈了三年了",
+     "paraformer": "谈了三年了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "我才站了三分钟！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我才站了三分钟",
+      "t0": 54.083,
+      "slot": 1.75,
+      "natural": 1.58,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.004,
+      "final": 1.72,
+      "overrun": -0.03,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我才站了三分钟",
+       "paraformer": "我才站了三分钟"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我才站了三分钟",
+     "paraformer": "我才站了三分钟"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "你叫大卫，海归，做金融，有房有车，会做饭，爱干净，不打呼，还孝顺。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "你叫大卫",
+      "t0": 58.383,
+      "slot": 0.949,
+      "natural": 1.095,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 0.92,
+      "final": 0.93,
+      "overrun": -0.019,
+      "speedup_total": 1.18,
+      "heard": {
+       "sensevoice": "你叫大卫",
+       "paraformer": "你较大卫"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "海归",
+      "t0": 59.391,
+      "slot": 0.462,
+      "natural": 0.255,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.169,
+      "final": 0.46,
+      "overrun": -0.002,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "海贵",
+       "paraformer": "海龟"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.035
+     },
+     {
+      "text": "做金融",
+      "t0": 59.912,
+      "slot": 0.679,
+      "natural": 0.85,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.075,
+      "final": 0.68,
+      "overrun": 0.001,
+      "speedup_total": 1.25,
+      "heard": {
+       "sensevoice": "做兼容",
+       "paraformer": "做兼容"
+      },
+      "cer": 0.667,
+      "pcer": 0.333,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "有房有车",
+      "t0": 60.65,
+      "slot": 0.88,
+      "natural": 1.05,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.091,
+      "final": 0.88,
+      "overrun": -0.0,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "有房有车",
+       "paraformer": "有房有车"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     },
+     {
+      "text": "会做饭",
+      "t0": 61.589,
+      "slot": 0.642,
+      "natural": 0.845,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.054,
+      "final": 0.65,
+      "overrun": 0.008,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "会做饭",
+       "paraformer": "会做饭"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.02
+     },
+     {
+      "text": "爱干净",
+      "t0": 62.29,
+      "slot": 0.628,
+      "natural": 0.795,
+      "strategy": "carrier",
+      "tts_speed": 1.2,
+      "stretch": 1.075,
+      "final": 0.61,
+      "overrun": -0.018,
+      "speedup_total": 1.27,
+      "heard": {
+       "sensevoice": "爱干净",
+       "paraformer": "爱干净"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "不打呼",
+      "t0": 62.976,
+      "slot": 0.614,
+      "natural": 0.775,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.083,
+      "final": 0.615,
+      "overrun": 0.001,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "不打呼",
+       "paraformer": "不打呼"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "还孝顺",
+      "t0": 63.648,
+      "slot": 0.6,
+      "natural": 0.89,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.147,
+      "final": 0.685,
+      "overrun": 0.085,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "还孝顺",
+       "paraformer": "排孝顺"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "你叫大卫海贵做金融有房有车会做饭爱干净不打呼还孝顺",
+     "paraformer": "以较大为害贵做兼容有防有车会做饭爱干净不打呼还孝顺"
+    },
+    "line_cer": 0.04,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "那……我自己，还剩点啥？",
+    "tone": "hesitant",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "那",
+      "t0": 64.818,
+      "slot": 0.424,
+      "natural": 0.48,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.92,
+      "final": 0.4,
+      "overrun": -0.024,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "那我",
+       "paraformer": "那我"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "我自己",
+      "t0": 65.893,
+      "slot": 0.882,
+      "natural": 0.8,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.006,
+      "final": 0.875,
+      "overrun": -0.007,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我自己",
+       "paraformer": "我自己"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "还剩点啥",
+      "t0": 66.992,
+      "slot": 1.176,
+      "natural": 1.12,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.006,
+      "final": 1.215,
+      "overrun": 0.039,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "还剩点啥",
+       "paraformer": "还剩点啥"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那我我自己还剩点啥",
+     "paraformer": "那我我自己还剩点啥"
+    },
+    "line_cer": 0.125,
+    "line_pcer": 0.125
+   },
+   {
+    "who": "alan",
+    "text": "剩个人。",
+    "tone": "cold",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "剩个人",
+      "t0": 69.237,
+      "slot": 0.759,
+      "natural": 0.975,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.259,
+      "final": 0.77,
+      "overrun": 0.011,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "剩个人",
+       "paraformer": "剩个人"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "剩个人",
+     "paraformer": "剩个人"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "来，我演我爸。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "来",
+      "t0": 73.562,
+      "slot": 0.341,
+      "natural": 0.375,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.012,
+      "final": 0.345,
+      "overrun": 0.004,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "来",
+       "paraformer": ""
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "我演我爸",
+      "t0": 74.089,
+      "slot": 0.946,
+      "natural": 1.05,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.92,
+      "final": 0.94,
+      "overrun": -0.006,
+      "speedup_total": 1.11,
+      "heard": {
+       "sensevoice": "我演我爸",
+       "paraformer": "我演我爸"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "来我演我爸",
+     "paraformer": "来我演我爸"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "小伙子，干什么的？",
+    "tone": "cold",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "小伙子",
+      "t0": 75.471,
+      "slot": 0.702,
+      "natural": 0.875,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.222,
+      "final": 0.72,
+      "overrun": 0.018,
+      "speedup_total": 1.22,
+      "heard": {
+       "sensevoice": "小伙子",
+       "paraformer": "小伙子"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "干什么的",
+      "t0": 76.331,
+      "slot": 0.936,
+      "natural": 0.825,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.9,
+      "overrun": -0.036,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "干什么的",
+       "paraformer": "干什么的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "小伙子干什么的",
+     "paraformer": "小伙子干什么的"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "修火车的。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "修火车的",
+      "t0": 77.854,
+      "slot": 0.912,
+      "natural": 1.065,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 1.02,
+      "final": 0.905,
+      "overrun": -0.007,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "修火车的",
+       "paraformer": "修火车的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "修火车的",
+     "paraformer": "修火车的"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "金融！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "金融",
+      "t0": 79.04,
+      "slot": 0.439,
+      "natural": 0.62,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 0.475,
+      "overrun": 0.036,
+      "speedup_total": 1.32,
+      "heard": {
+       "sensevoice": "金融",
+       "paraformer": "金融"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "金融",
+     "paraformer": "金融"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "修……金融的。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "修",
+      "t0": 80.267,
+      "slot": 0.316,
+      "natural": 0.35,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.108,
+      "final": 0.32,
+      "overrun": 0.004,
+      "speedup_total": 1.11,
+      "heard": {
+       "sensevoice": "就",
+       "paraformer": "就"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "金融的",
+      "t0": 80.98,
+      "slot": 0.657,
+      "natural": 0.7,
+      "strategy": "carrier",
+      "tts_speed": 1.1,
+      "stretch": 1.065,
+      "final": 0.66,
+      "overrun": 0.003,
+      "speedup_total": 1.07,
+      "heard": {
+       "sensevoice": "金融的",
+       "paraformer": "金融的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "就金融的",
+     "paraformer": "就金融的"
+    },
+    "line_cer": 0.25,
+    "line_pcer": 0.25
+   },
+   {
+    "who": "alan",
+    "text": "在哪儿认识的？",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "在哪儿认识的",
+      "t0": 83.414,
+      "slot": 1.316,
+      "natural": 1.435,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 0.988,
+      "final": 1.25,
+      "overrun": -0.066,
+      "speedup_total": 1.15,
+      "heard": {
+       "sensevoice": "在哪儿认识的",
+       "paraformer": "在哪儿认识的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "在哪儿认识的",
+     "paraformer": "在哪儿认识的"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "牌子底下。",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "牌子底下",
+      "t0": 85.146,
+      "slot": 0.878,
+      "natural": 1.085,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.006,
+      "final": 0.845,
+      "overrun": -0.033,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "牌子底下",
+       "paraformer": "牌子底下"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "牌子底下",
+     "paraformer": "牌子底下"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "图书馆！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "图书馆",
+      "t0": 86.409,
+      "slot": 0.658,
+      "natural": 0.85,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.17,
+      "final": 0.66,
+      "overrun": 0.002,
+      "speedup_total": 1.29,
+      "heard": {
+       "sensevoice": "图书馆",
+       "paraformer": "图书馆"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "图书馆",
+     "paraformer": "图书馆"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "图书馆的，牌子底下。",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "图书馆的",
+      "t0": 87.737,
+      "slot": 0.878,
+      "natural": 0.855,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.025,
+      "final": 0.83,
+      "overrun": -0.048,
+      "speedup_total": 1.03,
+      "heard": {
+       "sensevoice": "图书馆的",
+       "paraformer": "图书馆的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "牌子底下",
+      "t0": 88.732,
+      "slot": 0.877,
+      "natural": 0.825,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 0.99,
+      "final": 0.83,
+      "overrun": -0.047,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "牌子底下",
+       "paraformer": "牌子底下"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "图书馆的牌子底下",
+     "paraformer": "图书馆的牌子底下"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "那你，喜欢我什么？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "那你",
+      "t0": 91.658,
+      "slot": 0.481,
+      "natural": 0.565,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 0.998,
+      "final": 0.48,
+      "overrun": -0.001,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "那你",
+       "paraformer": "那你"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     },
+     {
+      "text": "喜欢我什么",
+      "t0": 92.335,
+      "slot": 1.202,
+      "natural": 1.335,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 0.92,
+      "final": 1.16,
+      "overrun": -0.042,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "喜欢我什么",
+       "paraformer": "喜欢我什么"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那你喜欢我什么",
+     "paraformer": "那你喜欢我什么"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "你自己手都冻红了，还先给我掸雪。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "你自己手都冻红了",
+      "t0": 94.99,
+      "slot": 2.174,
+      "natural": 1.75,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.949,
+      "final": 1.9,
+      "overrun": -0.274,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "你自己手都冻红了",
+       "paraformer": "你自己手都冻红了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "还先给我掸雪",
+      "t0": 97.373,
+      "slot": 1.63,
+      "natural": 1.51,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.987,
+      "final": 1.635,
+      "overrun": 0.005,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "还先给我胆血",
+       "paraformer": "还先给我胆血"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "你自己手都冻红了还先给我胆血",
+     "paraformer": "你自己手都冻红了还先给我胆血"
+    },
+    "line_cer": 0.143,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "这句，留着。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "这句",
+      "t0": 102.878,
+      "slot": 0.522,
+      "natural": 0.595,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.976,
+      "final": 0.555,
+      "overrun": 0.033,
+      "speedup_total": 1.09,
+      "heard": {
+       "sensevoice": "这句",
+       "paraformer": "这剧"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0175
+     },
+     {
+      "text": "留着",
+      "t0": 103.605,
+      "slot": 0.522,
+      "natural": 0.625,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.14,
+      "final": 0.55,
+      "overrun": 0.028,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "留着",
+       "paraformer": "留着"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "这句留着",
+     "paraformer": "这句留着"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "姐姐，堵车了，赶不上了，退您一半钱……大卫。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "姐姐",
+      "t0": 108.675,
+      "slot": 0.48,
+      "natural": 0.605,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.125,
+      "final": 0.485,
+      "overrun": 0.005,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "节姐",
+       "paraformer": "节节"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "堵车了",
+      "t0": 109.352,
+      "slot": 0.721,
+      "natural": 0.76,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.006,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.05,
+      "heard": {
+       "sensevoice": "堵车了",
+       "paraformer": "堵车了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "赶不上了",
+      "t0": 110.269,
+      "slot": 0.961,
+      "natural": 0.845,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 0.905,
+      "overrun": -0.056,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "赶不上了",
+       "paraformer": "赶不上了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "退您一半钱",
+      "t0": 111.427,
+      "slot": 1.201,
+      "natural": 1.3,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.082,
+      "final": 1.205,
+      "overrun": 0.004,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "退您一半钱",
+       "paraformer": "退您一半钱"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "大卫",
+      "t0": 113.217,
+      "slot": 0.481,
+      "natural": 0.595,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.237,
+      "final": 0.47,
+      "overrun": -0.011,
+      "speedup_total": 1.24,
+      "heard": {
+       "sensevoice": "大卫",
+       "paraformer": "大卫"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.015
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "姐姐堵车了干不上了退您一半钱大卫",
+     "paraformer": "姐姐堵车了赶不上了退您一半钱大卫"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "那你……是谁？",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "那你",
+      "t0": 117.101,
+      "slot": 0.523,
+      "natural": 0.565,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.92,
+      "final": 0.515,
+      "overrun": -0.008,
+      "speedup_total": 1.09,
+      "heard": {
+       "sensevoice": "那你",
+       "paraformer": "那你"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     },
+     {
+      "text": "是谁",
+      "t0": 118.237,
+      "slot": 0.523,
+      "natural": 0.67,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.147,
+      "final": 0.55,
+      "overrun": 0.027,
+      "speedup_total": 1.22,
+      "heard": {
+       "sensevoice": "是谁",
+       "paraformer": "是谁"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0175
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那你是谁",
+     "paraformer": "那你是谁"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "我接周岚。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我接周岚",
+      "t0": 121.737,
+      "slot": 1.0,
+      "natural": 1.05,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 0.99,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 1.05,
+      "heard": {
+       "sensevoice": "卧接周兰",
+       "paraformer": "过街轴栏"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "卧接周兰",
+     "paraformer": "过街轴栏"
+    },
+    "line_cer": 0.5,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "我就是周岚。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "我就是周岚",
+      "t0": 123.997,
+      "slot": 1.306,
+      "natural": 1.415,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.01,
+      "final": 1.34,
+      "overrun": 0.034,
+      "speedup_total": 1.04,
+      "heard": {
+       "sensevoice": "我就是周兰",
+       "paraformer": "我就是周兰"
+      },
+      "cer": 0.2,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我就是周兰",
+     "paraformer": "我就是周兰"
+    },
+    "line_cer": 0.2,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "小北！接着没有？",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "小北",
+      "t0": 128.101,
+      "slot": 0.492,
+      "natural": 0.5,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.006,
+      "final": 0.495,
+      "overrun": 0.003,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "小北",
+       "paraformer": "小北"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     },
+     {
+      "text": "接着没有",
+      "t0": 128.822,
+      "slot": 0.983,
+      "natural": 0.845,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.007,
+      "final": 0.93,
+      "overrun": -0.053,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "接着没有",
+       "paraformer": "接着没有"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "小北接着没有",
+     "paraformer": "小北接着没有"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "你师傅，是我爸？",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "你师傅",
+      "t0": 130.185,
+      "slot": 0.725,
+      "natural": 0.825,
+      "strategy": "carrier",
+      "tts_speed": 1.05,
+      "stretch": 0.942,
+      "final": 0.775,
+      "overrun": 0.05,
+      "speedup_total": 1.06,
+      "heard": {
+       "sensevoice": "密师傅",
+       "paraformer": "毕师傅"
+      },
+      "cer": 0.333,
+      "pcer": 0.333,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "是我爸",
+      "t0": 131.061,
+      "slot": 0.725,
+      "natural": 0.85,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.032,
+      "final": 0.77,
+      "overrun": 0.045,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "是我爸",
+       "paraformer": "是我爸"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.015
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "聂师傅是我爸",
+     "paraformer": "你师傅是我爸"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "爸！这是我男朋友，大卫！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "爸",
+      "t0": 136.155,
+      "slot": 0.316,
+      "natural": 0.36,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.06,
+      "final": 0.32,
+      "overrun": 0.004,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "大",
+       "paraformer": "嗯"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "这是我男朋友",
+      "t0": 136.687,
+      "slot": 1.316,
+      "natural": 1.69,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 0.995,
+      "final": 1.305,
+      "overrun": -0.011,
+      "speedup_total": 1.28,
+      "heard": {
+       "sensevoice": "这是我男朋友",
+       "paraformer": "这是我男朋友"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "大卫",
+      "t0": 138.147,
+      "slot": 0.439,
+      "natural": 0.59,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.212,
+      "final": 0.46,
+      "overrun": 0.021,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "大卫",
+       "paraformer": "大卫"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "爸这是我男朋友大卫",
+     "paraformer": "嗯这是我男朋友大卫"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "大卫？",
+    "tone": "cold",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "大卫",
+      "t0": 141.972,
+      "slot": 0.572,
+      "natural": 0.5,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.012,
+      "final": 0.545,
+      "overrun": -0.027,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "大卫",
+       "paraformer": "大卫"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "大卫",
+     "paraformer": "大卫"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "海归！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "海归",
+      "t0": 142.687,
+      "slot": 0.481,
+      "natural": 0.655,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 0.5,
+      "overrun": 0.019,
+      "speedup_total": 1.31,
+      "heard": {
+       "sensevoice": "海龟",
+       "paraformer": "海龟"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "海龟",
+     "paraformer": "海龟"
+    },
+    "line_cer": 0.5,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "就他？海归？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "就他",
+      "t0": 143.582,
+      "slot": 0.544,
+      "natural": 0.495,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.976,
+      "final": 0.55,
+      "overrun": 0.006,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "有他",
+       "paraformer": "救他"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "海归",
+      "t0": 144.48,
+      "slot": 0.544,
+      "natural": 0.53,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.011,
+      "final": 0.545,
+      "overrun": 0.001,
+      "speedup_total": 0.97,
+      "heard": {
+       "sensevoice": "海贵",
+       "paraformer": "海柜"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "就他还贵",
+     "paraformer": "救他太贵"
+    },
+    "line_cer": 0.5,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "海……边修过铁路，刚归来。",
+    "tone": "hesitant",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "海",
+      "t0": 146.67,
+      "slot": 0.423,
+      "natural": 0.405,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.92,
+      "final": 0.44,
+      "overrun": 0.017,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "嗨",
+       "paraformer": ""
+      },
+      "cer": 1.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "边修过铁路",
+      "t0": 147.744,
+      "slot": 1.471,
+      "natural": 1.23,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.972,
+      "final": 1.345,
+      "overrun": -0.126,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "便修过铁路",
+       "paraformer": "边修过铁路"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "刚归来",
+      "t0": 149.432,
+      "slot": 0.882,
+      "natural": 0.81,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.994,
+      "final": 0.88,
+      "overrun": -0.002,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "刚归来",
+       "paraformer": "张归来"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "嗨边修过铁路刚归来",
+     "paraformer": "嗨边修过铁路张归来"
+    },
+    "line_cer": 0.111,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "谈多久了？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "谈多久了",
+      "t0": 153.137,
+      "slot": 1.087,
+      "natural": 0.94,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.989,
+      "final": 1.02,
+      "overrun": -0.067,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "谈多久了",
+       "paraformer": "谈多久了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "谈多久了",
+     "paraformer": "谈多久了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "三年！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "三年",
+      "t0": 154.77,
+      "slot": 0.481,
+      "natural": 0.645,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.008,
+      "final": 0.5,
+      "overrun": 0.019,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "三年",
+       "paraformer": "三年"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "三年",
+     "paraformer": "三年"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "三分钟！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "三分钟",
+      "t0": 154.77,
+      "slot": 0.75,
+      "natural": 0.835,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.02,
+      "final": 0.76,
+      "overrun": 0.01,
+      "speedup_total": 1.11,
+      "heard": {
+       "sensevoice": "三分钟",
+       "paraformer": "三分钟"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "三分钟",
+     "paraformer": "三分钟"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "岚岚，你妈让我带句话。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "岚岚",
+      "t0": 159.77,
+      "slot": 0.591,
+      "natural": 0.51,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.938,
+      "final": 0.56,
+      "overrun": -0.031,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "文文",
+       "paraformer": "冷冷"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0225
+     },
+     {
+      "text": "你妈让我带句话",
+      "t0": 160.578,
+      "slot": 2.067,
+      "natural": 1.465,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.977,
+      "final": 1.585,
+      "overrun": -0.482,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "你妈让我带句话",
+       "paraformer": "你妈让我带句话"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "兰兰你妈让我带句话",
+     "paraformer": "蓝蓝你妈让我带句话"
+    },
+    "line_cer": 0.222,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "催我结婚，是吧？",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "催我结婚",
+      "t0": 165.146,
+      "slot": 1.045,
+      "natural": 1.18,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 0.986,
+      "final": 1.09,
+      "overrun": 0.045,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "催我结婚",
+       "paraformer": "催我结婚"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     },
+     {
+      "text": "是吧",
+      "t0": 166.396,
+      "slot": 0.522,
+      "natural": 0.58,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.058,
+      "final": 0.54,
+      "overrun": 0.018,
+      "speedup_total": 1.06,
+      "heard": {
+       "sensevoice": "是吧",
+       "paraformer": "是吧"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.02
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "催我结婚是吧",
+     "paraformer": "催我结婚是吧"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "她说，一个人回来，也叫团圆。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "她说",
+      "t0": 168.417,
+      "slot": 0.591,
+      "natural": 0.505,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.966,
+      "final": 0.55,
+      "overrun": -0.041,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "他说",
+       "paraformer": "他说"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "一个人回来",
+      "t0": 169.225,
+      "slot": 1.477,
+      "natural": 1.025,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.983,
+      "final": 1.115,
+      "overrun": -0.362,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "一个人回来",
+       "paraformer": "一个人回来"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "也叫团圆",
+      "t0": 170.919,
+      "slot": 1.182,
+      "natural": 1.005,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.97,
+      "final": 1.09,
+      "overrun": -0.092,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "也叫团圆",
+       "paraformer": "也叫团圆"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "他说一个人回来也叫团圆",
+     "paraformer": "他说一个人回来也叫团圆"
+    },
+    "line_cer": 0.091,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "爸，对不起。",
+    "tone": "shaky",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "爸",
+      "t0": 176.698,
+      "slot": 0.394,
+      "natural": 0.375,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.92,
+      "final": 0.355,
+      "overrun": -0.039,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "把",
+       "paraformer": ""
+      },
+      "cer": 1.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.015
+     },
+     {
+      "text": "对不起",
+      "t0": 177.301,
+      "slot": 0.819,
+      "natural": 0.83,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.972,
+      "final": 0.87,
+      "overrun": 0.051,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "对不起",
+       "paraformer": "对不起"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "爸对不起",
+     "paraformer": "爸对不起"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "装得挺像。就是挑错人了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "装得挺像",
+      "t0": 184.219,
+      "slot": 1.087,
+      "natural": 1.03,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.994,
+      "final": 1.085,
+      "overrun": -0.002,
+      "speedup_total": 0.95,
+      "heard": {
+       "sensevoice": "装的挺像",
+       "paraformer": "装的挺像"
+      },
+      "cer": 0.25,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     },
+     {
+      "text": "就是挑错人了",
+      "t0": 185.661,
+      "slot": 1.63,
+      "natural": 1.315,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.99,
+      "final": 1.42,
+      "overrun": -0.21,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "就是挑错人了",
+       "paraformer": "就是挑错人了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "装的挺像就是挑错人了",
+     "paraformer": "装的挺像就是挑错人了"
+    },
+    "line_cer": 0.1,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "他昨天还跟我哭，说找不着对象。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "他昨天还跟我哭",
+      "t0": 188.166,
+      "slot": 1.902,
+      "natural": 1.58,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.004,
+      "final": 1.71,
+      "overrun": -0.192,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "他昨天还跟我哭",
+       "paraformer": "他昨天还跟我哭"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "说找不着对象",
+      "t0": 190.276,
+      "slot": 1.631,
+      "natural": 1.32,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.038,
+      "final": 1.44,
+      "overrun": -0.191,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "说找布着对象",
+       "paraformer": "说找不者对象"
+      },
+      "cer": 0.167,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "他昨天还跟我哭说找布着对象",
+     "paraformer": "他昨天还跟我哭说找不着对象"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "拎稳了，大卫。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "拎稳了",
+      "t0": 198.889,
+      "slot": 0.721,
+      "natural": 0.75,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.04,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.04,
+      "heard": {
+       "sensevoice": "拎稳了",
+       "paraformer": "拎稳了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "大卫",
+      "t0": 199.806,
+      "slot": 0.481,
+      "natural": 0.565,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.175,
+      "final": 0.47,
+      "overrun": -0.011,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "大卫",
+       "paraformer": "大卫"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "拎稳了大卫",
+     "paraformer": "拎稳了大卫"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "我叫小北。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我叫小北",
+      "t0": 201.229,
+      "slot": 1.087,
+      "natural": 1.085,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.064,
+      "final": 1.135,
+      "overrun": 0.048,
+      "speedup_total": 0.95,
+      "heard": {
+       "sensevoice": "我叫小北",
+       "paraformer": "我叫小北"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我叫小北",
+     "paraformer": "我叫小北"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "加钱不？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "加钱不",
+      "t0": 202.991,
+      "slot": 0.721,
+      "natural": 0.865,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.054,
+      "final": 0.72,
+      "overrun": -0.001,
+      "speedup_total": 1.2,
+      "heard": {
+       "sensevoice": "加前部",
+       "paraformer": "加前部"
+      },
+      "cer": 0.667,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "加前部",
+     "paraformer": "加前部"
+    },
+    "line_cer": 0.667,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "不……不收费。",
+    "tone": "hesitant",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "不",
+      "t0": 205.337,
+      "slot": 0.423,
+      "natural": 0.27,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.141,
+      "final": 0.295,
+      "overrun": -0.128,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "不",
+       "paraformer": "对"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "不收费",
+      "t0": 206.411,
+      "slot": 0.883,
+      "natural": 0.79,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.036,
+      "final": 0.86,
+      "overrun": -0.023,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "不收费",
+       "paraformer": "不收费"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "不不收费",
+     "paraformer": "不不收费"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "那也得先排练三年！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "那也得先排练三年",
+      "t0": 210.562,
+      "slot": 2.174,
+      "natural": 1.7,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.993,
+      "final": 1.85,
+      "overrun": -0.324,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "那也得先排练三年",
+       "paraformer": "那也得先排练三年"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那也得先排练三年",
+     "paraformer": "那也得先排练三年"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "过年好！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 221.898,
+      "slot": 0.75,
+      "natural": 0.845,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 0.953,
+      "final": 0.75,
+      "overrun": 0.0,
+      "speedup_total": 1.13,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "alan",
+    "text": "过年好！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 221.898,
+      "slot": 0.721,
+      "natural": 0.81,
+      "strategy": "carrier",
+      "tts_speed": 1.1,
+      "stretch": 1.019,
+      "final": 0.72,
+      "overrun": -0.001,
+      "speedup_total": 1.12,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "laozhou",
+    "text": "过年好！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_011",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 221.898,
+      "slot": 0.815,
+      "natural": 0.78,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.012,
+      "final": 0.815,
+      "overrun": 0.0,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 47,
+  "cache_hits": 397,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -13.61,
+  "onsets": {
+   "checked": 106,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 35.0,
+   "within_tol": 106,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 59,
+   "phrases": 106,
+   "line_cer_mean": 0.058,
+   "line_pcer_mean": 0.006,
+   "lines_failed": [
+    "那……我自己，还剩点啥？",
+    "修……金融的。"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "行吧",
+    "做金融",
+    "那",
+    "修",
+    "你师傅",
+    "爸",
+    "岚岚"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "喂",
+     "slot": 0.316,
+     "natural": 0.475,
+     "speedup_total": 1.3,
+     "overrun": 0.049
+    },
+    {
+     "text": "是吧",
+     "slot": 0.439,
+     "natural": 0.575,
+     "speedup_total": 1.31,
+     "overrun": 0.006
+    },
+    {
+     "text": "好了",
+     "slot": 0.439,
+     "natural": 0.58,
+     "speedup_total": 1.3,
+     "overrun": 0.011
+    },
+    {
+     "text": "看见了",
+     "slot": 0.658,
+     "natural": 0.805,
+     "speedup_total": 1.29,
+     "overrun": -0.033
+    },
+    {
+     "text": "我知道",
+     "slot": 0.658,
+     "natural": 0.81,
+     "speedup_total": 1.3,
+     "overrun": -0.048
+    },
+    {
+     "text": "钱都付了",
+     "slot": 0.877,
+     "natural": 1.1,
+     "speedup_total": 1.25,
+     "overrun": 0.003
+    },
+    {
+     "text": "行吧",
+     "slot": 0.481,
+     "natural": 0.605,
+     "speedup_total": 1.26,
+     "overrun": -0.011
+    },
+    {
+     "text": "做金融",
+     "slot": 0.679,
+     "natural": 0.85,
+     "speedup_total": 1.25,
+     "overrun": 0.001
+    },
+    {
+     "text": "会做饭",
+     "slot": 0.642,
+     "natural": 0.845,
+     "speedup_total": 1.3,
+     "overrun": 0.008
+    },
+    {
+     "text": "爱干净",
+     "slot": 0.628,
+     "natural": 0.795,
+     "speedup_total": 1.27,
+     "overrun": -0.018
+    },
+    {
+     "text": "不打呼",
+     "slot": 0.614,
+     "natural": 0.775,
+     "speedup_total": 1.26,
+     "overrun": 0.001
+    },
+    {
+     "text": "还孝顺",
+     "slot": 0.6,
+     "natural": 0.89,
+     "speedup_total": 1.3,
+     "overrun": 0.085
+    },
+    {
+     "text": "剩个人",
+     "slot": 0.759,
+     "natural": 0.975,
+     "speedup_total": 1.26,
+     "overrun": 0.011
+    },
+    {
+     "text": "金融",
+     "slot": 0.439,
+     "natural": 0.62,
+     "speedup_total": 1.32,
+     "overrun": 0.036
+    },
+    {
+     "text": "牌子底下",
+     "slot": 0.878,
+     "natural": 1.085,
+     "speedup_total": 1.3,
+     "overrun": -0.033
+    },
+    {
+     "text": "图书馆",
+     "slot": 0.658,
+     "natural": 0.85,
+     "speedup_total": 1.29,
+     "overrun": 0.002
+    },
+    {
+     "text": "姐姐",
+     "slot": 0.48,
+     "natural": 0.605,
+     "speedup_total": 1.26,
+     "overrun": 0.005
+    },
+    {
+     "text": "这是我男朋友",
+     "slot": 1.316,
+     "natural": 1.69,
+     "speedup_total": 1.28,
+     "overrun": -0.011
+    },
+    {
+     "text": "大卫",
+     "slot": 0.439,
+     "natural": 0.59,
+     "speedup_total": 1.3,
+     "overrun": 0.021
+    },
+    {
+     "text": "海归",
+     "slot": 0.481,
+     "natural": 0.655,
+     "speedup_total": 1.31,
+     "overrun": 0.019
+    },
+    {
+     "text": "三年",
+     "slot": 0.481,
+     "natural": 0.645,
+     "speedup_total": 1.3,
+     "overrun": 0.019
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.247,
+    "2-3字": 0.277,
+    "1字": 0.389
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.26,
+   "slot_sec_per_syllable": 0.253
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -18.0,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.5,
+   "lra": 15.1,
+   "true_peak_dbfs": -2.4
+  },
+  "wav": {
+   "integrated_lufs": -16.5,
+   "true_peak_dbfs": -2.4,
+   "python_lufs": -16.5
+  },
+  "dialogue_lufs": -15.85,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -14.3,
+   "at": 137.5,
+   "curve_every_5s": [
+    -35.4,
+    -18.3,
+    -23.6,
+    -16.1,
+    -17.9,
+    -15.7,
+    -33.7,
+    -18.8,
+    -21.1,
+    -15.6,
+    -16.1,
+    -22.0,
+    -15.0,
+    -18.4,
+    -28.0,
+    -16.9,
+    -19.9,
+    -15.6,
+    -17.6,
+    -17.9,
+    -26.9,
+    -31.3,
+    -15.5,
+    -24.4,
+    -19.8,
+    -24.2,
+    -22.6,
+    -15.9,
+    -20.1,
+    -21.8,
+    -26.1,
+    -20.9,
+    -20.3,
+    -18.9,
+    -20.9,
+    -19.5,
+    -28.4,
+    -18.1,
+    -19.4,
+    -34.4,
+    -20.8,
+    -18.9,
+    -16.4,
+    -33.6,
+    -18.4,
+    -27.2
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/gala-station.m4a",
+  "bytes": 4637788,
+  "duration": 228.248,
+  "bit_rate": 162552,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/gala-station",
+ "warnings": [],
+ "build_seconds": 270.6
+}

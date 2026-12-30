@@ -4,6 +4,7 @@
 import { Track } from '../engine/tracks.js';
 import { DEG, clamp, lerp, wrapPi } from '../engine/math.js';
 import { PROPS } from '../engine/props.js';
+import { coverage, shaken } from './acting3.js';
 
 export function parseShot(spec) {
   if (!spec) return null; if (typeof spec === 'object') return { type: spec.type || 'two', on: spec.on ? [].concat(spec.on) : null, move: spec.move || null, w: spec.w, dx: spec.dx, dy: spec.dy, trans: spec.trans, dur: spec.dur };
@@ -19,6 +20,8 @@ function frameAt(C, sh, t) {
   const set = C.set; const wide = set.wide || { x: 0.2, y: 0.85, w: 6.0 };
   let ids = (sh.on || []).filter((id) => C.actors[id]); const propId = (sh.on || []).find((id) => C.props[id]);
   if (sh.type === 'insert' && propId) { const p = C.props[propId].at(t).p; return { x: p[0] + (sh.dx || 0), y: p[1] + 0.03 + (sh.dy || 0), z: p[2], w: sh.w || 1.05, pitch: 3 * DEG }; }
+  if (C.acting >= 3 && sh.type === 'wide' && !ids.length) { // 全景：从侧幕走进来的人不把镜头拽出舞台；台上没人就给空镜
+    const B = set.bounds, xs = onStage(C, t).map((id) => clamp(C.actors[id].approxHead(t)[0], B.x0 - 0.1, B.x1 + 0.1)); const a = xs.length ? Math.min(...xs) : wide.x, b = xs.length ? Math.max(...xs) : wide.x, w = Math.max(wide.w, b - a + 2.2); return { x: lerp(wide.x, (a + b) / 2, 0.55), y: wide.y, z: 0, w, pitch: 5 * DEG }; }
   if (!ids.length) ids = onStage(C, t); if (!ids.length) ids = Object.keys(C.actors).slice(0, 2);
   const heads = ids.map((id) => C.actors[id].approxHead(t));
   const x0 = Math.min(...heads.map((h) => h[0])), x1 = Math.max(...heads.map((h) => h[0])); const cx = (x0 + x1) / 2, span = x1 - x0;
@@ -34,6 +37,10 @@ function frameAt(C, sh, t) {
     case 'low': f = { x: cx, y: 0.45, z: cz, w: Math.max(2.6, span + 1.6), pitch: 1 * DEG }; break;
     default: f = { x: cx, y: hy - 0.36, z: cz, w: clamp(span + 1.8, 2.5, 4.6), pitch: 4 * DEG };
   }
+  if (C.acting >= 3 && ids.length > 1 && (sh.type === 'two' || sh.type === 'medium') && !sh.w) { // 高矮悬殊（大人和孩子）：画框要装得下高个子的头顶和矮个子的胸口
+    const hyMin = Math.min(...heads.map((h) => h[1])); const top = hyMax + 0.36, bot = Math.min(hyMin - 0.42, f.y - f.w * 0.28); f.w = Math.max(f.w, (top - bot) / 0.5625); f.y = Math.max(f.y, top - f.w * 0.28125); }
+  // 双人镜头边上切进来半张脸：先挪镜头，挪不开就把他也框进来
+  if (C.acting >= 3 && ids.length > 1 && (sh.type === 'two' || sh.type === 'medium' || sh.type === 'full') && !sh.w) for (const oid of onStage(C, t)) { if (ids.includes(oid)) continue; const hx = C.actors[oid].approxHead(t)[0], d = hx - f.x, half = f.w / 2, cut = half + 0.27 - Math.abs(d); if (cut <= 0 || cut > 0.54) continue; const slack = half - span / 2 - 0.36; if (cut <= slack) f.x -= Math.sign(d) * cut; else { f.x += Math.sign(d) * 0.16; f.w += 0.34 + (0.54 - cut) * 0; f.w = Math.max(f.w, 2 * (Math.abs(hx - f.x) + 0.3)); } }
   // 单人镜头：别让另一个人的半张脸闯进画面 —— 能让开就让开，让不开就干脆把两张脸都框进来
   if (ids.length === 1 && (sh.type === 'close' || sh.type === 'medium') && !sh.w) {
     for (const oid of onStage(C, t)) { if (oid === ids[0]) continue; const oh = C.actors[oid].approxHead(t); const half = f.w / 2; const d = oh[0] - f.x; const need = half + 0.32 - Math.abs(d);
@@ -71,6 +78,9 @@ function autoShot(C, beat, idx, prev, nBeats) {
 export function planCamera(C, beats, dur) {
   const reqs = []; let prev = null;
   beats.forEach((b, i) => { let sh = parseShot(b.shot); const auto = !sh; if (!sh) sh = autoShot(C, b, i, prev, beats.length); reqs.push({ t: b.t0, sh, auto, beat: b.id }); prev = sh; });
+  // 表演层 3：没写镜头、或写了 "cover" 的对白拍，由导演按来回分镜；剧本写死的切点优先
+  if (C.acting >= 3) beats.forEach((b, i) => { const lines = b.acts.filter((a) => a.act === 'say').length; const want = /^cover/.test(String(b.shot || '')) || (!b.shot && lines >= 2); if (!want) return; const r = reqs[i]; const on = onStage(C, b.t0 + 0.2); const w = /:wide/.test(String(b.shot)) ? { type: 'wide', move: 'static' } : on.length > 2 ? { type: 'full', move: 'static' } : { type: 'two', move: 'static' }; r.sh = parseShot(w); r.auto = false; b.wideSpec = w;
+    for (const c of coverage(C, b, C.cuts.map((c) => c.t))) reqs.push({ t: c.t, sh: parseShot(c.spec), auto: false, cover: true }); });
   for (const c of C.cuts) reqs.push({ t: c.t, sh: parseShot(c.spec), auto: false, weak: !!c.weak });
   reqs.sort((a, b) => a.t - b.t);
   // 太短的自动镜头并入前一个；同景别同对象的相邻镜头合并（不白切）
@@ -108,5 +118,5 @@ export function planCamera(C, beats, dur) {
     }
     s.move = move;
   });
-  return { track, shots: shots.map((s) => ({ t0: s.t, t1: s.t1, type: s.sh.type, on: s.sh.on, move: s.move, auto: s.auto })) };
+  return { track: shaken(track, C.shakes || []), shots: shots.map((s) => ({ t0: s.t, t1: s.t1, type: s.sh.type, on: s.sh.on, move: s.move, auto: s.auto })) };
 }

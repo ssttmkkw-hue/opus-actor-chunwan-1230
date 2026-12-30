@@ -1,5 +1,19 @@
 [
  {
+  "id": "gala-station",
+  "title": "接站",
+  "genre": "春晚小品 · 喜剧 · 误会",
+  "origin": "model-studio",
+  "note": "剧本和表演由 Claude Opus 在开发期编写，看着画面反复改过；不是一次生成，也不是播放时实时生成"
+ },
+ {
+  "id": "gala-press",
+  "title": "家庭新闻发布会",
+  "genre": "春晚小品 · 喜剧 · 群戏",
+  "origin": "model-studio",
+  "note": "剧本和表演由 Claude Opus 在开发期编写，看着画面反复改过；不是一次生成，也不是播放时实时生成"
+ },
+ {
   "id": "gala-redpack",
   "title": "厚红包",
   "genre": "春晚小品 · 喜剧 · 误会",

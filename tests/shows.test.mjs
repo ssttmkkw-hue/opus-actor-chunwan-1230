@@ -19,7 +19,7 @@ for (const s of shows) {
     assert.equal(q.ok, true, q.errors.join('\n'));
     assert.deepEqual(q.warnings, [], '编译警告');
     const m = q.metrics;
-    const gala = s.S.acting >= 2; assert.ok(m.dur >= 55 && m.dur <= (gala ? 200 : 125), `时长 ${m.dur}s 超出范围（短剧 60–120s，小品可到 200s）`);
+    const gala = s.S.acting >= 2; assert.ok(m.dur >= 55 && m.dur <= (gala ? 230 : 125), `时长 ${m.dur}s 超出范围（短剧 60–120s，小品可到 230s）`);
     assert.ok(m.maxRootSpeed < 4.2, `位置瞬移 ${m.maxRootSpeed}`);
     assert.ok(m.maxHandSpeed < 9, `手速 ${m.maxHandSpeed}`);
     assert.ok(m.maxHeadSpeed < 4.5, `头速 ${m.maxHeadSpeed}`);
@@ -115,8 +115,8 @@ test('检查器：脚本写错和检查器自己出错分开报告', async () =>
 // —— 表演层 2（小品）——
 const duo = (beat, o = {}) => ({ title: 'x', acting: 2, set: 'spring_home', cast: [{ id: 'a', look: 'daliu', at: [-0.4, 0.2] }, { id: 'b', look: 'amei', at: [0.6, 0.7] }, { id: 'c', look: 'nainai', at: [-1.6, 0.2] }], props: [], beats: [{ do: beat }], ...o });
 
-test('没有选用新表演层的旧演出，姿态和时间轴与升级前逐帧一致', async () => {
-  const { fingerprint, FILE } = await import('../tools/golden.mjs'); const g = JSON.parse(fs.readFileSync(FILE, 'utf8')); const old = shows.filter((s) => !(s.S.acting >= 2));
+test('选用旧表演层（acting 1、2）的演出，姿态和时间轴与升级前逐帧一致', async () => {
+  const { fingerprint, FILE } = await import('../tools/golden.mjs'); const g = JSON.parse(fs.readFileSync(FILE, 'utf8')); const old = shows.filter((s) => !(s.S.acting >= 3));
   assert.equal(old.length, Object.keys(g).length); for (const s of old) assert.equal(fingerprint(s.S), g[s.id], s.id);
 });
 
@@ -144,4 +144,41 @@ test('强颜欢笑：嘴在笑，但会漏出真实情绪，且比真笑更不�
 
 test('下场的人可以再上场；离场期间的动作会警告', () => {
   const r = compile(duo([{ who: 'c', act: 'exit', to: 'off_left' }, { who: 'c', act: 'gesture', name: 'nod' }, { who: 'c', act: 'enter', to: 'left' }, { who: 'c', act: 'say', text: '我又回来了。' }]), env); assert.equal(r.log.warnings.length, 1); assert.equal(r.says.length, 1); assert.ok(r.actors.c.tr.on.at(r.says[0].t0) > 0.9);
+});
+
+// —— 表演层 3 ——
+const trio = (beat, o = {}) => duo(beat, { acting: 3, ...o });
+
+test('真口型：双唇音字头闭嘴，"啊"张得比"衣""乌"大；说完嘴合上', () => {
+  const r = compile(trio([{ wait: 0.5 }, { who: 'a', act: 'say', text: '妈妈买八个面包', to: 'b' }, { who: 'a', act: 'say', text: '他一七五路', to: 'b' }, { wait: 2 }]), env); assert.equal(r.ok, true); const m = r.actors.a.tr.mouth; const [s, q] = r.says;
+  for (const y of s.plan.syl) if ('妈买八面包'.includes(y.ch)) assert.ok(m.at(s.t0 + y.t).open < 0.06, `${y.ch} 的字头没有闭嘴 ${m.at(s.t0 + y.t).open}`);
+  const o = Object.fromEntries(q.plan.syl.map((y) => [y.ch, m.at(q.t0 + y.t + y.d * 0.4)])); assert.ok(o['他'].open > o['一'].open * 2 && o['他'].open > o['五'].open * 2); assert.ok(o['五'].pucker > 0.5 && o['一'].mouthW > 0.3); assert.ok(Math.abs(m.at(q.t1 + 0.4).open) < 0.02);
+});
+
+test('接话：tempo 越快空当越小；反应快的人接得比反应慢的人快；贯口比平常说得快', () => {
+  const gap = (who, tempo) => { const S = trio([{ who: 'a', act: 'say', text: '你吃饭了没有？', to: who }, { who, act: 'say', text: '我早就吃过了。', to: 'a' }]); S.beats[0].tempo = tempo; const r = compile(S, env); return r.says[1].t0 - r.says[0].t1; };
+  assert.ok(gap('b', 1.6) < gap('b', 1)); assert.ok(gap('b', 1) < gap('c', 1) - 0.1, `${gap('b', 1)} ${gap('c', 1)}`);
+  const len = (patter) => { const s = compile(trio([{ who: 'a', act: 'say', text: '有房，有车，会做饭，爱干净。', to: 'b', patter }]), env).says[0]; return s.t1 - s.t0; }; assert.ok(len(true) < len(false) * 0.85);
+});
+
+test('步步紧逼：一个往前压，一个往后退，不穿人；队形：一字排开、不换位、不挤', () => {
+  const r = compile(trio([{ who: 'a', act: 'press', who2: 'b', steps: 3 }, { wait: 0.5 }]), env); const p0 = r.actors.b.path.at(0), p1 = r.actors.b.path.at(r.dur), a1 = r.actors.a.path.at(r.dur); assert.ok(p1.x > p0.x + 0.4); assert.ok(p1.x - a1.x > 0.45); assert.ok(a1.x > -0.2);
+  const S = trio([{ form: 'line' }, { wait: 0.5 }]); const q = qaShow(S); assert.deepEqual(q.issues, []); const f = compile(S, env); const xs = ['c', 'a', 'b'].map((k) => f.actors[k].path.at(f.dur)); assert.ok(xs[1].x - xs[0].x > 0.7 && xs[2].x - xs[1].x > 0.7); for (const k of 'abc') assert.ok(Math.abs(f.actors[k].tr.face.at(f.dur)) < 0.1);
+  assert.match(checkScript(trio([{ form: 'blob' }]), env).errors.join(), /form/);
+});
+
+test('夹在两个人中间的闲人会自己退到后景', () => {
+  const S = trio([{ who: 'c', act: 'say', text: '你听我说一句。', to: 'b' }, { wait: 2 }]); S.cast[0].at = [-0.5, 0.6]; const r = compile(S, env); assert.ok(r.actors.a.path.at(r.dur).z < 0.45, `没有让开 ${r.actors.a.path.at(r.dur).z}`); assert.equal(r.acting.cleared, 1);
+});
+
+test('分镜：没写镜头的对白拍会切给说话的人，镜头不短于 1.2 秒；大惊会震镜头但很快停住', () => {
+  const L = []; for (let i = 0; i < 6; i++) L.push({ who: 'ab'[i % 2], act: 'say', text: '这句话说得不长也不短。', to: 'ba'[i % 2] }); const r = compile(trio(L), env); const singles = r.shots.filter((s) => s.on && s.on.length === 1); assert.ok(singles.length >= 2); assert.ok(r.shots.every((s) => s.t1 - s.t0 >= 1.2));
+  for (const s of singles) assert.ok(r.says.some((q) => (q.who === s.on[0] && Math.abs(q.t0 - 0.12 - s.t0) < 0.05) || (q.to === s.on[0] && s.t0 > q.t0 && s.t0 < q.t1)));
+  const k = compile(trio([{ wait: 1 }, { who: 'a', act: 'gesture', name: 'big_take' }, { wait: 2 }]), env); const t = k.C.shakes[0].t; assert.ok(Math.abs(k.cam.at(t + 0.03).ox || 0) > 0.5); assert.ok(!k.cam.at(t + 0.6).ox);
+});
+
+test('配音提示：重音时段落在台词之内；机器人腔只标在当时是机器人的台词上；旧演出不带新字段', async () => {
+  const { showEvents } = await import('../tools/events.mjs'); const E = (id) => showEvents(shows.find((s) => s.id === id).S, id);
+  const e = E('gala-press'); assert.ok(e.says.some((s) => s.stress)); for (const s of e.says) if (s.stress) assert.ok(s.stress[0] >= s.t0 - 0.01 && s.stress[1] <= s.t1 + 0.01 && s.stress[1] > s.stress[0]);
+  const b = E('gala-robot').says; assert.ok(b.filter((s) => s.robot).every((s) => s.who === 'ashu')); assert.ok(b.some((s) => s.robot) && b.some((s) => s.who === 'ashu' && !s.robot)); assert.ok(!E('two-tickets').says.some((s) => 'lift' in s || 'robot' in s));
 });

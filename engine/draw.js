@@ -184,7 +184,7 @@ function drawBrow(ctx, look, f, sideSign) {
 
 function drawMouth(ctx, look, f) {
   const M = look.mouth; const w = M.w * (1 + 0.25 * f.mouthW) * (1 - 0.35 * (f.pucker || 0));
-  const s = f.smile, o = clamp(f.open);
+  const s = f.smile, o = clamp(f.open, 0, f.openMax || 1); // openMax：表演层 3 允许喊叫、大惊时把嘴张到平时的 1.7 倍
   const cy = -s * 0.07; // 嘴角高度
   const mid = s * 0.085;
   const skew = f.mouthSkew || 0;

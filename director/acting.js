@@ -110,6 +110,7 @@ export function habits(C, dur, G) {
       if (a.path.at(t).moving || a.path.segs.some((s) => s.t0 < t1 && s.t1 > t - 0.4) || a.tr.sit.at(t) > 0.5 || a.tr.crouchDy.at(t) < -0.02) continue;
       if (acts.some((k) => k.act !== 'look' && k.act !== 'feel' && k.t0 < t1 && k.t1 > t - 0.3)) continue;
       if (C.stills.some((s) => s.t0 < t1 && s.t1 > t) || C.punches.some((p) => p.t < t1 && p.t + p.hold > t)) continue;
+      if (C.acting >= 3 && (C.stills.some((s) => t1 > s.t0 && t < s.t1 + 4.5) || C.says.some((s) => s.still && !s.patter && t1 > s.t0 && t < s.t1 + 3))) continue; // 动情、定格的时候不做小动作
       if (Math.abs(a.path.at(t).x) > 3.4 || !handFree(C, a, 'L', t, t1) || !handFree(C, a, 'R', t, t1)) continue;
       const st = { hold: { L: null, R: null }, rest: { L: 'hang', R: 'hang' }, shapeRest: { L: 'relaxed', R: 'relaxed' }, busy: {} };
       G[list[i++ % list.length]](C, a, st, t, {}, a.persona.amp); last = t; n++;

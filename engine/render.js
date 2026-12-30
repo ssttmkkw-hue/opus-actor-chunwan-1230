@@ -171,8 +171,8 @@ export function renderFrame(ctx, t, F) {
 const SERIF = '"LXGW WenKai","Noto Serif SC","Songti SC","STSong","WenQuanYi Zen Hei",serif';
 export function drawSubtitle(ctx, sub) {
   if (!sub || !sub.text) return; const a = sub.alpha ?? 1; ctx.save(); ctx.globalAlpha = a;
-  ctx.font = `500 34px ${SERIF}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const y = H - 64; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,8,28,0.78)'; ctx.lineJoin = 'round'; ctx.strokeText(sub.text, W / 2, y);
+  ctx.font = `500 ${sub.band ? 40 : 34}px ${SERIF}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const y = H - 64; if (sub.band) { const w = ctx.measureText(sub.text).width / 2 + 90, g = ctx.createLinearGradient(W / 2 - w, 0, W / 2 + w, 0); g.addColorStop(0, 'rgba(6,8,24,0)'); g.addColorStop(0.16, 'rgba(6,8,24,0.55)'); g.addColorStop(0.84, 'rgba(6,8,24,0.55)'); g.addColorStop(1, 'rgba(6,8,24,0)'); ctx.fillStyle = g; ctx.fillRect(W / 2 - w, y - 29, w * 2, 58); } ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,8,28,0.78)'; ctx.lineJoin = 'round'; ctx.strokeText(sub.text, W / 2, y);
   ctx.fillStyle = sub.color || '#f6efe0'; ctx.fillText(sub.text, W / 2, y); ctx.restore();
 }
 export function drawTitle(ctx, title, sub, alpha) {

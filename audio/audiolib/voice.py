@@ -395,7 +395,7 @@ class Voice:
             self.warn(f'未知语气 {tone!r}，按 normal 处理')
         slots = [p['t1'] - p['t0'] for p in phrases]
         pace = float(char.get('pace', 1.0))
-        pitch = float(char.get('pitch', 0.0))
+        pitch = float(char.get('pitch', 0.0)) + float(say.get('lift', 0.0))   # 情绪抬高/压低音高（半音）
         max_fast, max_slow = opts.get('maxFast', 1.3), opts.get('maxSlow', 0.92)
 
         def pick(speed):
@@ -485,6 +485,29 @@ class Voice:
         return results, {'who': say['who'], 'text': say['text'], 'tone': tone, 'voice': f"{char['engine']}/{char['voice']}", 'phrases': reps}
 
 
+def robotize(x):
+    """机器人腔：和 55 Hz 的方波环形调制一部分 + 7 ms 梳状滤波（铁皮罐头味），再切掉低频和高频。原声留一半，保证字还听得清。"""
+    t = np.arange(len(x)) / SR
+    ring = x * np.tanh(3 * np.sin(2 * math.pi * 55 * t))
+    d = dsp.secs(0.007)
+    comb = x.copy()
+    for k in (1, 2, 3):
+        if len(x) > k * d:
+            comb[k * d:] += x[:-k * d] * 0.6 ** k
+    y = 0.5 * x + 0.35 * ring + 0.3 * comb
+    y = dsp.lp(dsp.hp(y, 220.0, 2), 5200, 2)
+    return y * (np.sqrt(np.mean(x ** 2)) / (np.sqrt(np.mean(y ** 2)) + 1e-9))
+
+
+def emphasise(x, t0, stress, db=3.5):
+    """重音：剧本标了 stress 的那几个字加响一点，其余略收（TTS 自己不知道哪个词是包袱）。"""
+    t = t0 + np.arange(len(x)) / SR
+    a, b = stress
+    k = np.clip((t - a + 0.08) / 0.08, 0, 1) * np.clip((b + 0.1 - t) / 0.1, 0, 1)
+    k = k * k * (3 - 2 * k)
+    return x * 10 ** ((k * db - 0.8) / 20)
+
+
 def assign_voices(ev, conf, warn):
     """角色 → 音色配置。优先 voices.json 的 characters；否则按 cast 的 voice（性别/年龄）从 casting 里取本场还没用过的音色。"""
     chars = {}
@@ -567,6 +590,10 @@ def build(ev, chars, models_dir, cache_dir, opts, warn):
             f_hp = 75.0 if char.get('gender') == 'male' else 110.0
             line_buf_t0 = res[0]['t0']
             for r in res:
+                if s.get('robot'):
+                    r['audio'] = robotize(r['audio'])
+                if s.get('stress'):
+                    r['audio'] = emphasise(r['audio'], r['t0'], s['stress'])
                 a = dsp.hp(r['audio'] * g * dsp.db(r['tone'][0]), f_hp, 2)
                 if abs(r['tone'][1]) > 0.1:
                     a = dsp.shelf(a, 5000, r['tone'][1], 'high')

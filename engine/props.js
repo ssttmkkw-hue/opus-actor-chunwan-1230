@@ -96,6 +96,11 @@ export const PROPS = {
     name: '书', size: 0.2, grip: { k: 1.3, rot: 0.1, follow: 0.4, under: true }, ground: 0.02,
     draw(ctx, st) { const w = 0.16, h = 0.21; sh(ctx); ctx.fillStyle = st.color || '#5a6fae'; rr(ctx, -w / 2, -h / 2, w, h, 0.01); ctx.fill(); sh(ctx, false); ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(-w * 0.3, -h * 0.3, w * 0.6, h * 0.14); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(-w / 2, -h / 2, w * 0.1, h); },
   },
+  placard: { // 接站的纸板牌：state.text 写在上面的字
+    name: '接站牌', size: 0.3, upright: true, grip: { k: 0.7, rot: 0, follow: 0, dy: 0.22, under: false }, ground: 0.13,
+    draw(ctx, st) { const w = 0.38, h = 0.23; ctx.fillStyle = '#8a6a48'; ctx.fillRect(-0.012, 0, 0.024, 0.27); sh(ctx); ctx.fillStyle = '#e9d8b4'; rr(ctx, -w / 2, -h / 2, w, h, 0.012); ctx.fill(); sh(ctx, false); ctx.strokeStyle = 'rgba(120,85,45,0.5)'; ctx.lineWidth = 0.006; ctx.strokeRect(-w / 2 + 0.012, -h / 2 + 0.012, w - 0.024, h - 0.024);
+      const s = st.text || '接站'; ctx.fillStyle = '#1f1a18'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 ${Math.min(0.13, 0.33 / s.length)}px "LXGW WenKai","Noto Serif CJK SC","Noto Serif SC","WenQuanYi Zen Hei",serif`; ctx.fillText(s, 0, 0.005); },
+  },
   key: {
     name: '钥匙', size: 0.09, grip: { k: 1.6, rot: 0.6, follow: 0.4, under: true },
     draw(ctx) { sh(ctx); ctx.strokeStyle = '#d9b54a'; ctx.lineWidth = 0.014; ctx.beginPath(); ctx.arc(-0.03, 0, 0.022, 0, TAU); ctx.moveTo(-0.008, 0); ctx.lineTo(0.055, 0); ctx.moveTo(0.035, 0); ctx.lineTo(0.035, 0.022); ctx.moveTo(0.052, 0); ctx.lineTo(0.052, 0.018); ctx.stroke(); sh(ctx, false); },

@@ -4,8 +4,8 @@
  "dur": 189.647,
  "set": "spring_home",
  "sample_rate": 48000,
- "generated_at": "2026-12-30 16:03:05",
- "events_hash": "0e21255ea313d419",
+ "generated_at": "2026-12-30 16:42:46",
+ "events_hash": "beb2fdd6b674e851",
  "stems": {
   "ambience": {
    "lufs": -50.01,
@@ -29,10 +29,10 @@
    "dc": 0.0
   },
   "voice": {
-   "lufs": -15.64,
-   "peak_db": -1.55,
-   "rms_db": -22.41,
-   "dc": 1e-06
+   "lufs": -15.63,
+   "peak_db": -1.34,
+   "rms_db": -22.42,
+   "dc": 2e-06
   }
  },
  "score": "auto（没有 audio/scores/gala-robot.json，按节拍说明自动编配）",
@@ -486,7 +486,7 @@
       "cer": 1.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0125
      },
      {
       "text": "人",
@@ -566,14 +566,14 @@
       "cer": 1.0,
       "pcer": 1.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0075
      }
     ],
     "line_heard": {
-     "sensevoice": "祝人新年后",
-     "paraformer": "祝人新年考"
+     "sensevoice": "主人新年扣",
+     "paraformer": "祝人性年扣"
     },
-    "line_cer": 0.4,
+    "line_cer": 0.2,
     "line_pcer": 0.2
    },
    {
@@ -654,7 +654,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.015
+      "onset_err": 0.0175
      }
     ],
     "line_heard": {
@@ -716,20 +716,20 @@
       "overrun": -0.004,
       "speedup_total": 1.17,
       "heard": {
-       "sensevoice": "会包饺子不",
+       "sensevoice": "会包饺子布",
        "paraformer": "汇包饺子布"
       },
-      "cer": 0.0,
+      "cer": 0.2,
       "pcer": 0.0,
       "fit": "ok",
       "onset_err": 0.0225
      }
     ],
     "line_heard": {
-     "sensevoice": "会包饺子不",
+     "sensevoice": "会包饺子布",
      "paraformer": "汇包饺子布"
     },
-    "line_cer": 0.0,
+    "line_cer": 0.2,
     "line_pcer": 0.0
    },
    {
@@ -844,7 +844,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      },
      {
       "text": "统",
@@ -864,7 +864,7 @@
       "cer": 1.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0075
      },
      {
       "text": "更",
@@ -924,11 +924,11 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.0325
      }
     ],
     "line_heard": {
-     "sensevoice": "系统更先中",
+     "sensevoice": "系痛更心重",
      "paraformer": "系统更新中"
     },
     "line_cer": 0.0,
@@ -1284,7 +1284,7 @@
       "cer": 1.0,
       "pcer": 1.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0125
      },
      {
       "text": "圈",
@@ -1304,7 +1304,7 @@
       "cer": 2.0,
       "pcer": 2.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.01
      },
      {
       "text": "老",
@@ -1319,9 +1319,9 @@
       "speedup_total": 1.22,
       "heard": {
        "sensevoice": "烙一",
-       "paraformer": "印"
+       "paraformer": "烙印"
       },
-      "cer": 1.0,
+      "cer": 2.0,
       "pcer": 1.0,
       "fit": "ok",
       "onset_err": 0.0025
@@ -1348,7 +1348,7 @@
      }
     ],
     "line_heard": {
-     "sensevoice": "没风圈老坏",
+     "sensevoice": "蜜风圈老坏",
      "paraformer": "密封圈老坏"
     },
     "line_cer": 0.2,
@@ -1412,7 +1412,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.0125
      },
      {
       "text": "不",
@@ -1432,7 +1432,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.0125
      },
      {
       "text": "吃",
@@ -1452,7 +1452,7 @@
       "cer": 2.0,
       "pcer": 2.0,
       "fit": "ok",
-      "onset_err": 0.0075
+      "onset_err": 0.015
      },
      {
       "text": "饭",
@@ -1472,15 +1472,15 @@
       "cer": 1.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.01
+      "onset_err": 0.0
      }
     ],
     "line_heard": {
-     "sensevoice": "机器人不吃饭",
+     "sensevoice": "机器人不知粪",
      "paraformer": "机器人不知分"
     },
-    "line_cer": 0.0,
-    "line_pcer": 0.0
+    "line_cer": 0.333,
+    "line_pcer": 0.333
    },
    {
     "who": "ashu",
@@ -1506,7 +1506,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.01
      },
      {
       "text": "量",
@@ -1526,7 +1526,7 @@
       "cer": 1.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      },
      {
       "text": "低",
@@ -1546,15 +1546,15 @@
       "cer": 1.0,
       "pcer": 1.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      }
     ],
     "line_heard": {
-     "sensevoice": "电量低",
-     "paraformer": "电量的"
+     "sensevoice": "电量丽",
+     "paraformer": ""
     },
-    "line_cer": 0.0,
-    "line_pcer": 0.0
+    "line_cer": 0.333,
+    "line_pcer": 0.333
    },
    {
     "who": "amei",
@@ -1624,8 +1624,8 @@
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 1.015,
-      "final": 0.575,
-      "overrun": 0.021,
+      "final": 0.57,
+      "overrun": 0.016,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "阿姨",
@@ -1728,7 +1728,7 @@
       "text": "机器人怎么吃上了",
       "t0": 151.955,
       "slot": 1.961,
-      "natural": 1.87,
+      "natural": 1.865,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 1.015,
@@ -1844,7 +1844,7 @@
       "overrun": 0.016,
       "speedup_total": 0.92,
       "heard": {
-       "sensevoice": "那",
+       "sensevoice": "骂",
        "paraformer": "妈"
       },
       "cer": 0.0,
@@ -1854,7 +1854,7 @@
      }
     ],
     "line_heard": {
-     "sensevoice": "那",
+     "sensevoice": "骂",
      "paraformer": "妈"
     },
     "line_cer": 0.0,
@@ -1938,7 +1938,7 @@
       "cer": 1.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      },
      {
       "text": "年",
@@ -1998,7 +1998,7 @@
       "cer": 1.0,
       "pcer": 1.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.01
      }
     ],
     "line_heard": {
@@ -2018,13 +2018,13 @@
       "text": "过年好",
       "t0": 183.497,
       "slot": 0.735,
-      "natural": 0.8,
+      "natural": 0.79,
       "strategy": "carrier",
-      "tts_speed": 1.1,
-      "stretch": 0.986,
+      "tts_speed": 1.05,
+      "stretch": 1.075,
       "final": 0.74,
       "overrun": 0.005,
-      "speedup_total": 1.09,
+      "speedup_total": 1.07,
       "heard": {
        "sensevoice": "过年好",
        "paraformer": "过年好"
@@ -2111,33 +2111,35 @@
     "line_pcer": 0.0
    }
   ],
-  "tts_calls": 246,
-  "cache_hits": 36,
+  "tts_calls": 2,
+  "cache_hits": 280,
   "asr_models": [
    "sensevoice",
    "paraformer"
   ],
   "rubberband": true,
-  "bus_limiter_db": -10.84,
+  "bus_limiter_db": -9.65,
   "onsets": {
    "checked": 72,
    "overlapped_not_measured": 0,
    "missing": 0,
-   "max_abs_ms": 22.5,
+   "max_abs_ms": 32.5,
    "within_tol": 72,
    "tol_ms": 60.0
   },
   "summary": {
    "lines": 34,
    "phrases": 72,
-   "line_cer_mean": 0.046,
-   "line_pcer_mean": 0.027,
+   "line_cer_mean": 0.065,
+   "line_pcer_mean": 0.046,
    "lines_failed": [
     "小满回来啦？",
     "主，人。新，年，好。",
     "哎哟，做得真像人！",
     "哟，怎么漏水了？",
-    "密，封，圈，老，化。"
+    "密，封，圈，老，化。",
+    "机器人，不，吃，饭。",
+    "电，量，低。"
    ],
    "lines_unverified": [],
    "phrases_failed": [
@@ -2179,7 +2181,7 @@
    ],
    "natural_sec_per_syllable_by_length": {
     "4字以上": 0.267,
-    "2-3字": 0.273,
+    "2-3字": 0.272,
     "1字": 0.365
    },
    "phrases_not_fitting": [
@@ -2198,79 +2200,79 @@
   }
  },
  "loudness": {
-  "premaster_lufs": -18.51,
+  "premaster_lufs": -18.49,
   "target_lufs": -16.0,
   "master_gain_db": 1.5,
-  "limiter_max_reduction_db": -0.51,
+  "limiter_max_reduction_db": -0.85,
   "m4a": {
-   "integrated_lufs": -17.1,
-   "lra": 17.9,
-   "true_peak_dbfs": -1.9
+   "integrated_lufs": -17.0,
+   "lra": 17.8,
+   "true_peak_dbfs": -2.0
   },
   "wav": {
    "integrated_lufs": -17.0,
    "true_peak_dbfs": -2.0,
-   "python_lufs": -17.01
+   "python_lufs": -17.0
   },
-  "dialogue_lufs": -15.64,
+  "dialogue_lufs": -15.63,
   "clipped_samples": 0,
   "dc_offset": 0.0,
   "dead_silence_gaps": [],
   "short_term": {
-   "max": -13.6,
+   "max": -13.5,
    "at": 31.5,
    "curve_every_5s": [
     -31.5,
     -26.0,
     -16.7,
     -21.7,
-    -18.4,
-    -30.2,
-    -13.6,
-    -19.0,
-    -16.1,
-    -15.9,
-    -17.4,
     -18.3,
+    -30.2,
+    -13.5,
+    -19.5,
+    -16.1,
+    -15.8,
+    -17.4,
+    -18.2,
     -25.5,
+    -20.5,
     -19.1,
-    -19.2,
     -26.0,
     -19.2,
     -35.9,
-    -18.5,
-    -16.8,
+    -18.4,
+    -16.7,
     -49.0,
-    -18.0,
+    -17.9,
     -33.5,
-    -20.1,
-    -19.7,
-    -18.9,
-    -18.5,
+    -19.9,
+    -18.8,
+    -19.3,
     -18.6,
-    -16.5,
+    -18.5,
+    -16.6,
     -42.6,
-    -16.1,
+    -16.0,
     -37.7,
-    -16.1,
+    -16.0,
     -18.2,
     -41.8,
     -32.5,
-    -22.8,
+    -22.4,
     -23.8
    ]
   }
  },
  "file": {
   "path": "audio/out/gala-robot.m4a",
-  "bytes": 3901219,
+  "bytes": 3904208,
   "duration": 189.647,
-  "bit_rate": 164567,
+  "bit_rate": 164693,
   "codec": "aac",
   "sample_rate": 48000,
   "channels": 2
  },
  "spectrograms": "$AUDIO_CACHE/work/gala-robot",
  "warnings": [],
- "build_seconds": 857.4
+ "build_seconds": 167.0
 }
