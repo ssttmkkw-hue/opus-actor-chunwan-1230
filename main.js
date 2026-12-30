@@ -15,7 +15,7 @@ const $ = (id) => document.getElementById(id);
 let show = null, T = 0, playing = false, last = 0, audio = null, meta = null;
 
 // 节目单：origin 说明这份剧本是谁写的（见 README "三类数据的区分"）
-const ORIGIN = { human: ['人工编写', ''], 'model-dev': ['模型生成 · 开发期离线', 'model'], 'model-api': ['模型生成 · API 调用', 'model'] };
+const ORIGIN = { human: ['人工编写', ''], 'model-dev': ['模型生成 · 开发期离线', 'model'], 'model-studio': ['Claude Opus 编写 · 开发期', 'model'], 'model-api': ['模型生成 · API 调用', 'model'] };
 const list = await (await fetch('./shows/index.json')).json();
 const groups = {};
 for (const s of list) { const g = (ORIGIN[s.origin || 'human'] || ORIGIN.human)[0]; (groups[g] = groups[g] || []).push(s); }

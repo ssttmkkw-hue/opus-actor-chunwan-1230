@@ -17,9 +17,18 @@ npm run serve
 
 然后打开 <http://localhost:8080/>。右上角选剧目，空格播放/暂停，可以拖动时间轴。不需要安装任何依赖，没有构建步骤。
 
-不想跑代码：`docs/media/video/` 下是九段演出的成片（带声音），`docs/media/sheets/` 下是每段的全片联系表。
+不想跑代码：`docs/media/video/` 下是各段演出的成片（带声音），`docs/media/sheets/` 下是每段的全片联系表。
 
 ## 节目单
+
+**春晚小品（2026-12-30 起，表演层 2，进展见 [`docs/progress.md`](docs/progress.md)）**
+
+| 剧目 | 类型 | 布景 | 时长 | 剧本来源 | 成片 |
+|---|---|---|---|---|---|
+| **厚红包** | 小品 · 四人 · 推让红包、私房钱 | 除夕夜的客厅 | 155.9 s | Claude Opus（开发期） | [视频](docs/media/video/gala-redpack.mp4) · [联系表](docs/media/sheets/gala-redpack.jpg) |
+| **机器人回家过年** | 小品 · 三人 · 真人假扮机器人 | 除夕夜的客厅 | 189.6 s | Claude Opus（开发期） | [视频](docs/media/video/gala-robot.mp4) · [联系表](docs/media/sheets/gala-robot.jpg) |
+
+**原有九段**
 
 | 剧目 | 类型 | 布景 | 时长 | 剧本来源 | 成片 |
 |---|---|---|---|---|---|
@@ -39,7 +48,7 @@ npm run serve
 |---|---|
 | **真实的在线模型调用** | `node tools/generate.mjs new --id x --story "…" --provider anthropic`。代码写好了，但**没有实际跑过**：开发环境里没有密钥，也没有得到使用付费接口的授权。节目单里没有任何一段属于这一类，播放器也不在播放时调用任何模型 |
 | **开发期生成的数据** | 五个 `shows/gen-*.json`。开发期间由独立的模型实例生成：它们只拿到格式文档、资源目录、一段故事和检查器的文字反馈，看不到画面和引擎代码。脚本**原样保存，没有人工修改**，每个文件里的 `origin` 字段记录了模型档位、轮数和原始故事；逐轮反馈在 `shows/gen/*.log.json` |
-| **人工编写的脚本 / 本地规则** | 四个人工剧本（`two-tickets`、`umbrella`、`surprise`、`casket`）；以及全部"表演"本身——走位、够不够得着、听的人的反应、镜头——都是本地的确定性规则，不是模型实时生成的 |
+| **人工编写的脚本 / 本地规则** | 两个春晚小品（`gala-*`，由 Claude Opus 在开发期写成，并看着画面反复修改，不是一次生成）；四个原有剧本（`two-tickets`、`umbrella`、`surprise`、`casket`）；以及全部"表演"本身——走位、够不够得着、听的人的反应、镜头——都是本地的确定性规则，不是模型实时生成的 |
 
 播放器里每段演出都带着来源标记，不会把后两类显示成"实时 AI"。详见 `shows/gen/README.md`。
 
@@ -86,7 +95,7 @@ npm run serve
 | 5 | 剧本与表演指令格式 | `docs/script-format.md`、自动生成的资源目录 `docs/catalog.md` |
 | 6 | 技术路线比较报告 | `docs/route-comparison.md`；三条候选路线的样片和笔记在 `research/`；路线 D 在 `render3d/NOTES.md` |
 | 7 | 截图、代表帧、视频 | `docs/media/`：`video/`（成片）、`sheets/`（联系表）、`iterations/`（改前改后）、`routes/`、`route-d/`、`cast/`、`sets/` |
-| 8 | 自动化测试与性能结果 | `npm test`（27 项）；`npm run qa`；`docs/perf.md` |
+| 8 | 自动化测试与性能结果 | `npm test`（37 项）；`npm run qa`；`docs/perf.md` |
 | 9 | 已解决与未解决的问题 | `docs/iteration-log.md`（逐轮记录 + 未解决清单）；下文摘要 |
 | 10 | 后续发展方向 | 下文 |
 

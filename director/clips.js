@@ -39,7 +39,7 @@ function pickHand(a, st, prefer) {
 function restGoal(st, side) { return st.rest[side] || 'hang'; }
 function restore(a, st, side, t, dur = 0.6) { a.hand(side, t, dur, restGoal(st, side), { grip: st.hold[side] ? 0.9 : 0.3 }); a.shape(side, t + dur * 0.4, st.shapeRest[side] || 'relaxed'); }
 function setRest(st, side, goal, shape) { st.rest[side] = goal; if (shape !== undefined) st.shapeRest[side] = shape; }
-const paceTab = { slow: [0.62, 'slow'], normal: [0.95, 'normal'], walk: [0.95, 'normal'], brisk: [1.35, 'brisk'], quick: [1.35, 'brisk'], fast: [1.5, 'brisk'], hurry: [1.6, 'brisk'], run: [2.5, 'run'], hesitant: [0.58, 'slow'], sneak: [0.55, 'sneak'], tiptoe: [0.55, 'sneak'], heavy: [0.6, 'heavy'], tired: [0.6, 'heavy'], sad: [0.58, 'heavy'], light: [1.05, 'light'], happy: [1.1, 'light'], skip: [1.25, 'light'], old: [0.72, 'old'] };
+const paceTab = { slow: [0.62, 'slow'], normal: [0.95, 'normal'], walk: [0.95, 'normal'], brisk: [1.35, 'brisk'], quick: [1.35, 'brisk'], fast: [1.5, 'brisk'], hurry: [1.6, 'brisk'], run: [2.5, 'run'], hesitant: [0.58, 'slow'], sneak: [0.55, 'sneak'], tiptoe: [0.55, 'sneak'], heavy: [0.6, 'heavy'], tired: [0.6, 'heavy'], sad: [0.58, 'heavy'], light: [1.05, 'light'], happy: [1.1, 'light'], skip: [1.25, 'light'], old: [0.72, 'old'], robot: [0.6, 'robot'], strut: [0.9, 'strut'] };
 function paceOf(a, pace) {
   let [sp, g] = paceTab[pace] || paceTab.normal; const base = a.def.gaitStyle;
   if (base && (g === 'normal' || g === 'slow')) { g = base; sp *= a.def.speedK ?? 0.82; }
@@ -287,6 +287,51 @@ const G = {
   listen(C, a, st, t, p, k) { // 侧耳听：停住、头微偏、眼睛转向一边
     const h = p.hold ?? 1.2; const sd = p.side === 'left' ? -1 : 1; a.pulse('headRoll', t, t + 0.3, t + 0.3 + h, 0.09 * sd, 0); a.pulse('headYaw', t, t + 0.3, t + 0.3 + h, -0.22 * sd, 0); a.fxPulse(t, { brow: 0.5, wide: 0.3 }, 0.2, h, 0.3); a.tr.energy.to(t, t + 0.15, 0.2); a.tr.energy.to(t + h, t + h + 0.5, 1); return t + 0.4 + h * 0.6;
   },
+  // —— 第三批：小品 ——
+  cup_fist(C, a, st, t, p, k) { // 抱拳拜年：两手在胸前合拢，连摇几下，微微躬身
+    if (st.hold.L || st.hold.R) return G.bow(C, a, st, t, { hold: 0.3 }, 0.6 * k); const n = p.times ?? 3; const g = (dy, df = 0) => ({ loc: [0.25 + df, -0.09 + dy, -0.15], pole: HAND.hold.pole }); let x = t + 0.38;
+    for (const s of ['L', 'R']) { a.hand(s, t, 0.36, g(0), { ease: 'out' }); a.shape(s, t + 0.15, 'fist'); }
+    a.key('lean', t + 0.1, t + 0.5, 0.17 * k); for (let i = 0; i < n; i++) { for (const s of ['L', 'R']) { a.hand(s, x, 0.13, g(-0.06, 0.03)); a.hand(s, x + 0.13, 0.15, g(0.02)); } a.pulse('headPitch', x, x + 0.13, x + 0.28, 0.1, 0.03); x += 0.29; }
+    const h = p.hold ?? 0.35; a.key('headPitch', x + h, x + h + 0.4, 0); a.key('lean', x + h, x + h + 0.5, 0); restore(a, st, 'R', x + h, 0.55); restore(a, st, 'L', x + h + 0.03, 0.55); return x + h + 0.2;
+  },
+  double_take(C, a, st, t, p, k) { // 二次反应：看了一眼没当回事 → 转开 → 愣住 → 猛地甩回来
+    const tg = C.target(p.at ?? p.to, a, t); if (tg === undefined) return t; const h0 = p.gap ?? 0.75; const off = (tt) => { const h = a.approxHead(tt), w = typeof tg === 'function' ? tg(tt) : tg || h; return [h[0] - sgn(w[0] - h[0]) * 1.6, h[1] - 0.05, h[2] + 2.4]; };
+    a.gazeAt(t, tg, { headW: 0.6, headDur: 0.32 }); a.gazeAt(t + 0.62, off, { headW: 0.75, headDur: 0.42 }); const x = t + 0.62 + h0; a.tr.energy.to(x - 0.35, x - 0.28, 0); a.tr.energy.to(x, x + 0.1, 1);
+    a.fxPulse(x - 0.22, { wide: 0.5 }, 0.1, 0.05, 0.05); a.tr.gazeE.to(x, x + 0.07, tg, 'out'); a.tr.gazeH.to(x + 0.03, x + 0.22, tg, 'out'); a.tr.headW.to(x + 0.03, x + 0.22, 0.95);
+    a.fxPulse(x, { wide: 1, brow: 1, open: 0.35 * k, mouthW: -0.3 }, 0.07, 0.7, 0.5); a.pulse('lean', x, x + 0.16, x + 1.0, 0.12 * k, 0); a.pulse('hipDy', x, x + 0.12, x + 0.5, -0.03, 0); a.pulse('shrugL', x, x + 0.12, x + 0.8, 0.8, 0); a.pulse('shrugR', x, x + 0.12, x + 0.8, 0.8, 0);
+    st.attnFn = tg; C.markLook(a.id, t, x + 1.2); return x + 0.8;
+  },
+  slow_burn(C, a, st, t, p, k) { // 慢慢转过头来，面无表情地盯住
+    const tg = C.target(p.at ?? p.to, a, t); if (tg === undefined) return t; const d = p.dur ?? 1.3, h = p.hold ?? 0.9; a.tr.gazeE.to(t + d * 0.35, t + d * 0.6, tg, 'inOut'); a.tr.gazeH.to(t, t + d, tg, 'inOut'); a.tr.headW.to(t, t + d, 0.92); C.turnIfNeeded(a, st, t + 0.2, tg, true);
+    a.fxPulse(t, { lid: 0.18, smile: -0.25, brow: -0.15 }, d, h, 0.5); a.tr.energy.to(t + d * 0.8, t + d, 0.1); a.tr.energy.to(t + d + h, t + d + h + 0.4, 1); st.attn = p.at ?? p.to; st.attnFn = tg; C.markLook(a.id, t, t + d + h + 0.5); return t + d + h * 0.5;
+  },
+  deadpan(C, a, st, t, p, k) { // 面无表情地转向观众，停住，眨一下眼
+    const h = p.hold ?? 1.2; const fr = C.target('audience', a, t); a.gazeAt(t, fr, { headW: 1, headDur: 0.35, eyeDur: 0.12 }); a.tr.energy.to(t + 0.35, t + 0.45, 0); a.tr.energy.to(t + 0.4 + h, t + 0.7 + h, 1);
+    a.fxPulse(t, { lid: 0.12, smile: -0.12, mouthW: 0.2 }, 0.2, h + 0.2, 0.3); a.blinks.push(t + 0.4 + h * 0.6); if (st.attnFn !== undefined) a.gazeAt(t + 0.45 + h, st.attnFn, { headW: 0.75 }); C.markLook(a.id, t, t + h + 0.6); return t + 0.45 + h;
+  },
+  weak_knees(C, a, st, t, p, k) { // 腿一软，又撑住
+    a.key('hipDy', t, t + 0.18, -0.1 * k, 'in'); a.key('hipDy', t + 0.34, t + 0.75, -0.03 * k); a.key('hipDy', t + 0.9, t + 1.3, 0); a.pulse('side', t, t + 0.2, t + 0.9, 0.07 * k, 0); a.pulse('lean', t, t + 0.18, t + 0.9, 0.1 * k, 0);
+    for (const s of ['L', 'R']) if (!st.hold[s] && restGoal(st, s) === 'hang') { a.hand(s, t + 0.04, 0.2, { loc: [0.12, -0.22, 0.24], pole: HAND.out.pole }, { ease: 'out' }); a.shape(s, t + 0.08, 'open'); restore(a, st, s, t + 0.75, 0.5); } return t + 1.0;
+  },
+  chest_thump(C, a, st, t, p, k) { // 拍胸脯打包票
+    const s = pickHand(a, st, p.hand); if (!s) return t; let x = t + 0.3; a.hand(s, t, 0.26, { loc: [0.24, -0.1, -0.08], pole: HAND.chest.pole }); a.shape(s, t + 0.1, 'flat'); a.key('lean', t, t + 0.3, -0.06 * k);
+    for (let i = 0; i < (p.times ?? 2); i++) { a.hand(s, x, 0.09, { loc: [0.14, -0.08, -0.15], pole: HAND.chest.pole }, { ease: 'in' }); a.pulse('lean', x + 0.07, x + 0.11, x + 0.25, -0.09 * k, -0.06 * k); C.sfx(x + 0.09, 'tap', { who: a.id }); a.hand(s, x + 0.1, 0.14, { loc: [0.24, -0.1, -0.08], pole: HAND.chest.pole }); x += 0.28; }
+    a.key('lean', x + 0.2, x + 0.7, 0); restore(a, st, s, x + 0.1, 0.5); return x + 0.2;
+  },
+  open_pocket(C, a, st, t, p, k) { // 两手把衣兜撑开（"放这儿"），保持到 relax
+    for (const s of ['L', 'R']) if (!st.hold[s]) { const g = { loc: [0.17, -0.3, s === 'R' ? 0.03 : -0.09], pole: [-0.5, -0.3, 0.9] }; a.hand(s, t, 0.35, g, { ease: 'back' }); a.shape(s, t + 0.15, 'fist'); setRest(st, s, g, 'fist'); }
+    a.pulse('hipDy', t + 0.2, t + 0.32, t + 0.6, 0.015, 0); a.key('lean', t, t + 0.4, -0.08 * k); return t + 0.6;
+  },
+  // —— 个人小习惯（director/persona.js 的 habits 会自动用，也可以在剧本里点名） ——
+  rub_belly(C, a, st, t, p, k) { const s = pickHand(a, st, p.hand); if (!s) return t; const c = (i) => ({ loc: [0.23 + 0.0 * i, -0.26 + 0.035 * Math.cos(i * 1.57), -0.1 + 0.045 * Math.sin(i * 1.57)], pole: HAND.belly.pole }); a.hand(s, t, 0.4, c(0)); a.shape(s, t + 0.2, 'open'); for (let i = 1; i <= 5; i++) a.hand(s, t + 0.2 + i * 0.22, 0.22, c(i)); restore(a, st, s, t + 1.6, 0.55); return t + 1.8; },
+  smooth_apron(C, a, st, t, p, k) { for (const s of ['L', 'R']) if (!st.hold[s]) { a.hand(s, t, 0.35, { loc: [0.19, -0.2, -0.04], pole: HAND.belly.pole }); a.shape(s, t + 0.15, 'flat'); a.hand(s, t + 0.4, 0.4, { loc: [0.18, -0.35, 0.02], pole: HAND.belly.pole }); restore(a, st, s, t + 1.0, 0.5); } a.pulse('headPitch', t + 0.1, t + 0.4, t + 1.1, 0.12, 0); return t + 1.3; },
+  hand_on_hip_beat(C, a, st, t, p, k) { const s = pickHand(a, st, p.hand); if (!s) return t; a.hand(s, t, 0.4, 'hip'); a.pulse('hipSide', t, t + 0.4, t + 2.0, 0.02 * (s === 'R' ? 1 : -1), 0); restore(a, st, s, t + 1.7, 0.5); return t + 2.0; },
+  hands_folded(C, a, st, t, p, k) { if (st.hold.L || st.hold.R) return t; a.hand('R', t, 0.5, { loc: [0.18, -0.29, -0.13], pole: HAND.fold.pole }); a.hand('L', t + 0.06, 0.5, { loc: [0.2, -0.27, -0.13], pole: HAND.fold.pole }); restore(a, st, 'R', t + 1.6, 0.6); restore(a, st, 'L', t + 1.62, 0.6); return t + 2.1; },
+  nod_slow(C, a, st, t, p, k) { let x = t; for (let i = 0; i < 3; i++) { a.pulse('headPitch', x, x + 0.26, x + 0.6, 0.09, 0); x += 0.58; } return x; },
+  bounce(C, a, st, t, p, k) { let x = t; for (let i = 0; i < 3; i++) { a.pulse('hipDy', x, x + 0.13, x + 0.36, -0.022 * k, 0); a.pulse('side', x, x + 0.16, x + 0.38, 0.03 * (i % 2 ? 1 : -1), 0); x += 0.4; } return x; },
+  swing_arms(C, a, st, t, p, k) { let x = t; for (let i = 0; i < 3; i++) { const f = i % 2 ? -0.09 : 0.13; a.hand('L', x, 0.34, { loc: [f, -0.36, 0.05], pole: HAND.hang.pole }); a.hand('R', x, 0.34, { loc: [0.04 - f, -0.36, 0.05], pole: HAND.hang.pole }); a.pulse('twist', x, x + 0.3, x + 0.6, i % 2 ? -0.06 : 0.06, 0); x += 0.36; } restore(a, st, 'L', x, 0.45); restore(a, st, 'R', x, 0.45); return x + 0.5; },
+  tuck_hair(C, a, st, t, p, k) { const s = pickHand(a, st, p.hand); if (!s) return t; a.hand(s, t, 0.42, { loc: [0.12, 0.16, 0.0], pole: HAND.cheek.pole }); a.hand(s, t + 0.46, 0.3, { loc: [0.0, 0.14, 0.03], pole: HAND.cheek.pole }); a.pulse('headRoll', t + 0.2, t + 0.55, t + 1.2, (s === 'R' ? 1 : -1) * -0.07, 0); restore(a, st, s, t + 0.95, 0.55); return t + 1.3; },
+  push_glasses(C, a, st, t, p, k) { const s = pickHand(a, st, p.hand); if (!s) return t; a.hand(s, t, 0.42, { loc: [0.2, 0.17, -0.08], pole: HAND.eye.pole }); a.shape(s, t + 0.2, 'point'); a.hand(s, t + 0.48, 0.14, { loc: [0.19, 0.21, -0.08], pole: HAND.eye.pole }, { ease: 'out' }); a.pulse('headPitch', t + 0.45, t + 0.6, t + 1.0, -0.05, 0); restore(a, st, s, t + 0.8, 0.55); return t + 1.2; },
   freeze(C, a, st, t, p, k) { const h = p.hold ?? 1.0; a.tr.energy.to(t, t + 0.1, 0); a.tr.energy.to(t + h, t + h + 0.5, 1); return t + 0.2; },
   tremble(C, a, st, t, p, k) { let x = t; const n = Math.round((p.hold ?? 1.2) / 0.1); for (let i = 0; i < n; i++) { a.key('hipSide', x, x + 0.05, 0.006 * k * (i % 2 ? 1 : -1), 'linear'); a.key('shrugL', x, x + 0.05, 0.4 + 0.15 * (i % 2), 'linear'); a.key('shrugR', x, x + 0.05, 0.4 + 0.15 * ((i + 1) % 2), 'linear'); x += 0.1; } a.key('hipSide', x, x + 0.1, 0); a.key('shrugL', x, x + 0.3, 0); a.key('shrugR', x, x + 0.3, 0); return t + 0.4; },
 };
@@ -323,6 +368,13 @@ export const CLIPS = {
     if (typeof spec === 'string') spec = { [spec]: p.level ?? 1 };
     const ok = {}; for (const k in spec) { const n = emoName(k); if (n) ok[n] = (ok[n] || 0) + spec[k]; else C.warn(`未知情绪 "${k}"（${a.id}），已忽略`); }
     const dur = { slow: 1.5, normal: 0.65, quick: 0.25 }[p.speed || 'normal'] ?? 0.65;
+    if (C.acting >= 2) {
+      let shown = emoMix(ok);
+      if (p.hide) { // 强颜欢笑：嘴在笑、眼睛不笑（真笑才会牵动眼轮匝肌），嘴角一边高一边低；真实情绪由 microLeaks 漏出来
+        shown = { ...shown, squint: (shown.squint || 0) * 0.15, smileEye: 0, mouthSkew: (shown.mouthSkew || 0) + 0.45, browAng: (shown.browAng || 0) + 0.25, teeth: 0.4 };
+        const hid = typeof p.hide === 'string' ? { [p.hide]: 1 } : p.hide; for (const k in hid) if (!emoName(k)) C.warn(`hide 里的情绪 "${k}" 不存在（${a.id}）`); C.masks.push({ id: a.id, t: t + dur * 0.3, shown, hide: hid, sweat: p.sweat }); }
+      a.emoteStaged(t, shown, dur); st.emo = ok; return t + Math.min(dur, 0.4);
+    }
     a.emote(t, ok, dur, p.speed === 'quick' ? 'out' : 'inOut'); st.emo = ok; return t + Math.min(dur, 0.4);
   } },
 
@@ -332,7 +384,10 @@ export const CLIPS = {
     const pace = { slow: 0.82, hesitant: 0.85, soft: 0.92, whisper: 0.9, normal: 1, quick: 1.2, fast: 1.25, loud: 1.0, shout: 1.0, cold: 0.95, shaky: 0.88 }[tone] ?? 1;
     if (p.emo) CLIPS.feel.fn(C, a, st, t - 0.15, { emo: p.emo, level: p.level, speed: 'normal' });
     if (tone === 'hesitant') t += 0.35;
+    if (p.punch && C.acting >= 2 && p.sync !== 'with') t += p.pre ?? 0.3; // 抖包袱之前垫一口气
     const plan = speechPlan(text, pace * (a.def.voice?.pace ?? 1)); const amp = { whisper: 0.5, soft: 0.75, loud: 1.25, shout: 1.5, cold: 0.8 }[tone] ?? 1;
+    // 重音：stress 指定的词 —— 头一点、眉一抬、手的落点都对准它
+    let stressT = null; if (p.stress) { const i = text.indexOf(p.stress); if (i < 0) C.warn(`stress "${p.stress}" 不在台词里（${a.id}）`); else { const n = [...text.slice(0, i)].filter((c) => /[㐀-鿿]/.test(c)).length; const y = plan.syl[n]; if (y) { stressT = y.t; a.pulse('headPitch', t + stressT - 0.06, t + stressT + 0.1, t + stressT + 0.5, 0.12 * amp, 0); a.fxPulse(t + stressT - 0.05, { brow: 0.6, wide: 0.25 }, 0.1, 0.25, 0.35); } } }
     // 说话前的一口气
     a.pulse('shrugL', t - 0.22, t - 0.04, t + 0.4, 0.3, 0); a.pulse('shrugR', t - 0.22, t - 0.04, t + 0.4, 0.3, 0);
     // 口型：每个音节一个开合
@@ -349,8 +404,13 @@ export const CLIPS = {
     const end = t + plan.dur;
     // 说话的人：开口前看向对方（除非正在躲避目光）
     const to = p.to; if (to && C.actors[to] && !st.avoid && !C.lookedRecently(a.id, t - 0.6, t + 0.2)) { a.gazeAt(t - 0.12, C.target(to, a, t), { headW: 0.75 }); st.attn = to; st.attnFn = C.target(to, a, t); }
-    C.subs.push({ t0: t - 0.05, t1: end + 0.45, text, who: a.id });
-    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan });
+    if (p.aside && C.acting >= 2) { // 旁白（对观众说）：上身探向观众，手挡在嘴边背着别人；说完再转回去
+      const prev = st.attnFn === undefined ? null : st.attnFn; a.gazeAt(t - 0.4, C.target('audience', a, t), { headW: 1, headDur: 0.32 }); a.gazeAt(end + 0.12, prev, { headW: 0.75, headDur: 0.35 }); C.markLook(a.id, t - 0.4, end + 0.3);
+      const o = C.actors[C.otherActor(a.id)]; const ox = o ? o.path.posEnd()[0] - a.path.posEnd()[0] : 1; const f = a.tr.face.last().v; const want = ox * Math.cos(f) < 0 ? 'R' : 'L'; const s = !st.hold[want] ? want : null;
+      if (s) { a.hand(s, t - 0.35, 0.3, { loc: [0.19, 0.07, 0.07], pole: HAND.cheek.pole }, { ease: 'out' }); a.shape(s, t - 0.25, 'flat'); restore(a, st, s, end + 0.05, 0.4); st.busy.hands = Math.max(st.busy.hands || 0, end + 0.45); }
+      a.pulse('lean', t - 0.35, t - 0.05, end + 0.5, 0.1, 0); C.asides.push({ who: a.id, t0: t - 0.4, t1: end + 0.15 }); }
+    C.subs.push({ t0: t - 0.05, t1: end + 0.45, text: p.aside ? `（${text}）` : text, who: a.id, ...(p.aside ? { color: '#ffd98a' } : {}) });
+    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}) });
     return end + 0.12;
   } },
 
@@ -361,7 +421,7 @@ export const CLIPS = {
     if (endFace == null && partner) { const op = C.actors[partner].path.at(t + 1); endFace = openYaw(yawTo(to, [op.x, op.z])); }
     return doWalk(C, a, st, t, to, { pace: p.pace ?? p.manner, endFace, keepFace: p.keepFace });
   } },
-  enter: { chan: 'loco', block: true, fn(C, a, st, t, p) { a.tr.on.set(t - 0.01, 1); return CLIPS.walk.fn(C, a, st, t, p); } },
+  enter: { chan: 'loco', block: true, fn(C, a, st, t, p) { if (st.off) t = Math.max(t, a.tr.on.last().t0 + 0.3); a.tr.on.set(t - 0.01, 1); st.off = false; /* 下场的人可以再上场 */ return CLIPS.walk.fn(C, a, st, t, p); } },
   exit: { chan: 'loco', block: true, fn(C, a, st, t, p) {
     const me = a.path.posEnd(); const spec = p.to ?? p.via ?? (me[0] < 0 ? 'off_left' : 'off_right');
     // 布景里的门洞（portals）：走进去并淡出（上车、进屋、进里间）
@@ -526,6 +586,10 @@ export const CLIPS = {
     if (p.keep) { setRest(st, s, goal, part === 'sleeve' ? 'fist' : 'relaxed'); st.touching = { id, side: s }; return tx + 0.2; }
     const h = p.hold ?? 1.0; restore(a, st, s, tx + h, 0.6); return tx + Math.min(h, 0.8);
   } },
+  // —— 小品专用 ——
+  robot: { chan: 'none', block: false, fn(C, a, st, t, p) { const on = p.on !== false; a.tr.robot.to(t, t + (p.dur ?? (on ? 0.18 : 0.6)), on ? (p.level ?? 1) : 0, 'inOut'); if (on) C.sfx(t, 'beep', { who: a.id }); return t + 0.2; } }, // 切换"机器人"质感：一格一格地动、不眨眼、不呼吸
+  tear: { chan: 'none', block: false, fn(C, a, st, t, p) { const h = p.hold ?? 3; a.tr.tear.to(t, t + 1.3, 1, 'inOut'); a.tr.tear.to(t + 1.3 + h, t + 2 + h, 0); return t + 0.5; } },
+  sweat: { chan: 'none', block: false, fn(C, a, st, t, p) { const h = p.hold ?? 2; a.tr.sweat.to(t, t + 0.6, 1, 'inOut'); a.tr.sweat.to(t + 0.6 + h, t + 1.4 + h, 0); return t + 0.3; } },
   release: { chan: 'hands', block: false, fn(C, a, st, t, p) { for (const s of ['L', 'R']) if (!st.hold[s]) { setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t, 0.6); } st.touching = null; return t + 0.5; } },
   hug: { chan: 'hands', block: true, fn(C, a, st, t, p) {
     const id = p.who2 ?? p.target ?? p.to; const o = C.actors[id]; if (!o) return t; const ost = C.st[id];
@@ -587,4 +651,5 @@ function pickUp(C, a, st, t, p) { // 从地上 / 台面上拿起
   if (st.attnFn !== undefined && p.lookBack !== false) a.gazeAt(t + 1.1, st.attnFn, { headW: 0.75 });
   return t + 1.4;
 }
+export { G as GESTURE_FNS };
 export { doWalk, doStand, faceActor, pickHand, setRest, restore, yawTo };

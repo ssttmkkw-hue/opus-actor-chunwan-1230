@@ -2,12 +2,12 @@
 //   node tools/perf.mjs [n=8] > docs/perf.md
 // 注意：无头环境是 CPU 软件光栅化，没有 GPU；数字只代表这种环境。真实 GPU 上的帧率没有条件实测。
 // 第二张表是"真的按播放键"的实测：播放器会按帧耗时自动升降内部分辨率，看 10 秒墙上时间里演出走了多少秒、画了多少帧。
-import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+import { launch } from './browser.mjs';
 import os from 'os';
 import { serve } from './shot.mjs';
 import { listShows } from './qa.mjs';
 const n = +(process.argv[2] || 8);
-const s = await serve(); const port = s.address().port; const b = await chromium.launch(); const rows = [];
+const s = await serve(); const port = s.address().port; const b = await launch(); const rows = [];
 for (const sh of listShows()) {
   const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
   await p.goto(`http://localhost:${port}/index.html?noui=1&t=0&show=${sh.id}`); await p.waitForFunction(() => document.title === 'ready', null, { timeout: 30000 });

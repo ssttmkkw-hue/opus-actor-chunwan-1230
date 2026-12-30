@@ -1,12 +1,12 @@
 // 逐帧截取（无头浏览器里按时刻渲染，画面是 t 的纯函数，所以可以离线逐帧导出）
 //   node tools/capture.mjs frames <show> <outDir> [fps=30] [t0] [t1] [scale=1]
 //   node tools/capture.mjs sheet  <show> <out.jpg> <t1,t2,...|every:N> [cols=4] [extraQuery]
-import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+import { launch } from './browser.mjs';
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { execFileSync } from 'child_process';
 import { serve } from './shot.mjs';
 const [, , mode, showId, out, a3, a4, a5, a6] = process.argv;
 const s = await serve(); const port = s.address().port;
-const b = await chromium.launch(); const errors = [];
+const b = await launch(); const errors = [];
 async function open(scale = 1, extra = '') {
   const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
   p.on('console', (m) => { if (m.type() === 'error' && !/m4a|404/.test(m.text())) errors.push(m.text()); }); p.on('pageerror', (e) => errors.push(e.message));

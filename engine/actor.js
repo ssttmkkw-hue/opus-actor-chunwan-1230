@@ -37,6 +37,7 @@ export const HAND = {
   tray: { loc: [0.24, -0.17, -0.02], pole: [-0.4, -0.6, 0.6] },
   table: { loc: [0.26, -0.2, -0.02], pole: [-0.4, -0.3, 0.9] },
   fist: { loc: [0.08, -0.36, 0.09], pole: [-0.6, -0.2, 0.8] },
+  robot: { loc: [0.21, -0.2, 0.02], pole: [-0.8, -0.5, 0.15] }, // 机器人的"待机"：小臂平举
 };
 // 步态预设（相对角色基础步态的修饰）
 export const GAITS = {
@@ -47,6 +48,8 @@ export const GAITS = {
   light: { strideK: 1.0, lift: 0.09, bob: 0.03, sway: 0.008, armSwing: 0.17, leanK: 0.6 },
   brisk: { strideK: 1.12, lift: 0.08, bob: 0.022, armSwing: 0.2, leanK: 1.5 },
   sneak: { strideK: 0.7, lift: 0.1, bob: 0.035, sway: 0.006, armSwing: 0.02, leanK: 2.6, crouch: 0.05 },
+  robot: { strideK: 0.62, lift: 0.075, bob: 0.0, sway: 0.022, armSwing: 0, leanK: 0 },
+  strut: { strideK: 1.05, lift: 0.1, bob: 0.034, sway: 0.03, armSwing: 0.24, leanK: -1.2 },
   run: { strideK: 1.5, lift: 0.14, bob: 0.04, sway: 0.006, armSwing: 0.26, leanK: 3.4, run: 1 },
 };
 
@@ -98,7 +101,7 @@ export function emoMix(spec) { // 'sad' | {sad:.6, tense:.4} | 原始数值字�
   return o;
 }
 
-const FACE_KEYS = ['lid', 'squint', 'wide', 'lidTilt', 'brow', 'browL', 'browR', 'browAng', 'browPinch', 'smile', 'open', 'mouthW', 'pucker', 'mouthSkew', 'teeth', 'blush', 'lidL', 'lidR', 'smileEye', 'wet'];
+const FACE_KEYS = ['lid', 'squint', 'wide', 'lidTilt', 'brow', 'browL', 'browR', 'browAng', 'browPinch', 'smile', 'open', 'mouthW', 'pucker', 'mouthSkew', 'teeth', 'blush', 'lidL', 'lidR', 'smileEye', 'wet', 'sweat', 'tear'];
 
 export class Actor {
   constructor(id, def, start = {}) {
@@ -111,8 +114,9 @@ export class Actor {
       headYaw: T(0), headPitch: T(0), headRoll: T(0), y: T(0),
       gazeE: T(null), gazeH: T(null), headW: T(0.7),
       handL: T(HAND.hang), handR: T(HAND.hang), gripL: T(0.3), gripR: T(0.3),
-      emo: T(zeroFill({})), fx: T(zeroFill({})), mouth: T({ open: 0, mouthW: 0, pucker: 0 }), energy: T(1), on: T(start.on ?? 1),
+      emo: T(zeroFill({})), fx: T(zeroFill({})), mouth: T({ open: 0, mouthW: 0, pucker: 0 }), energy: T(1), robot: T(0), sweat: T(0), tear: T(0), on: T(start.on ?? 1),
     };
+    this.acting = 1; this.persona = NOPERSONA; // 表演层版本与个性（director/persona.js），编译器在 acting ≥ 2 时设置
     this.seat = start.seat || null; // {h, depth}
     this.blinks = []; this.puffs = []; // 眨眼时刻；呼气/说话的哈气时刻 [{t,k}]
     this.shapes = { L: [], R: [] };    // 手型的阶跃轨 [{t, v}]
@@ -130,24 +134,29 @@ export class Actor {
   }
   approxChest(t) { const h = this.approxHead(t); return [h[0], h[1] - this.body.headR * 1.5, h[2]]; }
 
+  // 机器人式的动作质感：上半身的时间被"量化"成一格一格——快速到位、停住、再到位（脚和走位仍用真实时间，不滑步）
+  _tq(t) { const r = this.tr.robot.at(t); if (r < 0.01) return t; const q = 0.46, n = Math.floor(t / q), u = t / q - n; return lerp(t, (n + smooth(clamp(u / 0.5))) * q, r); }
+
   // 不含手臂世界目标与注视的"身体"姿态
   _bodyPose(t) {
     const tr = this.tr, b = this.body, g = this.gait; const P = basePose();
     const pa = this.path.at(t);
     P.x = pa.x; P.z = pa.z; P.face = tr.face.at(t);
-    const emo = { ...tr.emo.at(t) }; const fx = tr.fx.at(t);
+    const rb = tr.robot.at(t), tq = rb < 0.01 ? t : this._tq(t); // 机器人质感（0..1）
+    const emo = { ...tr.emo.at(t) }; const fx = tr.fx.at(t); if (rb > 0) for (const k in emo) emo[k] *= 1 - 0.75 * rb;
     for (const k in fx) emo[k] = (emo[k] || 0) + fx[k];
     { const m = tr.mouth.at(t); emo.open = (emo.open || 0) + m.open; emo.mouthW = (emo.mouthW || 0) + m.mouthW; emo.pucker = (emo.pucker || 0) + m.pucker; if (m.open > 0.05) emo.smile = (emo.smile || 0) * (1 - 0.35 * clamp(m.open * 2)); }
-    const en = tr.energy.at(t);
+    const en = tr.energy.at(t) * (1 - rb), PS = this.persona, S0 = PS.stance, sw0 = PS.sway;
     P.hipDy = tr.hipDy.at(t) + tr.crouchDy.at(t); /* crouchDy：蹲/躲的深度单独一条轨，其它动作的 hipDy 小脉冲叠加在它上面 */ P.hipFwd = tr.hipFwd.at(t); P.hipSide = tr.hipSide.at(t);
-    P.lean = tr.lean.at(t) + (emo.lean || 0); P.bend = tr.bend.at(t) + (emo.bend || 0);
-    P.side = tr.side.at(t); P.twist = tr.twist.at(t);
+    P.lean = tr.lean.at(tq) + (emo.lean || 0); P.bend = tr.bend.at(tq) + (emo.bend || 0);
+    P.side = tr.side.at(tq); P.twist = tr.twist.at(tq);
     P.shrugL = clamp(tr.shrugL.at(t) + (emo.shrug || 0), -1, 1.15); P.shrugR = clamp(tr.shrugR.at(t) + (emo.shrug || 0), -1, 1.15);
     P.chestUp = (emo.chestUp || 0);
+    if (this.acting > 1) { const k = (1 - rb) * (1 - 0.6 * tr.sit.at(t)); P.lean += (S0.lean || 0) * k; P.bend += (S0.bend || 0) * k; P.side += (S0.side || 0) * k; P.twist += (S0.twist || 0) * k; P.hipSide += (S0.hipSide || 0) * k; P.shrugL += (S0.shrug || 0) * k; P.shrugR += (S0.shrug || 0) * k; emo.headPitch = (emo.headPitch || 0) + (S0.headPitch || 0) * k; emo.headRoll = (emo.headRoll || 0) + (S0.headRoll || 0) * k; }
     // 呼吸与极轻的重心漂移（"活着的保持"）
     const br = Math.sin((t / 3.7 + this.seed) * TAU);
     P.chestUp += 0.004 * br * en; P.shrugL += 0.05 * br * en; P.shrugR += 0.05 * br * en;
-    P.side += 0.01 * fbm1(t * 0.23, this.seed) * en; P.hipSide += 0.006 * fbm1(t * 0.19, this.seed + 5) * en;
+    P.side += 0.01 * sw0 * fbm1(t * 0.23, this.seed) * en; P.hipSide += 0.006 * sw0 * fbm1(t * 0.19, this.seed + 5) * en;
     P.lean += 0.008 * fbm1(t * 0.21, this.seed + 9) * en;
 
     // —— 行走 ——
@@ -215,7 +224,9 @@ export class Actor {
     if (this._cacheOn && this._cache.has(t)) return this._cache.get(t);
     const tr = this.tr, b = this.body; const P = this._bodyPose(t);
     let sk = solve(b, P);
-    const handVal = (side) => tr['hand' + side].at(t, (v) => {
+    const rb = tr.robot.at(t), tq = rb < 0.01 ? t : this._tq(t); const HG = this.hangGoal(rb);
+    const handVal = (side) => tr['hand' + side].at(tq, (v) => {
+      if (v === HAND.hang) v = HG;
       if (typeof v === 'function') v = v(t);
       if (v.world) { const w = typeof v.world === 'function' ? v.world(t) : v.world; const l = worldToHandLocal(b, sk, side, w); return [...l, ...(v.pole || [-0.2, -0.8, 0.5])]; }
       return [...v.loc, ...(v.pole || HAND.hang.pole)];
@@ -223,7 +234,7 @@ export class Actor {
     const hL = handVal('L'), hR = handVal('R');
     const sw = P._swing || 0; const sitK = P._sit;
     // 垂手时才摆臂（手离"垂手位"越远，摆动越小）
-    const hangK = (h) => clamp(1 - Math.hypot(h[0] - 0.03, h[1] + 0.4, h[2] - 0.05) / 0.12);
+    const hangK = (h) => clamp(1 - Math.hypot(h[0] - HG.loc[0], h[1] - HG.loc[1], h[2] - HG.loc[2]) / 0.12);
     const run = P._run || 0; // 跑：屈肘
     P.handL = [hL[0] - sw * hangK(hL) + 0.1 * run * hangK(hL), hL[1] + (Math.abs(sw) * 0.15 + 0.16 * run) * hangK(hL), hL[2]]; P.poleL = hL.slice(3);
     P.handR = [hR[0] + sw * hangK(hR) + 0.1 * run * hangK(hR), hR[1] + (Math.abs(sw) * 0.15 + 0.16 * run) * hangK(hR), hR[2]]; P.poleR = hR.slice(3);
@@ -241,9 +252,10 @@ export class Actor {
     try { const { sk } = this._reach(t); return side === 'R' ? sk.armR.wr : sk.armL.wr; } finally { this._hpDepth--; }
   }
   // 只解一只手（自己的另一只手要去够它时用，避免两只手互相依赖）
+  hangGoal(rb) { const g = this.persona.hang ? { loc: this.persona.hang, pole: HAND.hang.pole } : HAND.hang; if (rb < 0.01) return g; const R = HAND.robot; return { loc: g.loc.map((x, i) => lerp(x, R.loc[i], rb)), pole: g.pole.map((x, i) => lerp(x, R.pole[i], rb)) }; }
   handSolo(side, t) {
     const b = this.body; const P = this._bodyPose(t); const sk0 = solve(b, P);
-    const h = this.tr['hand' + side].at(t, (v) => { if (typeof v === 'function') v = v(t); if (v.world) { const w = typeof v.world === 'function' ? v.world(t) : v.world; return [...worldToHandLocal(b, sk0, side, w), ...(v.pole || [-0.2, -0.8, 0.5])]; } return [...v.loc, ...(v.pole || HAND.hang.pole)]; });
+    const h = this.tr['hand' + side].at(this._tq(t), (v) => { if (v === HAND.hang) v = this.hangGoal(this.tr.robot.at(t)); if (typeof v === 'function') v = v(t); if (v.world) { const w = typeof v.world === 'function' ? v.world(t) : v.world; return [...worldToHandLocal(b, sk0, side, w), ...(v.pole || [-0.2, -0.8, 0.5])]; } return [...v.loc, ...(v.pole || HAND.hang.pole)]; });
     P['hand' + side] = h.slice(0, 3); P['pole' + side] = h.slice(3); const sk = solve(b, P); return side === 'R' ? sk.armR.wr : sk.armL.wr;
   }
   jointPos(name, t) { const { sk } = this._reach(t); return name.split('.').reduce((o, k) => o[k], sk); }
@@ -260,25 +272,35 @@ export class Actor {
       return [Math.atan2(x, z), Math.atan2(y, Math.hypot(x, z))];
     };
     const ahead = () => add(sk.head, mul(sk.chestFr.f, 3));
-    const gz = (track) => { const v = track.at(t, (v) => (v == null ? ahead() : (typeof v === 'function' ? v(t) : v))); return v; };
-    const tgtE = gz(tr.gazeE), tgtH = gz(tr.gazeH);
-    let [yawE, pitE] = toLocalDir(tgtE, sk), [yawH, pitH] = toLocalDir(tgtH, sk);
-    // 目标转到正后方时没法"看"：越接近正后方越回正，避免 ±180° 处左右翻转
+    const rb = tr.robot.at(t), tq = rb < 0.01 ? t : this._tq(t);
+    const gz = (track) => { const v = track.at(track === tr.gazeH ? tq : t, (v) => (v == null ? ahead() : (typeof v === 'function' ? v(t) : v))); return v; };
     const behindK = (y) => { const k = Math.abs(y); return k < 2.2 ? 1 : smooth(clamp((Math.PI - k) / (Math.PI - 2.2))); };
-    yawE = clamp(yawE, -2.2, 2.2) * behindK(yawE); yawH = clamp(yawH, -2.2, 2.2) * behindK(yawH);
+    let yawE, pitE, yawH, pitH;
+    if (this.acting > 1) { // 目标之间按"角度"过渡：按空间点过渡时，中间点会穿过自己的头，头在一帧里翻过去
+      const ang = (track, tt) => track.at(tt, (v) => { const w = v == null ? ahead() : typeof v === 'function' ? v(t) : v; const [y, p] = toLocalDir(w, sk); return [clamp(y, -2.2, 2.2) * behindK(y), p]; });
+      [yawE, pitE] = ang(tr.gazeE, t); [yawH, pitH] = ang(tr.gazeH, tq);
+    } else {
+      const tgtE = gz(tr.gazeE), tgtH = gz(tr.gazeH);
+      [yawE, pitE] = toLocalDir(tgtE, sk), [yawH, pitH] = toLocalDir(tgtH, sk);
+      // 目标转到正后方时没法"看"：越接近正后方越回正，避免 ±180° 处左右翻转
+      yawE = clamp(yawE, -2.2, 2.2) * behindK(yawE); yawH = clamp(yawH, -2.2, 2.2) * behindK(yawH);
+    }
     const hw = tr.headW.at(t);
-    let headYaw = clamp(yawH * hw, -1.25, 1.25) + tr.headYaw.at(t);
-    let headPitch = clamp(-pitH * hw * 0.7, -0.4, 0.4) + tr.headPitch.at(t) + (emo.headPitch || 0);
+    let headYaw = clamp(yawH * hw, -1.25, 1.25) + tr.headYaw.at(tq);
+    let headPitch = clamp(-pitH * hw * 0.7, -0.4, 0.4) + tr.headPitch.at(tq) + (emo.headPitch || 0);
     headPitch = clamp(headPitch, -0.45, this.def.look && this.def.look.cap ? 0.3 : 0.4); // 低头有上限：再低就只剩头顶（戴帽子的更早被帽檐挡住）
     // 借位：头的世界朝向尽量不背离观众超过 maxCam（剩余角度交给眼睛）
     { const maxCam = this.maxHeadCam ?? 54 * DEG; const base = P.face + P.twist; const wy = wrapPi(base + headYaw);
       const want = clamp(wy, -maxCam, maxCam); const ny = wrapPi(want - base);
       if (Math.abs(ny) <= 1.35) headYaw = ny; }
     // 头的细微漂移
-    headYaw += 0.02 * fbm1(t * 0.3, this.seed + 20); headPitch += 0.012 * fbm1(t * 0.27, this.seed + 30);
-    P.headYaw = headYaw; P.headPitch = headPitch; P.headRoll = tr.headRoll.at(t) + (emo.headRoll || 0);
+    { const k = 1 - rb; headYaw += 0.02 * k * fbm1(t * 0.3, this.seed + 20); headPitch += 0.012 * k * fbm1(t * 0.27, this.seed + 30); }
+    P.headYaw = headYaw; P.headPitch = headPitch; P.headRoll = tr.headRoll.at(tq) + (emo.headRoll || 0);
     // 眼睛补足剩余角度
-    const gx = clamp((yawE - headYaw) / (36 * DEG), -1, 1), gy = clamp((-pitE - (headPitch - (emo.headPitch || 0) * 0.3)) / (28 * DEG), -1, 1);
+    let gx = clamp((yawE - headYaw) / (36 * DEG), -1, 1), gy = clamp((-pitE - (headPitch - (emo.headPitch || 0) * 0.3)) / (28 * DEG), -1, 1);
+    if (this.acting > 1) { // 微眼跳：盯着一处时眼睛也在两眼、嘴之间极小幅地跳；机器人则眼珠钉死、整个头去对准
+      const p = 0.62 + 0.2 * (this.seed % 1), c = t / p + this.seed, n = Math.floor(c), u = clamp((c - n) * p / 0.045), k = (1 - rb) * clamp(tr.energy.at(t)); const S = (i, o) => hash(i * 3.7 + o + this.seed) - 0.5;
+      gx = clamp(gx * (1 - 0.8 * rb) + 0.13 * k * lerp(S(n - 1, 0), S(n, 0), u), -1, 1); gy = clamp(gy * (1 - 0.8 * rb) + 0.09 * k * lerp(S(n - 1, 5), S(n, 5), u), -1, 1); }
     sk = solve(b, P);
 
     // —— 脸 ——
@@ -286,11 +308,11 @@ export class Actor {
     for (const k of FACE_KEYS) face[k] = emo[k] || 0;
     face.lid = 0.1 + face.lid; face.smile += 0.04;
     // 眨眼：规律眨眼 + 剧本指定的眨眼
-    let bl = 0; const period = 3.4;
+    let bl = 0; const period = 3.4 * this.persona.blink;
     const n = Math.floor(t / period + this.seed);
     for (const k of [n - 1, n]) { const tb = (k - this.seed + 0.25 + 0.6 * hash(k * 7.7 + this.seed)) * period; bl = Math.max(bl, blinkPulse(t - tb)); }
     for (const tb of this.blinks) bl = Math.max(bl, blinkPulse(t - tb));
-    face.lid = clamp(face.lid + bl * (1 - face.lid));
+    bl *= 1 - rb; face.lid = clamp(face.lid + bl * (1 - face.lid)); face.sweat += tr.sweat.at(t); face.tear += tr.tear.at(t);
     face.lookDown = clamp(gy);
     // 向下看时上眼睑自然下垂
     face.lid = clamp(face.lid + Math.max(0, gy) * 0.22);
@@ -310,6 +332,8 @@ export class Actor {
     this.tr.gazeE.to(t, t + 0.12, target, 'out'); this.tr.gazeE.to(t + 0.12 + hold, t + 0.28 + hold, back, 'out'); return this;
   }
   emote(t, spec, dur = 0.6, e = 'inOut') { this.tr.emo.to(t, t + dur, zeroFill(emoMix(spec)), e); return this; }
+  // 分区换表情：眉眼先变、嘴和身体后到（真人的表情不是整张脸一起渐变）
+  emoteStaged(t, spec, dur = 0.65) { const old = this.tr.emo.last().v, nw = zeroFill(emoMix(spec)); const mid = { ...old }; for (const k of EYE_KEYS) mid[k] = nw[k]; this.tr.emo.to(t, t + dur * 0.55, mid, 'out'); this.tr.emo.to(t + dur * 0.32, t + dur * 1.15, nw, 'inOut'); return this; }
   fxPulse(t, spec, up = 0.15, hold = 0.3, down = 0.4) { const z = {}; for (const k in spec) z[k] = 0; this.tr.fx.to(t, t + up, zeroFill(spec), 'out'); this.tr.fx.to(t + up + hold, t + up + hold + down, zeroFill({}), 'inOut'); return this; }
   hand(side, t, dur, goal, o = {}) { // goal: 预设名 | {loc,pole} | {world}
     const g = typeof goal === 'string' ? HAND[goal] : goal;
@@ -357,6 +381,8 @@ export class Actor {
   }
 }
 
+const NOPERSONA = { stance: {}, hang: null, blink: 1, sway: 1, react: 0.26, amp: 1, talk: 0, style: ['palm'], habits: [] };
 function blinkPulse(dt) { if (dt < 0 || dt > 0.26) return 0; if (dt < 0.07) return smooth(dt / 0.07); if (dt < 0.11) return 1; return 1 - smooth((dt - 0.11) / 0.15); }
+const EYE_KEYS = ['lid', 'squint', 'wide', 'lidTilt', 'brow', 'browL', 'browR', 'browAng', 'browPinch', 'wet'];
 const ALLK = ['lean', 'bend', 'shrug', 'chestUp', 'headPitch', 'headRoll', ...FACE_KEYS];
 function zeroFill(o) { const z = {}; for (const k of ALLK) z[k] = o[k] || 0; for (const k in o) z[k] = o[k]; return z; }

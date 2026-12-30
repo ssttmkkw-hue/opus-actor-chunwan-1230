@@ -12,6 +12,7 @@ GAINS = {
     'step': -19, 'cloth': -24, 'paper': -23, 'breath': -23, 'sigh': -20, 'whistle': -19, 'rub': -25,
     'laugh': -20, 'clap': -15, 'sip': -24, 'thud': -13, 'tap': -20, 'lift': -19, 'whoosh': -21,
     'creak': -22, 'stomp': -13, 'click': -24, 'door': -17, 'thunder': -11, 'sneeze': -16,
+    'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20,
 }
 
 
@@ -347,7 +348,115 @@ def sneeze(rng, ev, voice=None):
     return dsp.fade(_norm(x), 0.01, 0.04)
 
 
-SIMPLE = {'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
+# ---------- 小品现场 ----------
+def _crowd(rng, n, k, voices):
+    """一片人在笑：几十个人各自的“哈哈哈”，起笑时间、音高、节奏都不同，叠成一片。"""
+    out = np.zeros(n)
+    total = n / SR
+    for _ in range(voices):
+        female = rng.random() < 0.55
+        s = rng.uniform(1.05, 1.2) if female else rng.uniform(0.85, 0.98)
+        f0 = rng.uniform(230, 380) if female else rng.uniform(110, 190)
+        rate = rng.uniform(4.2, 6.2)
+        t0 = abs(rng.normal(0, 0.16)) + (0.25 if rng.random() < 0.25 else 0)
+        life = rng.uniform(0.45, 1.0) * (total - t0 - 0.25)
+        amp = rng.uniform(0.3, 1.0)
+        for i in range(max(2, int(life * rate))):
+            m = _n(rng.uniform(0.09, 0.14))
+            tt = _t(m)
+            e = dsp.env_ahd(m, 0.012, 0.025, 0.04)
+            f = f0 * (1.1 - 0.02 * i) * (1 - 0.2 * tt / 0.14) * rng.uniform(0.97, 1.03)
+            ph = 2 * math.pi * f0 * 0 + 2 * math.pi * np.cumsum(f) / SR
+            glot = sum(np.sin(h * ph) / h ** 1.35 for h in range(1, 10))
+            v = _formants(glot + 0.5 * dsp.noise(m, rng), [820 * s, 1300 * s, 2650 * s], [5, 6, 6], [1, 0.6, 0.22])
+            i0 = _n(t0 + i / rate)
+            if i0 + m >= n:
+                break
+            out[i0:i0 + m] += _norm(v) * e * amp * (1 - 0.6 * i / max(1, life * rate))
+    return dsp.lp(out, 5200, 1)
+
+
+def audience(rng, ev):
+    """包袱响了：观众席的笑声。k 越大人越多、笑得越久。"""
+    d = float(ev.get('dur') or 1.6) + 0.5
+    k = float(ev.get('k') or 0.7)
+    n = _n(d)
+    x = _crowd(rng, n, k, int(14 + 26 * k))
+    e = np.interp(np.linspace(0, 1, n), [0, 0.12, 0.45, 1], [0.35, 1, 0.75, 0])
+    return dsp.fade(_norm(x * e), 0.02, 0.25)
+
+
+def applause(rng, ev):
+    d = float(ev.get('dur') or 4.0)
+    n = _n(d)
+    out = np.zeros(n)
+    m = _n(0.06)
+    tt = _t(m)
+    for _ in range(70):
+        rate = rng.uniform(3.6, 5.6)
+        t = rng.uniform(0, 0.7)
+        fc = rng.uniform(900, 2200)
+        a = rng.uniform(0.3, 1.0)
+        g = dsp.bp(dsp.noise(m, rng), fc * 0.6, fc * 1.9, 1) * np.exp(-tt / rng.uniform(0.006, 0.014))
+        while t < d - 0.1:
+            i = _n(t)
+            out[i:i + m] += (g * a * rng.uniform(0.7, 1.0))[:n - i]
+            t += rng.uniform(0.9, 1.1) / rate
+    e = np.interp(np.linspace(0, 1, n), [0, 0.12, 0.6, 1], [0.1, 1, 0.8, 0])
+    return dsp.fade(_norm(out * e), 0.05, 0.4)
+
+
+def knock(rng, ev):
+    n = _n(0.95)
+    out = np.zeros(n)
+    for t0, a in ((0.0, 0.85), (0.2, 0.8), (0.42, 1.0)):
+        m = _n(0.2)
+        tt = _t(m)
+        x = np.sin(2 * math.pi * 165 * tt) * np.exp(-tt / 0.03) + 0.6 * dsp.reson(dsp.noise(m, rng) * np.exp(-tt / 0.003), 520, 5)
+        i = _n(t0)
+        out[i:i + m] += _norm(x) * a
+    return dsp.fade(_norm(out), 0.001, 0.05)
+
+
+def beep(rng, ev):
+    n = _n(0.26)
+    t = _t(n)
+    f = np.where(t < 0.11, 988.0, 1319.0)
+    e = np.where((t < 0.1) | ((t > 0.12) & (t < 0.24)), 1.0, 0.0)
+    x = np.sin(2 * math.pi * np.cumsum(f) / SR) + 0.25 * np.sin(6 * math.pi * np.cumsum(f) / SR)
+    return dsp.fade(_norm(dsp.lp(x * dsp.lp(e, 90, 1), 5000, 1)), 0.003, 0.02)
+
+
+def growl(rng, ev):
+    """肚子叫：低频咕噜，忽高忽低。"""
+    d = 1.35
+    n = _n(d)
+    t = _t(n)
+    f = 95 + 45 * np.sin(2 * math.pi * 1.1 * t) + 22 * dsp.smooth_random(n, 9, rng)
+    ph = 2 * math.pi * np.cumsum(f) / SR
+    gl = sum(np.sin(h * ph) / h for h in range(1, 7)) * (0.55 + 0.45 * np.sin(2 * math.pi * (13 + 5 * np.sin(2 * math.pi * 0.8 * t)) * t))
+    x = dsp.bp(gl, 90, 900, 1) * np.interp(t / d, [0, 0.15, 0.5, 0.62, 0.8, 1], [0, 1, 0.6, 0.25, 0.8, 0])
+    return dsp.fade(_norm(x), 0.02, 0.1)
+
+
+def firework(rng, ev):
+    """隔着窗户的烟花：闷闷的炸开声 + 远处细碎的噼啪，一共放几秒。"""
+    d = float(ev.get('dur') or 9.0)
+    n = _n(d)
+    out = np.zeros(n)
+    t0 = 0.1
+    while t0 < d - 1.0:
+        m = _n(0.9)
+        tt = _t(m)
+        b = dsp.lp(dsp.noise(m, rng), rng.uniform(260, 480), 2) * np.exp(-tt / 0.13) * 5
+        cr = dsp.bp(dsp.noise(m, rng) * (rng.random(m) < 0.006), 1200, 4200, 1) * np.exp(-tt / 0.3) * (tt > 0.12) * 2.2
+        i = _n(t0)
+        out[i:i + m] += (b + cr)[:n - i] * rng.uniform(0.5, 1.0)
+        t0 += rng.uniform(0.6, 1.0)
+    return dsp.fade(_norm(dsp.lp(out, 3000, 1)), 0.02, 0.8)
+
+
+SIMPLE = {'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
           'whoosh': whoosh, 'creak': creak}
 VOCAL = {'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
 

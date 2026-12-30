@@ -8,11 +8,11 @@ import { PROPS } from '../engine/props.js';
 export function parseShot(spec) {
   if (!spec) return null; if (typeof spec === 'object') return { type: spec.type || 'two', on: spec.on ? [].concat(spec.on) : null, move: spec.move || null, w: spec.w, dx: spec.dx, dy: spec.dy, trans: spec.trans, dur: spec.dur };
   const parts = String(spec).split(':'); const o = { type: parts[0], on: null, move: null };
-  for (const p of parts.slice(1)) { if (['push', 'pull', 'follow', 'static'].includes(p)) o.move = p; else if (p === 'move') o.trans = 'move'; else o.on = (o.on || []).concat(p.split(',')); }
+  for (const p of parts.slice(1)) { if (['push', 'pull', 'follow', 'static', 'snap'].includes(p)) o.move = p; else if (p === 'move') o.trans = 'move'; else if (p === 'whip') { o.trans = 'move'; o.dur = 0.3; } else o.on = (o.on || []).concat(p.split(',')); }
   return o;
 }
 
-function onStage(C, t) { const B = C.set.bounds; return Object.keys(C.actors).filter((id) => { const a = C.actors[id]; const p = a.path.at(t); return a.tr.on.at(t) > 0.5 && Math.abs(p.x) < 5.2 && !(B && p.z < B.z0 - 0.7); }); } // 在后墙外（门后）候场的人不算在台上，镜头不为他让位
+function onStage(C, t) { const B = C.set.bounds; return Object.keys(C.actors).filter((id) => { const a = C.actors[id]; const p = a.path.at(t); if (C.acting >= 2 && B && !p.moving && (p.x < B.x0 - 0.6 || p.x > B.x1 + 0.6)) return false; /* 在侧幕候场的人不进构图 */ return a.tr.on.at(t) > 0.5 && Math.abs(p.x) < 5.2 && !(B && p.z < B.z0 - 0.7); }); } // 在后墙外（门后）候场的人不算在台上，镜头不为他让位
 
 // 某个时刻、某种景别下的取景
 function frameAt(C, sh, t) {
@@ -71,11 +71,13 @@ function autoShot(C, beat, idx, prev, nBeats) {
 export function planCamera(C, beats, dur) {
   const reqs = []; let prev = null;
   beats.forEach((b, i) => { let sh = parseShot(b.shot); const auto = !sh; if (!sh) sh = autoShot(C, b, i, prev, beats.length); reqs.push({ t: b.t0, sh, auto, beat: b.id }); prev = sh; });
-  for (const c of C.cuts) reqs.push({ t: c.t, sh: parseShot(c.spec), auto: false });
+  for (const c of C.cuts) reqs.push({ t: c.t, sh: parseShot(c.spec), auto: false, weak: !!c.weak });
   reqs.sort((a, b) => a.t - b.t);
   // 太短的自动镜头并入前一个；同景别同对象的相邻镜头合并（不白切）
   const shots = [];
-  for (const r of reqs) { const p = shots[shots.length - 1];
+  for (let ri = 0; ri < reqs.length; ri++) { const r = reqs[ri]; let p = shots[shots.length - 1];
+    if (r.weak && reqs[ri + 1] && reqs[ri + 1].t - r.t < 1.3) continue; // 反应镜头之后"切回去"：下一个镜头马上就来就不用切
+    if (p && r.t - p.t < 0.12 && shots.length > 1 && !p.auto && !r.auto) { shots.pop(); p = shots[shots.length - 1]; }
     if (p && r.auto && r.t - p.t < 1.6) continue;
     if (p && p.sh.type === r.sh.type && String(p.sh.on) === String(r.sh.on) && r.sh.type !== 'insert' && (r.auto || !r.sh.trans)) { if (r.auto || p.sh.move === r.sh.move) continue; }
     shots.push(r); }
@@ -90,6 +92,8 @@ export function planCamera(C, beats, dur) {
     const zoom = move === 'push' ? 0.9 : move === 'pull' ? 1.12 : 0.975;
     const mk = (f, k) => ({ x: f.x, y: f.y, z: f.z, w: f.w * lerp(1, zoom, k), pitch: f.pitch });
     let f0, f1;
+    if (move === 'snap') { // 急推：先是松一点的景别，一瞬间怼到脸上（喜剧的"惊"）
+      const wm = Math.max(...ws), b = { ...fr[Math.min(2, n)], w: wm }; f0 = { ...b, w: wm * 1.55, y: b.y - wm * 0.06 }; track.set(t0, f0); track.to(t0 + 0.1, t0 + 0.34, mk(b, 0), 'out'); track.to(t0 + 0.34, Math.max(t1, t0 + 0.4), mk(b, 0.35), 'linear'); s.move = move; return; }
     if (move === 'follow' || (drift > 0.55 && move !== 'static')) {
       // 平滑后的跟拍：对采样做滑动平均，镜头略微落后于人
       const sm = fr.map((f, k) => { let sx = 0, sy = 0, sw = 0, c = 0; for (let j = Math.max(0, k - 3); j <= Math.min(n, k + 2); j++) { sx += fr[j].x; sy += fr[j].y; sw += fr[j].w; c++; } return { ...f, x: sx / c, y: sy / c, w: Math.max(...ws.slice(Math.max(0, k - 4), k + 5)) }; });

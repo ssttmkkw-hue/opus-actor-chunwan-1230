@@ -3,7 +3,7 @@
 //   node tools/castsheet.mjs lineup  <out.jpg> [ids,逗号分隔] [--parts] [--scale=..]        全体并排（夜景、暖色室内、小尺寸）
 //   node tools/castsheet.mjs regress <baseEngineDir> <out.jpg> [ids]                          用另一份 engine/ 副本画同样的姿势逐像素比较
 // --parts：除整张外，把每一行另存一张（<id>_turn.jpg 等），方便放大看细节。
-import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+import { launch } from './browser.mjs';
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2); const flags = {}; const pos = [];
@@ -13,7 +13,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 const alias = {}; // url 前缀 → 目录（regress 用）
 const server = await new Promise((res) => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); let f = path.join(root, u); for (const k in alias) if (u.startsWith(k + '/')) f = path.join(alias[k], u.slice(k.length)); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end('nf'); } else { r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(d); } }); }); s.listen(0, () => res(s)); });
 const port = server.address().port;
-const browser = await chromium.launch(); const errors = [];
+const browser = await launch(); const errors = [];
 async function open(query) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); }); p.on('pageerror', (e) => errors.push(e.message));

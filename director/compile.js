@@ -5,8 +5,10 @@ import { Actor, HAND, emoMix, emoName } from '../engine/actor.js';
 import { Track } from '../engine/tracks.js';
 import { DEG, clamp, lerp, wrapPi, hash, strSeed } from '../engine/math.js';
 import { PROPS, gripPoint } from '../engine/props.js';
-import { CLIPS, normalizeAction, openYaw, yawTo, doWalk, setRest, GESTURES } from './clips.js';
+import { CLIPS, normalizeAction, openYaw, yawTo, doWalk, setRest, GESTURES, GESTURE_FNS } from './clips.js';
 import { planCamera } from './camera.js';
+import { personaOf } from './persona.js';
+import { speechGestures, gazeAversion, microLeaks, punchReactions, habits } from './acting.js';
 
 const sgn = (x) => (x < 0 ? -1 : 1);
 
@@ -30,7 +32,15 @@ class PropInst {
 
 // ---------- 静态检查（给模型生成的脚本用：错误会带着位置返回，可以喂回去让模型改） ----------
 // 舞台条目（提示/切镜/停顿/音效/灯光）：没有 who，或有 who 但没有动作（例如带方位的音效 { sfx, who }）
-const isStageItem = (x) => x.who == null || (x.act == null && x.action == null && x.do == null && ('cue' in x || 'shot' in x || 'wait' in x || 'music' in x || 'sfx' in x || 'light' in x));
+const isStageItem = (x) => x.who == null || (x.act == null && x.action == null && x.do == null && ('cue' in x || 'shot' in x || 'wait' in x || 'music' in x || 'sfx' in x || 'light' in x || 'still' in x));
+// 群体动作：who 可以是数组或 "all" —— 展开成每人一条，按各自的反应快慢错开
+export function expandGroups(S) {
+  if (!S || !Array.isArray(S.beats) || !Array.isArray(S.cast)) return S; const look = Object.fromEntries(S.cast.map((c) => [c.id, c]));
+  if (!S.beats.some((b) => Array.isArray(b.do) && b.do.some((x) => x && (Array.isArray(x.who) || x.who === 'all')))) return S;
+  return { ...S, beats: S.beats.map((b) => (!Array.isArray(b.do) ? b : { ...b, do: b.do.flatMap((x) => {
+    if (!x || !(Array.isArray(x.who) || x.who === 'all')) return [x]; const ids = x.who === 'all' ? S.cast.map((c) => c.id) : x.who; const lag = (id) => (x.act === 'say' ? 0 : personaOf(look[id] && look[id].look, look[id] && look[id].persona).react);
+    const o = ids.slice().sort((p, q) => lag(p) - lag(q)); return o.map((id, i) => (i === 0 ? { ...x, who: id } : { ...x, who: id, sync: 'with', delay: +(lag(id) - lag(o[i - 1])).toFixed(3) })); }) })) };
+}
 export function checkScript(S, env) {
   const E = [], Wn = []; const { sets, cast } = env;
   if (!S || typeof S !== 'object') return { errors: ['脚本不是一个对象'], warnings: [] };
@@ -41,10 +51,10 @@ export function checkScript(S, env) {
   if (!Array.isArray(S.beats) || !S.beats.length) E.push('beats 必须是非空数组');
   (S.beats || []).forEach((b, bi) => {
     if (!Array.isArray(b.do)) { E.push(`beats[${bi}] 缺少 do 数组`); return; }
-    b.do.forEach((x, i) => {
+    b.do.forEach((x0, i) => (x0 && (Array.isArray(x0.who) || x0.who === 'all') ? (x0.who === 'all' ? [...ids] : x0.who).map((w) => ({ ...x0, who: w })) : [x0]).forEach((x) => { // 群体动作逐人检查，位置仍指向剧本里的那一条
       const at = `beats[${bi}](${b.id || ''}).do[${i}]`;
       if (!x || typeof x !== 'object') { E.push(`${at} 不是对象`); return; }
-      if (isStageItem(x)) { if (!('cue' in x || 'shot' in x || 'wait' in x || 'music' in x || 'sfx' in x || 'light' in x)) E.push(`${at} 没有 who，也不是 cue/shot/wait/music/sfx/light`); return; }
+      if (isStageItem(x)) { if (!('cue' in x || 'shot' in x || 'wait' in x || 'music' in x || 'sfx' in x || 'light' in x || 'still' in x)) E.push(`${at} 没有 who，也不是 cue/shot/wait/still/music/sfx/light`); return; }
       if (!ids.has(x.who)) { E.push(`${at} 的 who "${x.who}" 不在 cast 里`); return; }
       const n = normalizeAction(x); if (!n) { E.push(`${at} 的动作 "${x.act}" 不存在，可用：${Object.keys(CLIPS).join(', ')}`); return; }
       if (n.act === 'gesture' && !n.name) E.push(`${at} gesture 缺少 name，可用：${GESTURES.join(', ')}`);
@@ -52,7 +62,7 @@ export function checkScript(S, env) {
       for (const k of ['prop']) if (n[k] != null && !pids.has(n[k])) E.push(`${at} 引用了不存在的道具 "${n[k]}"`);
       if (['give', 'offer'].includes(n.act) && !ids.has(n.to)) E.push(`${at} ${n.act} 需要 to 指向一个演员`);
       if (['hide', 'pocket', 'take_out', 'show', 'offer', 'give', 'take', 'pick_up', 'put_down', 'inspect', 'open', 'close', 'drop', 'hold_over'].includes(n.act) && n.prop == null) E.push(`${at} ${n.act} 缺少 prop`);
-    });
+    }));
   });
   return { errors: E, warnings: Wn };
 }
@@ -62,8 +72,9 @@ export function compile(S, env) {
   const log = { errors: [], warnings: [], notes: [] };
   const chk = checkScript(S, env); log.errors.push(...chk.errors);
   if (log.errors.length) return { ok: false, log };
-  const set = env.sets[S.set];
+  const set = env.sets[S.set]; const S0 = S; S = expandGroups(S);
   const C = {
+    acting: S.acting ?? 1, masks: [], punches: [], stills: [], asides: [], actingStats: {},
     script: S, set, actors: {}, st: {}, props: {}, propLoc: {}, says: [], subs: [], cues: {}, audio: [], cuts: [], handovers: [], looks: {}, acts: {}, emoLog: {}, timeline: [],
     cold: !!set.cold, log,
     warn: (m) => { log.warnings.push(m); }, note: (m) => { log.notes.push(m); },
@@ -160,6 +171,7 @@ export function compile(S, env) {
     let face = c.facing != null ? null : (seat ? seat.face : (p0[0] < -3.6 ? 90 * DEG : p0[0] > 3.6 ? -90 * DEG : 0));
     const a = new Actor(c.id, def, { x: p0[0], z: p0[1], face: 0, sit: seat ? 1 : 0, seat });
     C.actors[c.id] = a; C.st[c.id] = { sit: !!seat, hold: { L: null, R: null }, rest: { L: 'hang', R: 'hang' }, shapeRest: { L: 'relaxed', R: 'relaxed' }, busy: {}, attn: null, attnFn: undefined, avoid: null, emo: {}, off: false, name: c.name || def.name || c.id };
+    if (C.acting >= 2) { a.acting = C.acting; a.persona = personaOf(c.look, c.persona); if (c.robot) a.tr.robot.set(-10, 1); }
     C.looks[c.id] = []; C.acts[c.id] = []; C.emoLog[c.id] = [];
     a._face0 = face; a._facing = c.facing; a.displayName = c.name || def.name || c.id;
   }
@@ -206,6 +218,7 @@ export function compile(S, env) {
       if (isStageItem(raw)) {
         const base = raw.t != null ? t0 + raw.t : (raw.sync === 'with' && prev ? prev.start : raw.sync === 'mid' && prev ? (prev.start + prev.end) / 2 : cursor) + (raw.delay || 0);
         if ('wait' in raw) { cursor = Math.max(cursor, base + (+raw.wait || 0)); continue; }
+        if ('still' in raw) { const h = +raw.still || 1; for (const id in C.actors) { const e = C.actors[id].tr.energy; e.to(base, base + 0.08, 0); e.to(base + h, base + h + 0.3, 1); } C.stills.push({ t0: base, t1: base + h }); cursor = Math.max(cursor, base + h); continue; } // 全场定格
         if ('cue' in raw) { C.cues[raw.cue] = base; C.audio.push({ t: base, type: 'cue', name: raw.cue }); continue; }
         if ('shot' in raw) { C.cuts.push({ t: base, spec: raw.shot }); continue; }
         if ('music' in raw) { C.audio.push({ t: base, type: 'music', mood: raw.music, ...raw }); continue; }
@@ -222,12 +235,21 @@ export function compile(S, env) {
         // 默认节奏：别人说完话后的反应略微抢在句尾；接话则留一点想的时间
         if (prev && prev.act === 'say' && prev.who !== x.who && x.delay == null) base += x.act === 'say' ? 0.18 : (clip.block ? -0.1 : -0.3);
       }
+      if (x.cut && prev && x.delay == null) base = prev.end - 0.12 - 0.22; // 抢话：压着对方最后一个字开口
       let start = Math.max(0.05, base + (x.delay || 0));
       const r = runAction(x, start, bi); if (!r) continue;
       const block = x.block ?? clip.block;
       if (block) cursor = Math.max(cursor, r.end); else cursor = Math.max(cursor, r.start + 0.1);
       last = Math.max(last, r.end);
       prev = { start: r.start, end: r.end, who: x.who, act: x.act }; bInfo.acts.push({ ...x, t0: r.start, t1: r.end });
+      if (C.acting >= 2 && x.act === 'say') {
+        const end = r.end - 0.12, sayT0 = C.says[C.says.length - 1].t0;
+        if (x.aside && x.shot !== false) { C.cuts.push({ t: sayT0 - 0.35, spec: { type: 'medium', on: [x.who], move: 'push' } }); C.cuts.push({ t: end + (x.punch ? 0 : 0.3), spec: b.shot || 'full', weak: true }); }
+        if (x.punch) { // 包袱：说完留出笑的时间，抖的人绷住，镜头给反应最大的那个人
+          const k = clamp(+x.punch || 1, 1, 3), hold = x.laugh ?? [0, 0.95, 1.5, 2.1][Math.round(k)]; C.punches.push({ t: end, who: x.who, to: x.to, k, hold, react: x.react });
+          C.audio.push({ t: end + 0.12, type: 'sfx', name: 'audience', k: 0.45 + 0.28 * k, dur: hold + 0.7, x: 0 });
+          if (x.react && (C.actors[x.react] || x.react === 'all')) { C.cuts.push({ t: end + 0.18, spec: x.react === 'all' ? { type: 'full', move: 'static' } : { type: 'close', on: [x.react], move: 'snap' } }); C.cuts.push({ t: end + hold, spec: b.shot || 'full', weak: true }); }
+          cursor = Math.max(cursor, end + hold); last = Math.max(last, end + hold); } }
     }
     cursor = Math.max(cursor, Math.min(last, cursor + 1.5)) + (b.hold ?? 0.35);
     bInfo.t1 = cursor; beats.push(bInfo);
@@ -236,6 +258,7 @@ export function compile(S, env) {
 
   // —— 没写出来的表演：听、看、停顿里的呼吸 ——
   listenPass(C, dur);
+  if (C.acting >= 2) { speechGestures(C); gazeAversion(C); microLeaks(C, dur); punchReactions(C); habits(C, dur, GESTURE_FNS); }
   idlePass(C, dur);
 
   // —— 镜头 ——
@@ -246,21 +269,23 @@ export function compile(S, env) {
   if (C.cold) for (const id in C.actors) { const a = C.actors[id]; for (let n = 0; n * 3.7 < dur + 4; n++) a.puff((n + a.seed % 1 + 0.55) * 3.7 - 2, 0.45); }
   for (const id in C.actors) C.actors[id].freeze();
   C.timeline.sort((p, q) => p.t0 - q.t0);
-  return { ok: true, title: S.title || '', logline: S.logline || '', script: S, set, dur, actors: C.actors, order: S.cast.map((c) => c.id), props: C.props, cam: cam.track, shots: cam.shots, subs: C.subs, cues: C.cues, audio: C.audio, says: C.says, beats, light, cold: C.cold, timeline: C.timeline, handovers: C.handovers, log, names: Object.fromEntries(S.cast.map((c) => [c.id, C.st[c.id].name])), C };
+  return { ok: true, title: S.title || '', logline: S.logline || '', script: S0, set, dur, actors: C.actors, order: S.cast.map((c) => c.id), props: C.props, cam: cam.track, shots: cam.shots, subs: C.subs, cues: C.cues, audio: C.audio, says: C.says, beats, light, cold: C.cold, timeline: C.timeline, acting: { level: C.acting, ...C.actingStats }, handovers: C.handovers, log, names: Object.fromEntries(S.cast.map((c) => [c.id, C.st[c.id].name])), C };
 }
 
 // 听的人：看向说话的人（除非在躲避目光或脚本另有安排），在句读处给出很小的反应
 function listenPass(C, dur) {
   for (const s of C.says) {
-    const sp = C.actors[s.who]; const ids = s.to && C.actors[s.to] ? [s.to] : Object.keys(C.actors).filter((k) => k !== s.who);
+    if (s.aside) continue; // 旁白：别人"听不见"
+    const sp = C.actors[s.who]; const ids = C.acting >= 2 ? Object.keys(C.actors).filter((k) => k !== s.who && !(C.actors[k].tr.robot.at(s.t0) > 0.5 && s.to !== k)) : s.to && C.actors[s.to] ? [s.to] : Object.keys(C.actors).filter((k) => k !== s.who);
     for (const id of ids) {
       const a = C.actors[id]; if (a.tr.on.at(s.t0) < 0.5) continue; const px = a.path.at(s.t0).x; if (Math.abs(px) > 5.5) continue;
+      if (C.acting >= 2 && C.says.some((q) => q.who === id && q.t0 < s.t1 && q.t1 > s.t0)) continue; // 齐声说话时不互相看
       const busy = C.lookedRecently(id, s.t0 - 0.4, s.t0 + 0.9);
       if (!busy) {
         // 说话人在听者背后（超过约 100°）：不会自动把头拧过去——只是微微侧一下头"竖起耳朵"。真要回头，得剧本里写 look/turn。
         const me = a.path.at(s.t0), so = sp.path.at(s.t0); const rel = Math.abs(wrapPi(Math.atan2(so.x - me.x, so.z - me.z) - a.tr.face.at(s.t0)));
         if (rel > 100 * DEG && !C.st[id].sit) { const sd = Math.sign(wrapPi(Math.atan2(so.x - me.x, so.z - me.z) - a.tr.face.at(s.t0))) || 1; const b = a.tr.headYaw.last().v || 0; a.pulse('headYaw', s.t0 + 0.25, s.t0 + 0.6, s.t1 + 1.4, b + 0.2 * sd, b); a.blinks.push(s.t0 + 0.3); }
-        else { a.gazeAt(s.t0 + 0.2 + 0.1 * hash(s.t0 * 3.1), (t) => sp.approxHead(t), { headW: 0.7, headDur: 0.5 }); C.looks[id].push({ t0: s.t0, t1: s.t1, auto: true }); }
+        else { a.gazeAt(s.t0 + (C.acting >= 2 ? a.persona.react + (s.to && s.to !== id ? 0.22 : 0) : 0.2) + 0.1 * hash(s.t0 * 3.1), (t) => sp.approxHead(t), { headW: 0.7, headDur: 0.5 }); C.looks[id].push({ t0: s.t0, t1: s.t1, auto: true }); }
       }
       const avoiding = C.looks[id].some((iv) => iv.avoid && iv.t0 <= s.t0 && iv.t1 >= s.t0);
       // 句读处的小反应：按听者当时的情绪选

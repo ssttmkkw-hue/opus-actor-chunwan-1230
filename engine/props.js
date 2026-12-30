@@ -25,6 +25,19 @@ export const PROPS = {
       if (st.crumple) { ctx.strokeStyle = 'rgba(120,80,40,0.35)'; ctx.lineWidth = 0.004; ctx.beginPath(); ctx.moveTo(-w * 0.2, -h / 2); ctx.lineTo(-w * 0.05, h / 2); ctx.moveTo(w * 0.25, -h / 2); ctx.lineTo(w * 0.12, h / 2); ctx.stroke(); }
     },
   },
+  redpack: { // 红包：state.thick 0..1 鼓不鼓
+    name: '红包', size: 0.19, grip: { k: 1.4, rot: 0.12, follow: 0.35, under: true },
+    draw(ctx, st) { const w = 0.125, h = 0.19, k = st.thick || 0; if (k > 0) { ctx.fillStyle = '#7d1814'; rr(ctx, -w / 2 + 0.012 * k, -h / 2 + 0.01 * k, w + 0.01 * k, h, 0.012); ctx.fill(); } sh(ctx); ctx.fillStyle = '#d5342b'; rr(ctx, -w / 2, -h / 2, w, h, 0.012); ctx.fill(); sh(ctx, false);
+      if (st.open) { ctx.fillStyle = '#f4efe2'; ctx.fillRect(-w * 0.36, -h / 2 - 0.045 * st.open, w * 0.72, 0.05 * st.open); }
+      ctx.fillStyle = '#b4231d'; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + 0.004); ctx.quadraticCurveTo(0, -h / 2 + 0.075, w / 2, -h / 2 + 0.004); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f3c454'; ctx.beginPath(); ctx.arc(0, 0.012, 0.031, 0, TAU); ctx.fill();
+      ctx.save(); ctx.scale(0.01, 0.01); ctx.font = '700 4.4px "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#b4231d'; ctx.fillText('福', 0, 1.3); ctx.restore(); },
+  },
+  dumplings: { // 一盘饺子（冒热气）
+    name: '饺子', size: 0.26, upright: true, grip: { k: 1.4, rot: 0, follow: 0, dy: -0.01, under: false }, ground: 0.035,
+    draw(ctx, st) { sh(ctx); ctx.fillStyle = '#f7f4ec'; ctx.beginPath(); ctx.ellipse(0, 0.02, 0.15, 0.034, 0, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#4b7fb0'; ctx.lineWidth = 0.007; ctx.beginPath(); ctx.ellipse(0, 0.02, 0.138, 0.028, 0, 0, TAU); ctx.stroke();
+      const n = st.left ?? 7; [[-0.085, 0], [-0.03, 0.006], [0.03, 0.006], [0.085, 0], [-0.055, -0.03], [0.0, -0.034], [0.055, -0.03]].slice(0, n).forEach(([x, y]) => { ctx.fillStyle = '#f3e4c4'; ctx.beginPath(); ctx.moveTo(x - 0.036, y + 0.014); ctx.quadraticCurveTo(x, y - 0.044, x + 0.036, y + 0.014); ctx.quadraticCurveTo(x, y + 0.026, x - 0.036, y + 0.014); ctx.fill(); ctx.strokeStyle = 'rgba(150,110,60,0.55)'; ctx.lineWidth = 0.005; ctx.beginPath(); ctx.moveTo(x - 0.028, y + 0.003); ctx.quadraticCurveTo(x, y - 0.03, x + 0.028, y + 0.003); ctx.stroke(); });
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 0.009; ctx.lineCap = 'round'; for (const x of [-0.05, 0.02, 0.07]) { ctx.beginPath(); ctx.moveTo(x, -0.06); ctx.quadraticCurveTo(x + 0.02, -0.09, x, -0.12); ctx.quadraticCurveTo(x - 0.02, -0.15, x + 0.005, -0.175); ctx.stroke(); } },
+  },
   letter: {
     name: '信纸', size: 0.2, grip: { k: 1.4, rot: 0.1, follow: 0.3, under: true },
     draw(ctx, st) { const w = 0.17, h = 0.22; sh(ctx); ctx.fillStyle = st.color || '#f4efe2'; ctx.fillRect(-w / 2, -h / 2, w, h); sh(ctx, false); ctx.fillStyle = 'rgba(60,60,90,0.45)'; for (let i = 0; i < 6; i++) ctx.fillRect(-w * 0.36, -h * 0.34 + i * h * 0.12, w * (i === 5 ? 0.4 : 0.72), h * 0.03); },

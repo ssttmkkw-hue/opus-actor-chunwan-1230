@@ -19,7 +19,7 @@ for (const s of shows) {
     assert.equal(q.ok, true, q.errors.join('\n'));
     assert.deepEqual(q.warnings, [], '编译警告');
     const m = q.metrics;
-    assert.ok(m.dur >= 55 && m.dur <= 125, `时长 ${m.dur}s 应在 60–120s 左右`);
+    const gala = s.S.acting >= 2; assert.ok(m.dur >= 55 && m.dur <= (gala ? 200 : 125), `时长 ${m.dur}s 超出范围（短剧 60–120s，小品可到 200s）`);
     assert.ok(m.maxRootSpeed < 4.2, `位置瞬移 ${m.maxRootSpeed}`);
     assert.ok(m.maxHandSpeed < 9, `手速 ${m.maxHandSpeed}`);
     assert.ok(m.maxHeadSpeed < 4.5, `头速 ${m.maxHeadSpeed}`);
@@ -41,7 +41,7 @@ for (const s of shows) {
 }
 
 test('静态检查：常见剧本错误会被报出来，并带位置', () => {
-  const base = () => JSON.parse(JSON.stringify(shows[0].S));
+  const base = () => JSON.parse(JSON.stringify(shows.find((s) => s.id === 'two-tickets').S));
   const errs = (mut) => { const S = base(); mut(S); return checkScript(S, env).errors.join('\n'); };
   assert.match(errs((S) => { S.set = 'nowhere'; }), /布景|set/);
   assert.match(errs((S) => { S.cast[0].look = 'nobody'; }), /look/);
@@ -50,6 +50,7 @@ test('静态检查：常见剧本错误会被报出来，并带位置', () => {
   assert.match(errs((S) => { S.beats[1].do[0].prop = 'tiket'; }), /tiket/);
   assert.match(errs((S) => { S.props[0].type = 'sword'; }), /sword/);
   assert.equal(checkScript(base(), env).errors.length, 0);
+  assert.match(errs((S) => { S.beats[1].do.unshift({ who: 'all', act: 'gesture', name: 'nod' }); S.beats[1].do[1] = { who: ['xiaoman', 'ghost'], act: 'say', text: '嗯' }; }), /beats\[1\].*do\[1\].*ghost/);
 });
 
 test('连续性：手里没有的东西不能递；没有空手不能再拿（给出警告而不是崩溃）', () => {
@@ -109,4 +110,38 @@ test('检查器：脚本写错和检查器自己出错分开报告', async () =>
   const { safeReview } = await import('../tools/generate.mjs');
   assert.match(safeReview(() => JSON.parse('{bad')).r.errors[0], /不是合法的 JSON/);
   const boom = safeReview(() => ({ get cast() { throw new Error('boom'); } })).r; assert.equal(boom.internal, true); assert.match(boom.errors[0], /检查器内部出错/);
+});
+
+// —— 表演层 2（小品）——
+const duo = (beat, o = {}) => ({ title: 'x', acting: 2, set: 'spring_home', cast: [{ id: 'a', look: 'daliu', at: [-0.4, 0.2] }, { id: 'b', look: 'amei', at: [0.6, 0.7] }, { id: 'c', look: 'nainai', at: [-1.6, 0.2] }], props: [], beats: [{ do: beat }], ...o });
+
+test('没有选用新表演层的旧演出，姿态和时间轴与升级前逐帧一致', async () => {
+  const { fingerprint, FILE } = await import('../tools/golden.mjs'); const g = JSON.parse(fs.readFileSync(FILE, 'utf8')); const old = shows.filter((s) => !(s.S.acting >= 2));
+  assert.equal(old.length, Object.keys(g).length); for (const s of old) assert.equal(fingerprint(s.S), g[s.id], s.id);
+});
+
+test('包袱：说完留出笑的时间、有观众笑声、镜头切给指定的人；观众笑完才接下一句', () => {
+  const r = compile(duo([{ who: 'a', act: 'say', text: '我就说两句。', to: 'b', punch: 3, react: 'b' }, { who: 'b', act: 'say', text: '一句。', to: 'a' }, { wait: 3 }]), env); assert.equal(r.ok, true);
+  assert.ok(r.says[1].t0 - r.says[0].t1 >= 2.0); assert.ok(r.audio.some((x) => x.name === 'audience' && x.t >= r.says[0].t1)); assert.ok(r.shots.some((s) => s.type === 'close' && s.on[0] === 'b' && s.move === 'snap'));
+});
+
+test('群体动作按各人的反应快慢错开；旁白时别人不会看过来；抢话压着上一句的尾巴', () => {
+  const r = compile(duo([{ who: ['a', 'b', 'c'], act: 'gesture', name: 'startle' }, { wait: 1 }, { who: 'a', act: 'say', text: '她们听不见。', aside: true }, { who: 'b', act: 'say', text: '你说什么？', to: 'a' }, { who: 'a', act: 'say', text: '没有！', to: 'b', cut: true }]), env); assert.equal(r.ok, true);
+  const t = Object.fromEntries(r.timeline.filter((x) => x.act === 'gesture').map((x) => [x.who, x.t0])); assert.ok(t.b < t.a && t.a < t.c, JSON.stringify(t));
+  const [s0, s1, s2] = r.says; for (const id of ['b', 'c']) assert.ok(!r.actors[id].tr.gazeE.keys.some((k) => k.t0 > s0.t0 && k.t0 < s0.t1), id + ' 在旁白时转头了'); assert.ok(s2.t0 < s1.t1);
+});
+
+test('机器人质感：上半身一格一格地动、不眨眼；脚照常走，不滑步', () => {
+  const S = duo([{ who: 'a', act: 'robot' }, { who: 'a', act: 'gesture', name: 'wave' }, { who: 'a', act: 'walk', to: [-1.0, 0.8] }, { wait: 5 }]); S.cast.pop(); const r = compile(S, env); assert.equal(r.ok, true); const A = r.actors.a; let still = 0, move = 0, lid = 0;
+  for (let t = 1; t < 2.4; t += 1 / 60) { const p = A.pose(t).sk.armR.wr, q = A.pose(t + 1 / 60).sk.armR.wr, p2 = A.pose(t).sk.armL.wr, q2 = A.pose(t + 1 / 60).sk.armL.wr; const v = Math.max(Math.hypot(...p.map((x, i) => x - q[i])), Math.hypot(...p2.map((x, i) => x - q2[i]))) * 60; if (v < 0.03) still++; else if (v > 0.3) move++; }
+  for (let t = 2; t < r.dur; t += 1 / 30) lid = Math.max(lid, A.pose(t).face.lid); assert.ok(still > 15 && move > 15, `停 ${still} 动 ${move}`); assert.ok(lid < 0.6, '眨眼了'); assert.ok(qaShow(S).metrics.maxFootSlideCm < 2);
+});
+
+test('强颜欢笑：嘴在笑，但会漏出真实情绪，且比真笑更不对称', () => {
+  const mk = (hide) => compile(duo([{ wait: 0.5 }, { who: 'a', act: 'feel', emo: 'happy', ...(hide ? { hide } : {}) }, { wait: 9 }]), env).actors.a;
+  const f = mk('fear'), h = mk(null); let min = 9, minH = 9; for (let t = 2; t < 9; t += 1 / 30) { min = Math.min(min, f.pose(t).face.smile); minH = Math.min(minH, h.pose(t).face.smile); } assert.ok(f.pose(4).face.squint < h.pose(4).face.squint * 0.4); assert.ok(minH - min > 0.25, `没有漏出来 ${min} ${minH}`);
+});
+
+test('下场的人可以再上场；离场期间的动作会警告', () => {
+  const r = compile(duo([{ who: 'c', act: 'exit', to: 'off_left' }, { who: 'c', act: 'gesture', name: 'nod' }, { who: 'c', act: 'enter', to: 'left' }, { who: 'c', act: 'say', text: '我又回来了。' }]), env); assert.equal(r.log.warnings.length, 1); assert.equal(r.says.length, 1); assert.ok(r.actors.c.tr.on.at(r.says[0].t0) > 0.9);
 });

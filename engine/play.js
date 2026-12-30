@@ -35,7 +35,7 @@ export function drawShow(ctx, show, t, opt = {}) {
   const P = renderFrame(ctx, t, { cam, set: show.set, env, actors, items, overlays });
   // 标题 / 字幕 / 首尾淡入淡出
   if (!opt.notitle && show.title) drawTitle(ctx, show.title, show.script.subtitle || '', smooth(clamp((t - 0.7) / 1.0)) * smooth(clamp((4.4 - t) / 1.0)));
-  if (!opt.nosub) { const s = show.subs.filter((s) => t >= s.t0 && t <= s.t1).pop(); if (s) drawSubtitle(ctx, { text: s.text, alpha: clamp((t - s.t0) / 0.15) * clamp((s.t1 - t) / 0.25) }); }
+  if (!opt.nosub) { const s = show.subs.filter((s) => t >= s.t0 && t <= s.t1).pop(); if (s) drawSubtitle(ctx, { text: s.text, color: s.color, alpha: clamp((t - s.t0) / 0.15) * clamp((s.t1 - t) / 0.25) }); }
   drawFade(ctx, Math.max(1 - t / 1.0, (t - (show.dur - 1.6)) / 1.4));
   if (show.script.endCard && t > show.dur - 1.0) { ctx.save(); ctx.globalAlpha = clamp((t - (show.dur - 1.0)) / 0.5); ctx.fillStyle = '#f6efe0'; ctx.font = '400 28px "LXGW WenKai","Noto Serif SC","WenQuanYi Zen Hei",serif'; ctx.textAlign = 'center'; ctx.fillText(show.script.endCard, W / 2, H / 2); ctx.restore(); }
   return { poses, P };

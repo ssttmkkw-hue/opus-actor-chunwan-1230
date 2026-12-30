@@ -262,6 +262,14 @@ function drawFaceExtras(ctx, look, face, cx, cy, R, hf, ff, facing) {
   }
 }
 
+// 汗珠（鬓角）与眼泪（眼下）：漫画式的一滴，跟着头转
+function drawDrops(ctx, face, cx, cy, R, ff, look) {
+  const drop = (lon, lat, k, s, slide) => { if (k < 0.03) return; const st = sticker(ctx, cx, cy, R, ff, lon, lat, 1.01, 0.3);
+    if (st.vis > 0.12) { ctx.globalAlpha = clamp(k * 1.5) * clamp((st.vis - 0.12) * 6); ctx.translate(0, slide * k); ctx.beginPath(); ctx.moveTo(0, -s * 1.7); ctx.quadraticCurveTo(s * 1.15, -s * 0.1, s * 0.8, s * 0.5); ctx.arc(0, s * 0.45, s * 0.82, 0.1, Math.PI - 0.1); ctx.quadraticCurveTo(-s * 1.15, -s * 0.1, 0, -s * 1.7); ctx.fillStyle = '#a9dcf5'; ctx.fill(); ctx.strokeStyle = 'rgba(50,110,160,0.6)'; ctx.lineWidth = 0.014; ctx.stroke(); ctx.beginPath(); ctx.ellipse(-s * 0.3, s * 0.35, s * 0.17, s * 0.32, 0.3, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fill(); ctx.globalAlpha = 1; }
+    unsticker(ctx); };
+  for (const sg of [-1, 1]) { drop(sg * 0.86, 0.36, face.sweat || 0, 0.075, 0.12); drop(sg * look.eye.lon, look.eye.lat - 0.3, face.tear || 0, 0.062, 0.14); }
+}
+
 // 披在脑后的长发 / 马尾（独立于头的一层：正面时压在躯干后面，背面时盖在头和背上）
 //   H.long: [{f,u,s, d, rx,ry, lag}]  若干椭圆的凸包；f/u/s=相对头心的前/上/左偏移（头半径），d=再垂直向下的距离
 //   H.tail(s): {f,u,s, out, rise, dir, len, w0,w1, lag, tie}  从头上一点伸出、垂下的一束；dir=[前,上,左] 给出伸出方向（默认向后），
@@ -421,6 +429,7 @@ export function drawHead(ctx, look, sk, P, face, opt = {}) {
       unsticker(ctx);
     }
     drawFaceExtras(ctx, look, face, cx, cy, R, hf, ff, facing);
+    drawDrops(ctx, face, cx, cy, R, ff, look);
   }
   // 近侧耳朵
   for (const sgn of [-1, 1]) if (look.ears && earVis(sgn) > 0.25) ear(sgn);

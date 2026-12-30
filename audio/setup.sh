@@ -44,11 +44,12 @@ fetch() {
   local rel="$1" dir="$2" arc="$CACHE/dl/$(basename "$1")"
   if [ -d "$CACHE/models/$dir" ]; then echo "== 已有 $dir"; return 0; fi
   echo "== 下载 $rel"
-  curl -fL --retry 3 --retry-delay 2 -C - -o "$arc" "$REL/$rel"
+  if ! { [ -f "$arc" ] && [ -f "$arc.ok" ]; }; then curl -fL --retry 3 --retry-delay 2 -C - -o "$arc" "$REL/$rel"; touch "$arc.ok"; fi
   echo "== 解压 $dir"
-  tar -xjf "$arc" -C "$CACHE/models"
+  if command -v bzip2 >/dev/null; then tar -xjf "$arc" -C "$CACHE/models"
+  else "$PY" -I -c 'import sys, tarfile; tarfile.open(sys.argv[1], "r:bz2").extractall(sys.argv[2], filter="data")' "$arc" "$CACHE/models"; fi # 没有 bzip2 命令时用 python 自带的解压
   [ -d "$CACHE/models/$dir" ] || { echo "解压后没有找到 $dir" >&2; exit 1; }
-  rm -f "$arc"
+  rm -f "$arc" "$arc.ok"
 }
 
 # 语音合成：Kokoro-82M v1.1-zh（Apache-2.0），103 个音色，其中 zf_*/zm_* 是普通话女/男声
