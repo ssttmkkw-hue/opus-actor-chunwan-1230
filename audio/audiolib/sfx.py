@@ -13,6 +13,7 @@ GAINS = {
     'laugh': -20, 'clap': -15, 'sip': -24, 'thud': -13, 'tap': -20, 'lift': -19, 'whoosh': -21,
     'creak': -22, 'stomp': -13, 'click': -24, 'door': -17, 'thunder': -11, 'sneeze': -16,
     'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20, 'cough': -20,
+    'snore': -24, 'shutter': -16, 'pop': -17, 'clang': -12,
     'spin': -23, 'clink': -21, 'chop': -27, 'static': -22,
 }
 
@@ -520,9 +521,57 @@ def static(rng, ev):
     return dsp.fade(_norm(x), 0.005, 0.05)
 
 
-SIMPLE = {'spin': spin, 'clink': clink, 'chop': chop, 'static': static, 'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
+def shutter(rng, ev):
+    """老相机快门：反光板“咔”、帘幕“嚓”，后面跟一声闪光灯回电的细啸。"""
+    n = _n(1.0)
+    out = np.zeros(n)
+    for t0, a, f in ((0.0, 1.0, 1500), (0.075, 0.8, 2300), (0.12, 0.35, 900)):
+        m = _n(0.09)
+        tt = _t(m)
+        k = dsp.reson(dsp.noise(m, rng) * np.exp(-tt / 0.004), f, 4) + 0.6 * dsp.noise(m, rng) * np.exp(-tt / 0.0025)
+        i = _n(t0)
+        out[i:i + m] += _norm(k) * a
+    tt = _t(n)
+    out += 0.035 * np.sin(2 * math.pi * (3200 * tt + 2600 * tt ** 2)) * np.clip(tt / 0.2, 0, 1) * np.exp(-tt / 0.5)
+    return dsp.fade(_norm(out), 0.0005, 0.08)
+
+
+def pop(rng, ev):
+    """憋不住的一口气：嘴唇“噗”一声，气泄出来。"""
+    n = _n(0.75)
+    tt = _t(n)
+    f = 260 * np.exp(-tt / 0.05) + 90
+    x = np.sin(2 * math.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.05)
+    flap = 0.55 + 0.45 * np.sign(np.sin(2 * math.pi * (34 * tt - 14 * tt ** 2)))
+    x += 0.55 * dsp.bp(dsp.noise(n, rng), 350, 2600, 1) * flap * np.exp(-tt / 0.22)
+    return dsp.fade(_norm(x), 0.001, 0.1)
+
+
+def clang(rng, ev):
+    """锅盖落地：几个不成倍数的金属泛音，边转边停。"""
+    n = _n(1.8)
+    tt = _t(n)
+    x = sum(a * np.sin(2 * math.pi * f * tt + rng.uniform(0, 6)) * np.exp(-tt / d) for f, a, d in ((523, 1, 0.5), (871, 0.8, 0.42), (1397, 0.6, 0.3), (2210, 0.4, 0.2), (3340, 0.25, 0.12)))
+    x *= 0.7 + 0.3 * np.sin(2 * math.pi * (6 * tt + 7 * tt ** 2))
+    return dsp.fade(_norm(x + 0.4 * dsp.noise(n, rng) * np.exp(-tt / 0.006)), 0.0005, 0.2)
+
+
+def snore(rng, ev, voice=None):
+    """打鼾：吸气时软腭一下一下地颤，呼气时轻轻的“呼——”。"""
+    s = _vt(voice)
+    d = float(ev.get('dur') or 2.2)
+    n = _n(d)
+    tt = _t(n)
+    fr = 27 + 9 * np.sin(math.pi * np.clip(tt / (d * 0.5), 0, 1))
+    flap = np.clip(np.sin(2 * math.pi * np.cumsum(fr) / SR), 0, 1) ** 2
+    a = _formants(dsp.noise(n, rng, 'pink'), [420 * s, 1050 * s, 2300 * s], [3, 4, 4], [1.0, 0.5, 0.2]) * flap * _bell(n, 0.24, 0.13)
+    b = dsp.bp(dsp.noise(n, rng, 'pink'), 500, 1800, 1) * _bell(n, 0.74, 0.13)
+    return dsp.fade(_norm(_norm(a) + 0.28 * _norm(b)), 0.03, 0.1)
+
+
+SIMPLE = {'shutter': shutter, 'pop': pop, 'clang': clang, 'spin': spin, 'clink': clink, 'chop': chop, 'static': static, 'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
           'whoosh': whoosh, 'creak': creak}
-VOCAL = {'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
+VOCAL = {'snore': snore, 'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
 
 
 def build(ev, profile, chars, ctx, warn):

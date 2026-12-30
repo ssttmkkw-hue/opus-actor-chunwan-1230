@@ -20,6 +20,7 @@ function onStage(C, t) { const B = C.set.bounds; return Object.keys(C.actors).fi
 function frameAt(C, sh, t) {
   const set = C.set; const wide = set.wide || { x: 0.2, y: 0.85, w: 6.0 };
   const more = set.pitchAdd || 0; if (sh.type === 'table' && set.table) { const T = set.table; return { x: T.x + (sh.dx || 0), y: T.h + 0.24, z: T.z, w: sh.w || 2.7, pitch: 0.3 }; } // 桌面：俯一点，看得清鱼头指着谁
+  if (sh.type === 'lens') return { ...(set.lens || { x: wide.x, y: wide.y, z: 0, w: wide.w * 0.75, pitch: 5 * DEG }) }; // 从照相机里看
   if (more && !sh._in) { const f = frameAt(C, { ...sh, _in: 1 }, t); return { ...f, pitch: f.pitch + more }; }
   let ids = (sh.on || []).filter((id) => C.actors[id]); const propId = (sh.on || []).find((id) => C.props[id]);
   if (sh.type === 'insert' && propId) { const p = C.props[propId].at(t).p; return { x: p[0] + (sh.dx || 0), y: p[1] + 0.03 + (sh.dy || 0), z: p[2], w: sh.w || 1.05, pitch: 3 * DEG }; }
@@ -42,6 +43,7 @@ function frameAt(C, sh, t) {
   }
   if (C.acting >= 3 && ids.length > 1 && (sh.type === 'two' || sh.type === 'medium') && !sh.w) { // 高矮悬殊（大人和孩子）：画框要装得下高个子的头顶和矮个子的胸口
     const hyMin = Math.min(...heads.map((h) => h[1])); const top = hyMax + 0.36, bot = Math.min(hyMin - 0.42, f.y - f.w * 0.28); f.w = Math.max(f.w, (top - bot) / 0.5625); f.y = Math.max(f.y, top - f.w * 0.28125); }
+  if (C.acting >= 5 && sh.type === 'full' && !sh.w) { const top = hyMax + 0.4; if (f.y + f.w * 0.28125 < top) { const bot = f.y - f.w * 0.28125; f.w = Math.max(f.w, (top - bot) / 0.5625); f.y = top - f.w * 0.28125; } } // 全身镜头：站到台前时头顶不出画
   // 双人镜头边上切进来半张脸：先挪镜头，挪不开就把他也框进来
   if (C.acting >= 3 && ids.length > 1 && (sh.type === 'two' || sh.type === 'medium' || sh.type === 'full') && !sh.w) for (const oid of onStage(C, t)) { if (ids.includes(oid)) continue; const hx = C.actors[oid].approxHead(t)[0], d = hx - f.x, half = f.w / 2, cut = half + 0.27 - Math.abs(d); if (cut <= 0 || cut > 0.54) continue; const slack = half - span / 2 - 0.36; if (cut <= slack) f.x -= Math.sign(d) * cut; else { f.x += Math.sign(d) * 0.16; f.w += 0.34 + (0.54 - cut) * 0; f.w = Math.max(f.w, 2 * (Math.abs(hx - f.x) + 0.3)); } }
   if (set.table && ids.length === 1 && !sh.w && (sh.type === 'close' || sh.type === 'medium') && C.st[ids[0]].seat) { f.w = sh.type === 'close' ? 1.22 : 2.05; f.x = cx + lead(sh.type === 'close' ? 0.04 : 0.16); f.y = sh.type === 'close' ? hyMax - 0.07 : hy - 0.17; return f; } // 围桌坐：邻座就在肘边，躲不开；近景只取一张脸，中景正好三个人

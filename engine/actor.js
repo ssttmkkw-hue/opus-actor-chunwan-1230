@@ -117,6 +117,7 @@ export class Actor {
       emo: T(zeroFill({})), fx: T(zeroFill({})), fxB: T(zeroFill({})), // fxB：说话带出的眉眼小动作（表演层 3），和大表情脉冲分开，互不打断
       mouth: T({ open: 0, mouthW: 0, pucker: 0 }), energy: T(1), robot: T(0), sweat: T(0), tear: T(0), on: T(start.on ?? 1),
       jaw: T({ open: 0, mouthW: 0, pucker: 0 }), stuff: T(0), aim: T(null), // 表演层 4：咀嚼、鼓腮、筷子尖指着哪儿
+      sleep: T(0), peepL: T(0), peepR: T(0), belly: T(1), strain: T({ blush: 0, mouthW: 0, open: 0, brow: 0, wide: 0, sweat: 0, smile: 0, teeth: 0, squint: 0, mouthSkew: 0, browAng: 0 }), // 表演层 5：睡着、睁一只眼、肚子鼓瘪、憋着的脸
       leanB: T(0), twistB: T(0), rollB: T(0), pitchB: T(0), sideB: T(0), // 附加轨（表演层 3）：叠加在剧本动作上，互不覆盖
     };
     this.acting = 1; this.persona = NOPERSONA; // 表演层版本与个性（director/persona.js），编译器在 acting ≥ 2 时设置
@@ -150,6 +151,7 @@ export class Actor {
     const emo = { ...tr.emo.at(t) }; const fx = tr.fx.at(t); if (rb > 0) for (const k in emo) emo[k] *= 1 - 0.75 * rb;
     for (const k in fx) emo[k] = (emo[k] || 0) + fx[k];
     if (this.acting > 2) { const fb = tr.fxB.at(t); for (const k in fb) if (fb[k]) emo[k] = (emo[k] || 0) + fb[k]; }
+    if (this.acting > 4) { const q = tr.strain.at(t); for (const k in q) if (q[k]) emo[k] = (emo[k] || 0) + q[k]; const s = tr.sleep.at(t); if (s > 0) for (const k of ['brow', 'browAng', 'browL', 'browR', 'wide', 'squint', 'shrug']) if (emo[k]) emo[k] *= 1 - 0.8 * s; }
     { const m = tr.mouth.at(t); emo.open = (emo.open || 0) + m.open; emo.mouthW = (emo.mouthW || 0) + m.mouthW; emo.pucker = (emo.pucker || 0) + m.pucker; if (this.acting > 3) { const j = tr.jaw.at(t), q = 1 - clamp(Math.abs(m.open) * 3); emo.open += j.open * q; emo.mouthW += j.mouthW * q; emo.pucker += j.pucker * q; } if (m.open > 0.05) emo.smile = (emo.smile || 0) * (1 - 0.35 * clamp(m.open * 2)); }
     const en = tr.energy.at(t) * (1 - rb), PS = this.persona, S0 = PS.stance, sw0 = PS.sway;
     P.hipDy = tr.hipDy.at(t) + tr.crouchDy.at(t); /* crouchDy：蹲/躲的深度单独一条轨，其它动作的 hipDy 小脉冲叠加在它上面 */ P.hipFwd = tr.hipFwd.at(t); P.hipSide = tr.hipSide.at(t);
@@ -335,7 +337,8 @@ export class Actor {
     face.lookDown = clamp(gy); if (this.acting > 3) { face.stuff = tr.stuff.at(t); face.stuffSide = Math.sin(t * 4.6); }
     // 向下看时上眼睑自然下垂
     face.lid = clamp(face.lid + Math.max(0, gy) * 0.22);
-    return { P, sk, face, emo, on: tr.on.at(t), shapeL: this.shapeAt('L', t), shapeR: this.shapeAt('R', t), gripL: tr.gripL.at(t), gripR: tr.gripR.at(t) };
+    if (this.acting > 4) { const s = tr.sleep.at(t); if (s > 0) { face.lid = lerp(face.lid, 1, s); face.lidL = -0.62 * tr.peepL.at(t) * s; face.lidR = -0.62 * tr.peepR.at(t) * s; } }
+    return { P, sk, face, emo, belly: tr.belly.at(t), on: tr.on.at(t), shapeL: this.shapeAt('L', t), shapeR: this.shapeAt('R', t), gripL: tr.gripL.at(t), gripR: tr.gripR.at(t) };
   }
 
   // ====== 编排用的小工具（把动作写进轨道）======

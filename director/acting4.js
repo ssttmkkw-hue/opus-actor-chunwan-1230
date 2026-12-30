@@ -6,6 +6,7 @@ import { clamp, hash, strSeed } from '../engine/math.js';
 import { replyGap, articulate } from './acting3.js';
 import { handFree } from './acting.js';
 import { TABLE_CLIPS } from './table.js';
+import { standThreads } from './acting5.js';
 
 export function replyGap4(C, a, x) {
   const p = C.says[C.says.length - 1], k = 1 / (C.tempo || 1), text = String(x.text || ''), n = [...text].filter((c) => /[㐀-鿿]/.test(c)).length; const count = (kind, v) => { const R = (C.actingStats.replies = C.actingStats.replies || {}); R[kind] = (R[kind] || 0) + 1; return v; };
@@ -23,7 +24,7 @@ export function threads(C, beats, dur) {
   let n = 0; const at = (id, end) => { const b = beats.find((q) => q.id === id); return b ? (end ? b.t1 : b.t0) : null; };
   for (const T of C.script.threads || []) {
     const t0 = T.from ? at(T.from) : 0, t1 = T.to ? at(T.to, true) : dur; if (t0 == null || t1 == null) { C.warn(`threads 引用了不存在的一拍 "${T.from}" / "${T.to}"`); continue; }
-    for (const who of [].concat(T.who)) { const a = C.actors[who]; if (!a) { C.warn(`threads 引用了不存在的演员 "${who}"`); continue; } let last = -99, i = 0; const every = T.every ?? 7, need = T.do === 'steal' ? 2.6 : 3.0;
+    for (const who of [].concat(T.who)) { const a = C.actors[who]; if (!a) { C.warn(`threads 引用了不存在的演员 "${who}"`); continue; } if (Array.isArray(T.do)) { n += standThreads(C, T, t0, t1, who); continue; } let last = -99, i = 0; const every = T.every ?? 7, need = T.do === 'steal' ? 2.6 : 3.0;
       const st = () => ({ hold: { L: null, R: null }, rest: { L: 'hang', R: 'hang' }, shapeRest: { L: 'relaxed', R: 'relaxed' }, busy: {}, sit: true, seat: C.st[who].seat });
       for (let t = t0 + 0.8 + strSeed(who) * 1.5; t < t1 - need && (T.max == null || i < T.max); t += 0.35) {
         if (t - last < every * (0.8 + 0.5 * hash(t + strSeed(who)))) continue; const w1 = t + need;

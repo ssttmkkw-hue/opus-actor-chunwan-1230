@@ -2,7 +2,7 @@
  "title": "厚红包",
  "subtitle": "春晚小品 · 除夕夜",
  "logline": "大刘的私房钱刚塞进红包，拜年的就到了。红包在四个人手里推来推去，他比谁都着急，还得笑着。",
- "acting": 2,
+ "acting": 5,
  "set": "spring_home",
  "cast": [
   { "id": "daliu", "look": "daliu", "name": "大刘", "at": "center", "facing": "front", "mood": { "smug": 0.6, "happy": 0.4 } },
@@ -24,7 +24,7 @@
     { "who": "daliu", "act": "say", "text": "藏哪儿好呢……", "delay": 0.1 },
     { "who": "daliu", "act": "look", "at": "sofa", "sync": "with" },
     { "who": "daliu", "act": "look", "at": "window", "delay": 0.4 } ] },
-  { "id": "knock", "note": "敲门声。他一哆嗦，红包没处藏，顺手搁在茶几上", "shot": "full", "do": [
+  { "id": "knock", "note": "敲门声。他一哆嗦，红包没处藏，顺手搁在茶几上", "do": [
     { "sfx": "knock", "x": -4 },
     { "who": "daliu", "act": "gesture", "name": "startle", "delay": 0.12 },
     { "who": "daliu", "act": "feel", "emo": { "fear": 0.7, "nervous": 0.4 }, "speed": "quick", "sync": "with" },
@@ -33,7 +33,7 @@
     { "who": "daliu", "act": "look", "at": "far_right", "manner": "quick", "sync": "with", "delay": 0.15 },
     { "who": "daliu", "act": "walk", "to": "table", "pace": "brisk", "facing": "right_front", "sync": "with", "delay": 0.4 },
     { "who": "daliu", "act": "put_down", "prop": "red", "on": "table" } ] },
-  { "id": "found", "note": "阿梅从厨房出来，一眼看见红包：你都包好了？", "shot": "full", "do": [
+  { "id": "found", "note": "阿梅从厨房出来，一眼看见红包：你都包好了？", "do": [
     { "who": "amei", "act": "enter", "to": "table_right", "pace": "brisk", "facing": "left_front" },
     { "who": "daliu", "act": "gesture", "name": "straighten", "sync": "mid" },
     { "who": "amei", "act": "look", "at": "red" },
@@ -41,9 +41,8 @@
     { "who": "daliu", "act": "gesture", "name": "freeze", "hold": 1.6, "sync": "mid" },
     { "who": "amei", "act": "say", "text": "哟，压岁钱都包好啦？", "to": "daliu", "stress": "都" },
     { "who": "daliu", "act": "feel", "emo": { "happy": 1 }, "hide": { "fear": 1 }, "speed": "quick" },
-    { "shot": "close:daliu:snap" },
     { "who": "daliu", "act": "say", "text": "啊……对！包好了！", "to": "amei", "tone": "hesitant", "punch": 1 } ] },
-  { "id": "greet", "note": "奶奶领着豆豆进门拜年", "shot": "wide", "do": [
+  { "id": "greet", "note": "奶奶领着豆豆进门拜年", "do": [
     { "cue": "door_light" },
     { "who": "dou", "act": "enter", "to": [-1.3, 0.35], "pace": "run", "facing": "right_front" },
     { "who": "nainai", "act": "enter", "to": [-1.95, 0.1], "facing": "right_front", "sync": "with", "delay": 0.5 },
@@ -54,7 +53,7 @@
     { "who": "amei", "act": "say", "text": "过年好！来，压岁钱！", "to": "dou", "tone": "loud" },
     { "who": "amei", "act": "offer", "prop": "red", "to": "dou", "sync": "with", "delay": 0.7 },
     { "who": "daliu", "act": "look", "at": "red", "manner": "stare", "sync": "with" } ] },
-  { "id": "polite", "note": "奶奶客气：不要不要。大刘眼睛一亮，一把抢回来", "shot": "full", "do": [
+  { "id": "polite", "note": "奶奶客气：不要不要。大刘眼睛一亮，一把抢回来", "do": [
     { "who": "nainai", "act": "gesture", "name": "stop_hand", "hold": 0.9 },
     { "who": "nainai", "act": "say", "text": "不要不要！孩子还小。", "to": "amei", "sync": "with" },
     { "who": "daliu", "act": "feel", "emo": { "happy": 0.9, "relief": 0.4 }, "speed": "quick", "delay": -0.5 },
@@ -62,12 +61,11 @@
     { "who": "daliu", "act": "take", "prop": "red", "manner": "snatch" },
     { "who": "daliu", "act": "say", "text": "奶奶说不要！那就算了！", "to": "nainai", "tone": "loud", "stress": "不要", "sync": "with", "delay": 0.25, "punch": 2, "react": "nainai" },
     { "who": "amei", "act": "gesture", "name": "slow_burn", "at": "daliu", "hold": 0.8 },
-    { "shot": "two:amei,daliu", "sync": "with", "delay": 0.1 },
     { "who": "amei", "act": "feel", "emo": { "stern": 0.9, "suspicious": 0.4 }, "sync": "with" },
     { "still": 0.8 },
     { "who": "daliu", "act": "feel", "emo": { "embarrassed": 0.9, "nervous": 0.3 }, "speed": "quick" },
     { "who": "daliu", "act": "say", "text": "我……跟奶奶客气客气。", "to": "amei", "tone": "soft", "punch": 1 } ] },
-  { "id": "tug", "note": "推让红包，两个女人越推越来劲；大刘的脑袋跟着红包左右转", "shot": "full", "do": [
+  { "id": "tug", "note": "推让红包，两个女人越推越来劲；大刘的脑袋跟着红包左右转", "do": [
     { "who": "amei", "act": "take", "prop": "red", "manner": "snatch" },
     { "who": "amei", "act": "feel", "emo": { "happy": 0.7, "determined": 0.4 }, "sync": "with" },
     { "who": "dou", "act": "walk", "to": [-2.68, 0.5], "pace": "light", "facing": "right_front", "sync": "with" },
@@ -82,8 +80,7 @@
     { "who": "daliu", "act": "gesture", "name": "weak_knees", "sync": "with" },
     { "who": "nainai", "act": "say", "text": "使不得！", "to": "amei", "tone": "loud", "cut": true },
     { "who": "nainai", "act": "offer", "prop": "red", "to": "amei", "manner": "quick", "sync": "with" } ] },
-  { "id": "pocket", "note": "豆豆把衣兜一撑：放我兜里，就不算您拿", "shot": "full", "do": [
-    { "shot": "medium:dou" },
+  { "id": "pocket", "note": "豆豆把衣兜一撑：放我兜里，就不算您拿", "do": [
     { "who": "dou", "act": "gesture", "name": "open_pocket" },
     { "who": "dou", "act": "feel", "emo": { "smug": 0.9, "happy": 0.4 }, "sync": "with" },
     { "who": "dou", "act": "say", "text": "奶奶，放我兜里，不算您拿。", "to": "nainai", "stress": "兜", "punch": 3, "react": "nainai" },
@@ -92,20 +89,18 @@
     { "who": "daliu", "act": "feel", "emo": { "happy": 0.9 }, "hide": { "sad": 1, "fear": 0.5 }, "sync": "with" },
     { "who": "dou", "act": "gesture", "name": "relax", "sync": "with" },
     { "who": "dou", "act": "take", "prop": "red", "manner": "snatch", "delay": 0.2 } ] },
-  { "id": "thick", "note": "豆豆掂了掂：好厚！阿梅慢慢转过头来", "shot": "medium:dou", "do": [
+  { "id": "thick", "note": "豆豆掂了掂：好厚！阿梅慢慢转过头来", "do": [
     { "who": "dou", "act": "inspect", "prop": "red", "dur": 0.5 },
     { "who": "dou", "act": "feel", "emo": { "surprise": 0.8, "happy": 0.5 }, "speed": "quick", "sync": "with" },
     { "who": "dou", "act": "say", "text": "哇！好厚呀！", "to": "daliu", "tone": "loud", "stress": "厚" },
-    { "shot": "two:amei,daliu" },
     { "who": "amei", "act": "feel", "emo": { "suspicious": 0.9 }, "sync": "with", "delay": 0.4 },
     { "who": "amei", "act": "say", "text": "厚？", "to": "dou" },
     { "who": "amei", "act": "gesture", "name": "slow_burn", "at": "daliu", "hold": 1.2 },
     { "who": "daliu", "act": "look", "at": "ceiling", "sync": "with", "delay": 0.7 },
     { "who": "amei", "act": "say", "text": "你包了多少？", "to": "daliu", "tone": "cold", "stress": "多少" },
     { "who": "daliu", "act": "say", "text": "一点……心意。", "to": "amei", "tone": "shaky", "punch": 1 } ] },
-  { "id": "essay", "note": "豆豆从红包里抽出一张纸条，凑到大刘跟前问", "shot": "full", "do": [
+  { "id": "essay", "note": "豆豆从红包里抽出一张纸条，凑到大刘跟前问", "do": [
     { "who": "dou", "act": "walk", "to": "right_of:amei", "pace": "light", "facing": "right_front" },
-    { "shot": "medium:dou" },
     { "who": "dou", "act": "take_out", "prop": "note" },
     { "who": "dou", "act": "feel", "emo": { "confused": 0.6, "curious": 0.6 }, "sync": "with" },
     { "who": "dou", "act": "say", "text": "叔叔，里面还有作文？", "to": "daliu", "stress": "作文", "punch": 2, "react": "daliu" },
@@ -114,39 +109,37 @@
     { "wait": 0.3 },
     { "who": "dou", "act": "walk", "to": [-0.75, 0.88], "pace": "light" },
     { "who": "dou", "act": "walk", "to": [-2.68, 0.55], "pace": "light", "facing": "right_front", "sync": "with" } ] },
-  { "id": "read", "note": "阿梅念纸条：再攒一年，带阿梅去看海", "shot": "medium:amei:push", "do": [
+  { "id": "read", "note": "阿梅念纸条：再攒一年，带阿梅去看海", "do": [
     { "who": "amei", "act": "inspect", "prop": "note", "dur": 0.7 },
     { "who": "amei", "act": "say", "text": "第三年了。再攒一年，", "still": true },
     { "who": "amei", "act": "say", "text": "就带阿梅……去看海。", "tone": "soft", "still": true, "delay": 0.35 },
     { "who": "amei", "act": "feel", "emo": { "moved": 1 }, "speed": "slow", "sync": "with", "delay": 0.8 },
     { "wait": 1.1 },
-    { "shot": "close:daliu" },
     { "who": "daliu", "act": "feel", "emo": { "shy": 0.9, "guilty": 0.3 }, "speed": "slow" },
     { "who": "daliu", "act": "avoid", "from": "amei", "sync": "with" },
     { "who": "daliu", "act": "gesture", "name": "scratch_head", "delay": 0.3 },
     { "who": "daliu", "act": "say", "text": "你不是说，没见过海嘛。", "to": "amei", "tone": "soft", "still": true } ], "hold": 0.7 },
-  { "id": "warm", "note": "阿梅走过去，拍了拍他的胳膊", "shot": "two:amei,daliu", "do": [
+  { "id": "warm", "note": "阿梅走过去，拍了拍他的胳膊", "do": [
     { "who": "amei", "act": "look", "at": "daliu", "manner": "slow" },
     { "who": "amei", "act": "step", "dir": "toward", "of": "daliu", "dist": 0.4 },
     { "who": "amei", "act": "touch", "who2": "daliu", "part": "arm", "hold": 1.4 },
     { "who": "daliu", "act": "look", "at": "amei", "sync": "with", "delay": 0.4 },
     { "who": "amei", "act": "say", "text": "海又跑不了。", "to": "daliu", "tone": "soft", "sync": "with", "delay": 0.4 },
     { "who": "daliu", "act": "feel", "emo": { "warm": 0.9, "moved": 0.5 }, "speed": "slow" } ], "hold": 0.6 },
-  { "id": "return", "note": "豆豆把红包还回来，大刘反倒推让起来——又开始了", "shot": "full", "do": [
+  { "id": "return", "note": "豆豆把红包还回来，大刘反倒推让起来——又开始了", "do": [
     { "who": "dou", "act": "walk", "to": "left_of:amei", "pace": "light" },
     { "who": "dou", "act": "say", "text": "叔叔，还你。看海要紧。", "to": "daliu" },
-    { "who": "dou", "act": "gesture", "name": "raise", "sync": "with" },
+    { "who": "dou", "act": "show", "prop": "red", "to": "daliu", "hold": 2.2, "sync": "with" },
     { "who": "daliu", "act": "feel", "emo": { "moved": 0.8, "happy": 0.4 }, "speed": "quick" },
     { "who": "daliu", "act": "say", "text": "不行！大过年的，拿着！", "to": "dou", "tone": "loud", "stress": "拿着" },
     { "who": "nainai", "act": "say", "text": "不要不要！", "to": "daliu", "tone": "loud", "cut": true, "punch": 2, "react": "all" } ] },
-  { "id": "which", "note": "阿梅忽然想起来：就这一个？大刘拍胸脯，眼睛却瞟向沙发", "shot": "two:amei,daliu", "do": [
+  { "id": "which", "note": "阿梅忽然想起来：就这一个？大刘拍胸脯，眼睛却瞟向沙发", "do": [
     { "who": "amei", "act": "feel", "emo": { "suspicious": 0.8, "playful": 0.3 }, "speed": "quick" },
     { "who": "amei", "act": "say", "text": "等等。就藏了这一个？", "to": "daliu", "stress": "一个" },
     { "who": "daliu", "act": "gesture", "name": "chest_thump" },
     { "who": "daliu", "act": "feel", "emo": { "happy": 0.9 }, "hide": { "fear": 1 }, "speed": "quick", "sync": "with" },
     { "who": "daliu", "act": "say", "text": "就这一个！", "to": "amei", "tone": "loud", "sync": "with", "delay": 0.2 },
     { "wait": 0.5 },
-    { "shot": "close:daliu:snap" },
     { "who": "daliu", "act": "look", "at": "sofa", "manner": "sneak" },
     { "wait": 1.2 },
     { "shot": "wide" },
@@ -155,8 +148,7 @@
     { "wait": 0.7 },
     { "still": 1.2 },
     { "who": ["amei", "dou", "nainai"], "act": "look", "at": "daliu", "manner": "quick" },
-    { "wait": 0.8 },
-    { "who": "dou", "act": "gesture", "name": "lower" } ] },
+    { "wait": 0.8 } ] },
   { "id": "bye", "note": "大刘冲观众抱拳：过年好！全家拜年，窗外放起烟花", "shot": "full:push", "do": [
     { "cue": "fireworks" }, { "sfx": "firework", "sync": "with" },
     { "who": "amei", "act": "pocket", "prop": "note", "sync": "with" },

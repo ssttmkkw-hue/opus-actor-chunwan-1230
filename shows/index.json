@@ -1,5 +1,19 @@
 [
  {
+  "id": "gala-photo",
+  "title": "全家福",
+  "genre": "春晚小品 · 喜剧 · 五人 · 照相馆",
+  "origin": "model-studio",
+  "note": "剧本和表演由 Claude Opus 在开发期编写，看着画面反复改过；不是一次生成，也不是播放时实时生成"
+ },
+ {
+  "id": "gala-hush",
+  "title": "别出声",
+  "genre": "春晚小品 · 形体喜剧 · 哑剧",
+  "origin": "model-studio",
+  "note": "剧本和表演由 Claude Opus 在开发期编写，看着画面反复改过；不是一次生成，也不是播放时实时生成"
+ },
+ {
   "id": "gala-fish",
   "title": "鱼头对着谁",
   "genre": "春晚小品 · 喜剧 · 五人围桌",

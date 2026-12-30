@@ -434,5 +434,47 @@
         "gain": 0
       }
     }
+  },
+  "photo_studio": {
+    "ambience": [
+      {
+        "type": "room",
+        "gain": -50
+      }
+    ],
+    "floor": "hard",
+    "space": {
+      "rt60": 0.45,
+      "size": 0.45,
+      "sfxWet": 0.14,
+      "voiceWet": 0.1
+    },
+    "whistle": "human",
+    "music": {
+      "key": "F",
+      "base": "light",
+      "end": "major",
+      "tempo": 96
+    },
+    "cues": {
+      "bg_sea": {
+        "type": "sfx",
+        "name": "whoosh",
+        "x": 0,
+        "gain": 2
+      },
+      "bg_wall": {
+        "type": "sfx",
+        "name": "whoosh",
+        "x": 0,
+        "gain": 2
+      },
+      "bg_moon": {
+        "type": "sfx",
+        "name": "whoosh",
+        "x": 0,
+        "gain": 2
+      }
+    }
   }
 }

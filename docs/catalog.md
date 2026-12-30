@@ -91,6 +91,17 @@
 - 门洞 portals（exit 的 to：走进去并淡出）：`front_door`——入户门（出门去玄关）
 - 灯光：env.lightK 即室内灯亮度：0 = 关灯（冷蓝月光从窗来，演员是带冷色轮廓的剪影但脸可读），1 = 开灯（吊灯 + 落地灯的暖黄光）。剧本顶层 "light": 0 设初值；用 {"light": 0|1, "dur": 0.15} 开关灯。
 
+### `photo_studio` 老照相馆
+
+开了三十年的老照相馆，除夕下午。中间是一整面背景布（一开始是红底“阖家欢乐”，可以换成大海、长城、月亮），背景布前面两把椅子（chair_left、chair_right）；右前方是三脚架相机，摄影师站在它右边（camera_side）。客人从左边的门进来（off_left）。照全家福时：老人坐椅子，别人站在 stand_left、stand_mid、stand_right。镜头 "lens" = 从相机里看。
+
+- 活动范围：x -2.8..3.05，z -1.7..1（x 向右，z 朝观众；单位米）
+- 站位标记 marks：`center`[-0.1,0.1]、`left`[-1.5,0.15]、`right`[1.2,0.2]、`far_left`[-2.4,0.2]、`far_right`[2.9,0.5]、`off_left`[-4.6,0.2]、`off_right`[5.4,0.5]、`front`[-0.1,0.8]、`back`[-0.1,-1.5]、`camera_side`[2.72,0.66]、`stand_left`[-1.4,-0.5]、`stand_mid`[-0.1,-1.18]、`stand_right`[1.2,-0.5]、`chair_left`[-0.6,-0.42]、`chair_right`[0.4,-0.42]、`by_door`[-2.55,-0.2]
+- 可坐 seats：`chairs`（座位点：`chair_left`、`chair_right`）
+- 台面 surfaces（put_down 的 on / 道具初始 on）：`ground`
+- 可注视的景物 looks：`camera`、`chair_left`、`chair_right`、`backdrop`、`photos`、`door`、`far_left`、`far_right`
+- 舞台提示 cues：`bg_sea`——背景布换成大海椰树（从上面放下来，约半秒）；`bg_wall`——背景布换成长城；`bg_moon`——背景布换成月亮上
+
 ## 角色造型 look
 
 - `xiaoman` 小满：二十岁上下的女孩：米色大衣、红围巾、短发
@@ -106,15 +117,15 @@
 
 ## 道具 type
 
-`envelope`信封、`ticket`车票、`redpack`红包、`dumplings`饺子、`fish`红烧鱼、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`placard`接站牌、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
+`envelope`信封、`ticket`车票、`lid`锅盖、`potful`锅、`redpack`红包、`dumplings`饺子、`fish`红烧鱼、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`placard`接站牌、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
 
 ## 动作 act
 
-`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`press`、`robot`、`tear`、`sweat`、`release`、`hug`、`spin`、`pick`、`toast`、`signal`
+`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`press`、`robot`、`tear`、`sweat`、`release`、`hug`、`spin`、`pick`、`toast`、`signal`、`mouth`、`mime`、`guess`、`sleep`、`wake`、`peep`、`bring`、`fumble`、`spread`
 
 ## 手势 gesture.name
 
-`nod`、`shake`、`tilt`、`sigh`、`deep_breath`、`shrug`、`bow`、`wave`、`point`、`point_self`、`rub_hands`、`breathe_on_hands`、`scratch_head`、`hand_on_chest`、`cover_mouth`、`wipe_eye`、`facepalm`、`think`、`clench`、`shiver`、`laugh`、`chuckle`、`startle`、`lean_in`、`lean_back`、`peek`、`look_around`、`check_watch`、`cross_arms`、`hands_on_hips`、`hands_behind`、`hands_in_pockets`、`relax`、`hang_head`、`straighten`、`slump`、`puff_chest`、`clap`、`jump`、`cheer`、`stomp`、`beckon`、`stop_hand`、`hide_face`、`clutch`、`hug_self`、`fidget`、`crouch`、`rise`、`yawn`、`stretch`、`drink`、`eat`、`sneeze`、`raise`、`lower`、`swing`、`cover_head`、`duck`、`peek_over`、`pop_up`、`demand`、`listen`、`cup_fist`、`double_take`、`slow_burn`、`deadpan`、`weak_knees`、`chest_thump`、`open_pocket`、`big_take`、`hold_laugh`、`gulp`、`eye_roll`、`smile_drop`、`clear_throat`、`mic_up`、`cover_top`、`count_fingers`、`rub_belly`、`smooth_apron`、`hand_on_hip_beat`、`hands_folded`、`nod_slow`、`bounce`、`swing_arms`、`tuck_hair`、`push_glasses`、`freeze`、`tremble`
+`nod`、`shake`、`tilt`、`sigh`、`deep_breath`、`shrug`、`bow`、`wave`、`point`、`point_self`、`rub_hands`、`breathe_on_hands`、`scratch_head`、`hand_on_chest`、`cover_mouth`、`wipe_eye`、`facepalm`、`think`、`clench`、`shiver`、`laugh`、`chuckle`、`startle`、`lean_in`、`lean_back`、`peek`、`look_around`、`check_watch`、`cross_arms`、`hands_on_hips`、`hands_behind`、`hands_in_pockets`、`relax`、`hang_head`、`straighten`、`slump`、`puff_chest`、`clap`、`jump`、`cheer`、`stomp`、`beckon`、`stop_hand`、`hide_face`、`clutch`、`hug_self`、`fidget`、`crouch`、`rise`、`yawn`、`stretch`、`drink`、`eat`、`sneeze`、`raise`、`lower`、`swing`、`cover_head`、`duck`、`peek_over`、`pop_up`、`demand`、`listen`、`cup_fist`、`double_take`、`slow_burn`、`deadpan`、`weak_knees`、`chest_thump`、`open_pocket`、`big_take`、`hold_laugh`、`gulp`、`eye_roll`、`smile_drop`、`clear_throat`、`mic_up`、`cover_top`、`count_fingers`、`rub_belly`、`smooth_apron`、`hand_on_hip_beat`、`hands_folded`、`nod_slow`、`bounce`、`swing_arms`、`tuck_hair`、`push_glasses`、`freeze`、`tremble`、`suck_belly`、`belly_pop`、`smile_hold`、`smile_off`
 
 ## 情绪 emo
 

@@ -6,6 +6,7 @@ import { DEG, clamp, lerp, wrapPi } from '../engine/math.js';
 import { PROPS } from '../engine/props.js';
 import { articulate, speechTempo } from './acting3.js';
 import { TABLE_CLIPS, reachLean } from './table.js';
+import { CLIPS5, G5 } from './acting5.js';
 
 const sgn = (x) => (x < 0 ? -1 : 1);
 const other = (s) => (s === 'L' ? 'R' : 'L');
@@ -367,6 +368,7 @@ const G = {
   tremble(C, a, st, t, p, k) { let x = t; const n = Math.round((p.hold ?? 1.2) / 0.1); for (let i = 0; i < n; i++) { a.key('hipSide', x, x + 0.05, 0.006 * k * (i % 2 ? 1 : -1), 'linear'); a.key('shrugL', x, x + 0.05, 0.4 + 0.15 * (i % 2), 'linear'); a.key('shrugR', x, x + 0.05, 0.4 + 0.15 * ((i + 1) % 2), 'linear'); x += 0.1; } a.key('hipSide', x, x + 0.1, 0); a.key('shrugL', x, x + 0.3, 0); a.key('shrugR', x, x + 0.3, 0); return t + 0.4; },
 };
 const G_ALIAS = { nod_yes: 'nod', shake_head: 'shake', head_shake: 'shake', head_tilt: 'tilt', breathe: 'deep_breath', exhale: 'sigh', bow_head: 'hang_head', lower_head: 'hang_head', look_down: 'hang_head', flinch: 'startle', gasp: 'startle', surprise: 'startle', jump_up: 'jump', hop: 'jump', applaud: 'clap', arms_crossed: 'cross_arms', fold_arms: 'cross_arms', scratch: 'scratch_head', touch_chest: 'hand_on_chest', wipe_tears: 'wipe_eye', wipe_tear: 'wipe_eye', giggle: 'chuckle', warm_hands: 'breathe_on_hands', blow_hands: 'breathe_on_hands', rub: 'rub_hands', watch: 'check_watch', lean_forward: 'lean_in', lean_away: 'lean_back', hand_on_hip: 'hands_on_hips', pockets: 'hands_in_pockets', fist: 'clench', clench_fists: 'clench', stand_tall: 'straighten', droop: 'slump', sag: 'slump', squat: 'crouch', kneel: 'crouch', stand_up_straight: 'rise', shudder: 'shiver', shake_body: 'tremble', wave_hand: 'wave', beckoning: 'beckon', halt: 'stop_hand', cover_face: 'hide_face' };
+Object.assign(G, G5);
 export const GESTURES = Object.keys(G);
 
 // ---------- 动作片段 ----------
@@ -450,7 +452,7 @@ export const CLIPS = {
     const parts = v3 && [...text].length > 20 ? subtitleParts(plan) : null; // 长台词分屏出字幕，跟着说到的地方走
     if (parts) parts.forEach((q, i) => C.subs.push({ t0: t + q.t0 - 0.05, t1: i + 1 < parts.length ? t + parts[i + 1].t0 - 0.05 : end + 0.45, text: q.text, who: a.id }));
     else C.subs.push({ t0: t - 0.05, t1: end + 0.45, text: p.aside ? `（${text}）` : p.ear ? `耳机：${text}` : text, who: a.id, ...(p.aside ? { color: '#ffd98a' } : p.ear ? { color: '#a8dcff' } : {}) });
-    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}), ...(p.ear ? { ear: p.ear } : {}), ...(p.echo ? { echo: true } : {}) });
+    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}), ...(p.ear ? { ear: p.ear } : {}), ...(p.echo ? { echo: true } : {}), ...(p.peak ? { peak: true } : {}) });
     return end + 0.12;
   } },
 
@@ -574,7 +576,7 @@ export const CLIPS = {
       for (const h of ['L', 'R']) if (h === s || !st.hold[h]) { a.hand(h, t, 0.7, at(near)); a.hand(h, t + 0.85, 0.5, at(mid)); if (h !== s) restore(a, st, h, t + 1.45, 0.6); } const inst = C.props[p.prop]; inst.toWorld(t + 0.6, 0.2, near, 0); inst.toWorld(t + 0.85, 0.75, pos, 0); a.gazeAt(t, [T0(C)[0], y + 0.1, T0(C)[1]], { headW: 0.7 });
       st.hold[s] = null; setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t + 1.45, 0.6); C.propLoc[p.prop] = { world: pos }; C.sfx(t + 0.72, 'thud', { who: a.id, k: 0.5 }); C.sfx(t + 0.85, 'spin', { dur: 0.6, k: 0.4, who: a.id }); return t + 1.7; }
     a.hand(s, t, 0.6, { world: [pos[0], y + (D.grip.dy ? -D.grip.dy : 0.03), pos[2]], pole: [-0.3, -0.6, 0.6] }); C.props[p.prop].toWorld(t + 0.55, 0.12, pos, 0);
-    st.hold[s] = null; setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t + 0.75, 0.6); C.propLoc[p.prop] = { world: pos }; C.sfx(t + 0.6, D.big ? 'thud' : 'tap'); return t + 1.3;
+    st.hold[s] = null; setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t + 0.75, 0.6); if (C.acting >= 5 && D.twoHands && !st.hold[other(s)]) { setRest(st, other(s), 'hang', 'relaxed'); restore(a, st, other(s), t + 0.7, 0.6); } /* 双手端着的，两只手都要放下 */ C.propLoc[p.prop] = { world: pos }; C.sfx(t + 0.6, D.big ? 'thud' : 'tap'); return t + 1.3;
   } },
   pick_up: { chan: 'hands', block: true, fn(C, a, st, t, p) { return CLIPS.take.fn(C, a, st, t, p); } },
   inspect: { chan: 'hands', block: true, fn(C, a, st, t, p) { // 拿到眼前细看 / 读
@@ -614,19 +616,23 @@ export const CLIPS = {
   // —— 接触 ——
   touch: { chan: 'hands', block: true, fn(C, a, st, t, p) { // 碰 / 拉住对方：肩、手臂、袖子、手
     const id = p.who2 ?? p.target ?? p.to; const o = C.actors[id]; if (!o) { C.warn(`touch 的对象 ${id} 不存在`); return t; }
-    t = ensureReach(C, a, st, t, id, 0.72, 0.6);
-    const s = pickHand(a, st, p.hand); if (!s) { C.warn(`${a.id} 没有空手`); return t; }
+    const beside = C.acting >= 5 && st.sit && C.st[id].sit && Math.hypot(o.path.posEnd()[0] - a.path.posEnd()[0], o.path.posEnd()[1] - a.path.posEnd()[1]) < 1.1; // 并排坐着：不起身，侧过身子去够
+    if (beside && p.part !== 'hand') { const te = t + 0.6 + (p.hold ?? 1) + 0.6, sg = sgn(o.path.posEnd()[0] - a.path.posEnd()[0]); a.tr.sideB.pulse(t, t + 0.6, te, -0.2 * sg * Math.cos(a.tr.face.last().v), 0, 'inOut', 'inOut'); } else if (!beside) t = ensureReach(C, a, st, t, id, 0.72, 0.6);
+    const s = pickHand(a, st, p.hand ?? (beside ? (o.path.posEnd()[0] < a.path.posEnd()[0] ? 'R' : 'L') : undefined)); if (!s) { C.warn(`${a.id} 没有空手`); return t; }
     const part = p.part || 'arm'; const near = (tt) => (a.approxChest(tt)[0] > o.approxChest(tt)[0] ? 1 : -1);
     const os = (tt) => { const f = o.tr.face.at(tt); const rx = -Math.cos(f); return (rx * near(tt) >= 0) ? 'R' : 'L'; }; // 对方靠我这一侧的手臂
     const tgt = part === 'shoulder' ? (tt) => { const sk = o._reach(tt).sk; const q = os(tt) === 'R' ? sk.shR : sk.shL; return [q[0] + near(tt) * 0.02, q[1] + 0.04, q[2] + 0.06]; }
       : part === 'hand' ? (tt) => { const q = o.handPos(os(tt), tt); return [q[0], q[1] + 0.02, q[2] + 0.03]; }
       : part === 'head' ? (tt) => { const q = o.approxHead(tt); return [q[0], q[1] + 0.2, q[2] + 0.08]; }
       : (tt) => { const sk = o._reach(tt).sk; const arm = os(tt) === 'R' ? sk.armR : sk.armL; const q = part === 'sleeve' ? [lerp(arm.el[0], arm.wr[0], 0.7), lerp(arm.el[1], arm.wr[1], 0.7), lerp(arm.el[2], arm.wr[2], 0.7)] : arm.el; return [q[0] + near(tt) * 0.03, q[1], q[2] + 0.05]; };
-    const d = p.manner === 'quick' ? 0.3 : 0.55; const goal = { world: tgt, pole: [-0.3, -0.6, 0.6] };
+    const os0 = beside && part === 'hand' ? os(t) : null, joined = os0 && !C.st[id].hold[os0]; const mid = joined ? [(a.path.posEnd()[0] + o.path.posEnd()[0]) / 2, 0.7, (a.path.posEnd()[1] + o.path.posEnd()[1]) / 2 + 0.1] : null; // 并排坐着拉手：一个人够不到另一个人的膝盖，两只手在中间相握
+    const d = p.manner === 'quick' ? 0.3 : 0.55; const goal = { world: joined ? mid : tgt, pole: [-0.3, -0.6, 0.6] };
+    if (joined) { const sg = sgn(o.path.posEnd()[0] - a.path.posEnd()[0]), te = t + 1.2 + (p.hold ?? 1); for (const [q, x, v] of [[a, t, -0.34], [o, t + 0.25, 0.22]]) { q.tr.sideB.to(x, x + 0.6, v * sg * Math.cos(q.tr.face.last().v)); q.tr.sideB.to(te - 0.6, te, 0); } const b = [mid[0], mid[1] - 0.045, mid[2]]; o.hand(os0, t + 0.25, 0.6, { world: b, pole: [-0.3, -0.6, 0.6] }, { ease: 'inOut', grip: 0.4 }); restore(o, C.st[id], os0, t + d + (p.hold ?? 1.0) + 0.1, 0.6); }
     a.hand(s, t, d, goal, { ease: p.manner === 'quick' ? 'out' : 'inOut', grip: part === 'sleeve' ? 1 : 0.4 }); a.shape(s, t + d * 0.6, part === 'sleeve' ? 'fist' : 'relaxed');
     const tx = t + d; C.sfx(tx, 'cloth');
     // 被碰的人：身体有个小反应（被拉住时被带得一晃）
     const ost = C.st[id]; const pull = part === 'sleeve' ? 1 : 0.5; o.pulse('side', tx, tx + 0.18, tx + 0.8, 0.04 * pull * (wrapPi(o.tr.face.at(tx)) >= 0 ? -1 : 1) * near(tx), 0); o.pulse('twist', tx, tx + 0.2, tx + 0.9, 0.08 * pull, 0);
+    C.contacts.push({ a: a.id, b: id, t0: t + d * 0.5, t1: tx + (p.keep ? 1.2 : (p.hold ?? 1.0)) });
     if (p.keep) { setRest(st, s, goal, part === 'sleeve' ? 'fist' : 'relaxed'); st.touching = { id, side: s }; return tx + 0.2; }
     const h = p.hold ?? 1.0; restore(a, st, s, tx + h, 0.6); return tx + Math.min(h, 0.8);
   } },
@@ -653,7 +659,7 @@ export const CLIPS = {
     st.hugging = id; C.sfx(t + 0.5, 'cloth'); return t + 1.2 + (p.hold ?? 0.8);
   } },
 };
-Object.assign(CLIPS, TABLE_CLIPS); // 围桌坐着演：spin / pick / toast / signal
+Object.assign(CLIPS, TABLE_CLIPS, CLIPS5); // 围桌坐着演：spin / pick / toast / signal
 // 别名（让模型写出的近义动作也能落到库里）
 const CLIP_ALIAS = { walk_to: 'walk', go: 'walk', move: 'walk', approach: 'walk', come: 'walk', leave: 'exit', speak: 'say', talk: 'say', gaze: 'look', look_at: 'look', glance: 'look', emote: 'feel', emotion: 'feel', mood: 'feel', sit_down: 'sit', stand_up: 'stand', pause: 'wait', hold: 'wait', hand_over: 'give', pass: 'give', receive: 'take', grab: 'take', pull_out: 'take_out', takeout: 'take_out', reveal: 'show', put: 'put_down', place: 'put_down', read: 'inspect', examine: 'inspect', look_away: 'avoid', face: 'turn', turn_to: 'turn', embrace: 'hug', pat: 'touch', hold_hand: 'touch', react: 'gesture', do: 'gesture' };
 export function clipFor(act) { if (CLIPS[act]) return act; if (CLIP_ALIAS[act]) return CLIP_ALIAS[act]; if (G[act] || G_ALIAS[act]) return 'gesture'; return null; }

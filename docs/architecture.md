@@ -79,6 +79,18 @@ three.js 的三维毛毡偶渲染器（路线 D），没有改演员和导演的
 | 耳机提词 | `acting4.js` 的 `earListen` | 扶耳、放空、默念；配音走 `voice.py` 的 `telephone` |
 | 接话 | `acting4.js` 的 `replyGap4` | 按"这句话难不难说"分七种停法 |
 
+## 1.8 表演层 5（`"acting": 5`）
+
+| 部分 | 在哪里 | 做什么 |
+|---|---|---|
+| 哑剧 | `director/acting5.js` 的 `MIME`、`mime`、`guess` | 16 个词，每个词是双手的一小段轨迹；`lips` 走同一套真口型，但不进台词表，所以不配音 |
+| 气泡 | `engine/bubble.js` | 在画面坐标里试 7 个位置 × 3 档大小，选挡脸最少的 |
+| 睡 / 装睡 | `sleep` `peep` `wake`、`sleepPass`；演员的 `sleep / peepL / peepR` 轨 | 眼皮单独一层，盖在其他表情之上；鼾声和呼吸同步 |
+| 手滑 | `fumble` | 道具走抛物线，两只手分别追它的落点，身体越蹲越低 |
+| 照片 | `compile.js` 的 `photo`、`engine/play.js` 的 `photoOf` | 照片 = 用相机机位把快门那一刻重新渲染一遍，所以仍是 t 的纯函数 |
+| 憋着 | `belly`、`strain` 轨 | 肚子的鼓瘪改躯干轮廓；憋红、嘴角抽动写在独立的脸部轨上 |
+| 剪辑 | `editor.js` 里 `V5` 的部分 | `peak`（最重的几句）、`reveals`（先反应后原因）、比划时必须看得见手、手滑看得见地面、肢体接触两人同框、齐声不漏人、脸不叠脸、照片前后不切 |
+
 ## 2. 导演（`director/`）
 
 `compile.js` 把脚本变成时间轨。它做的事分四层：

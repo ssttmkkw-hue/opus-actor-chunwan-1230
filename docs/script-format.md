@@ -14,7 +14,7 @@
   "subtitle": "雾溪站 · 冬夜",        // 可选，片名下的小字
   "logline": "一句话故事",           // 可选，不上屏
   "set": "platform_night",           // 布景 id
-  "acting": 4,                       // 新剧本都写 4：表演层 4（第 5.8 节）包含 3（5.7 节）和 2（5.6 节）；1–3 只为老演出保留
+  "acting": 5,                       // 新剧本都写 5：表演层 5（第 5.9 节）包含 4（5.8 节）、3（5.7 节）和 2（5.6 节）；1–4 只为老演出保留
   "light": 1,                        // 可选：灯光初值 0..1（各布景含义见目录，例如客厅 0=关灯）
   "cast": [ /* 演员与开场状态 */ ],
   "props": [ /* 道具与开场归属 */ ],
@@ -273,6 +273,35 @@
 - `{ "who": "xiaobei", "act": "say", "ear": "ashu", "text": "说，我是搞软件的。" }`：只有 `ear` 那个人听得见（蓝色字幕，配音是电话音）。听的人自动扶耳朵、眼神放空、嘴里跟着默念。
 - 下一句加 `"echo": true`：照本宣科，几乎不停顿地接着念出来。
 - 音效 `{ "sfx": "static" }`：串线的电流声。
+
+## 5.9 表演层 5：不靠台词演（`"acting": 5`）
+
+包含 5.6–5.8 节的全部写法，另外：
+
+**哑剧和气泡**
+
+| act | 参数 | 说明 |
+|---|---|---|
+| `mime` | `word`: 一个词或数组；`to`；`lips`: 只做口型不出声的话；`icon`: 他想说的（图标名或短字，可以是数组；`null` = 不出气泡）；`amount` | 双手都得空着。词：`pot` 锅、`stir` 搅、`smoke` 冒烟、`stink` 糊味/臭、`belly` 肚子、`drive` 开车、`sun` 明天、`sleep` 睡、`wrist` 几点、`zip` 闭嘴、`wash` 刷碗、`phone` 电话、`no` 不、`three` 三、`me` 我、`home` 家 |
+| `guess` | `icon`；`hold` | 看的人猜成了什么。云朵气泡。和 `mime` 的图不一样就是包袱；`"?"` = 没看懂 |
+| `mouth` | `text` | 只动嘴不出声，字幕写成"（口型：……）" |
+
+图标：`pot` `burnt` `moon` `belly` `stink` `car` `sun` `clock` `dish` `zzz` `home` `door` `heart` `dumpling`，其余字符串直接当字写（最多三个字）。气泡自己找不挡脸的地方。
+`{ "laugh": 2, "react": "daliu" }`：没有台词的包袱——留出笑的时间，镜头给 `react`。
+
+**睡着和装睡**：`sleep`（`snore`: false/true 可以中途停、再打）、`peep`（`side`、`at`、`hold`：只睁一只眼）、`wake`。睡着的人不看人、不跟着反应；可以 `say`（梦话，别写 `to`）。
+
+**道具喜剧**：`fumble`（`prop`、`times`、`check`: 捞住以后看谁、`fail`: true 没捞住）。后台道具写 `"backstage": true`，人在侧幕里先 `bring`，下一句 `enter` 就端着上场。
+
+**憋着的身体**：手势 `suck_belly`（`hold`；`keep`: true 则等 `belly_pop`）、`smile_hold`（笑久了嘴角发僵抽动，`smile_off` 收）。`spread`（`name`: `yawn` / `laugh`）：从一个人传染到下一个人。
+
+**照相**（布景 `photo_studio`）：`{ "photo": "第一张 · 没憋住", "hold": 3, "punch": 3 }`：闪光、全体定格、那一刻的真实画面洗成一张照片亮出来。快门前 1.3 秒导演自动切到相机里（`lens`）。要让某人在按快门那一刻正好出洋相，用 `sync: "with"` 加 `delay` 对准。换背景用 `cue: bg_sea / bg_wall / bg_moon`。
+
+**站着的暗线**：`threads` 里 `do` 写手势数组：`{ "who": "xiaohe", "do": ["tuck_hair", "check_watch"], "every": 9 }`。
+
+**剪辑多会了几件事**：特写只留给最重的几句（`still`、`tone: "soft"`、`punch: 3` 自动算；想点名就在 `say` 上写 `"peak": true`）；`big_take` / `double_take` / `startle` 写了 `at` 时，先给反应的脸，一秒后再给他看见的东西；最后一拍如果指定了全身、全景或照片，就停到落幕。
+
+导演还会自己保证四件事，不用写镜头：手滑时看得见地面；`touch` 时两个人同框；三个人以上齐声说同一句时谁也不漏；主角的脸不和别人叠着。并排坐着写 `touch` + `part: "hand"`，两只手会在中间握住。大家一起看一样**东西**（沙发、窗外）时，导演还不会自动把它拍进来，请写 `{ "shot": "wide" }`。
 
 ## 6. 检查与报错
 

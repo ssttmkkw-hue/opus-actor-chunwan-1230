@@ -1,0 +1,1911 @@
+{
+ "id": "gala-hush",
+ "title": "别出声",
+ "dur": 237.089,
+ "set": "spring_home",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 20:54:21",
+ "events_hash": "fbf1eb2d036dc5cc",
+ "stems": {
+  "ambience": {
+   "lufs": -49.61,
+   "peak_db": -35.08,
+   "rms_db": -49.16,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -33.37,
+   "peak_db": -14.26,
+   "rms_db": -38.97,
+   "dc": 6.3e-05
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -25.16,
+   "peak_db": -12.73,
+   "rms_db": -34.9,
+   "dc": 0.0
+  },
+  "voice": {
+   "lufs": -15.65,
+   "peak_db": -2.03,
+   "rms_db": -24.37,
+   "dc": 0.0
+  }
+ },
+ "score": "auto（没有 audio/scores/gala-hush.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-asleep-light",
+    "t0": 2.4,
+    "t1": 12.68,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-rule-light2",
+    "t0": 13.18,
+    "t1": 28.77,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-moon-light",
+    "t0": 29.27,
+    "t1": 39.28,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-belly-light2",
+    "t0": 39.78,
+    "t1": 49.98,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-stink-light",
+    "t0": 50.48,
+    "t1": 61.35,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-talk-light2",
+    "t0": 61.85,
+    "t1": 83.07,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-peep-light",
+    "t0": 83.57,
+    "t1": 90.1,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-lid-light2",
+    "t0": 90.6,
+    "t1": 115.48,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-plan-light",
+    "t0": 115.98,
+    "t1": 137.13,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
+    "id": "auto-coda",
+    "t0": 230.09,
+    "t1": 237.09,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 135,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -50
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "snore": 27,
+   "audience": 17,
+   "breath": 1,
+   "pop": 1,
+   "stomp": 1,
+   "thud": 1,
+   "tap": 4,
+   "cloth": 2,
+   "sigh": 2,
+   "firework": 1,
+   "applause": 1,
+   "click": 1
+  },
+  "skipped": {},
+  "steps": 159,
+  "surface": "wood",
+  "from_cues": [
+   {
+    "cue": "door_light",
+    "sfx": "click",
+    "t": 12.38
+   }
+  ]
+ },
+ "cues": [
+  {
+   "type": "sfx",
+   "cue": "door_light",
+   "t0": 12.385
+  },
+  {
+   "type": "sfx",
+   "cue": "fireworks",
+   "t0": 201.712
+  }
+ ],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "amei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_003",
+    "pitch": -0.5,
+    "gender": "female",
+    "age": "adult"
+   },
+   "daliu": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_014",
+    "pitch": 0.0,
+    "gender": "male",
+    "age": "adult"
+   },
+   "nainai": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_051",
+    "pitch": -1.0,
+    "gender": "female",
+    "age": "old"
+   }
+  },
+  "lines": [
+   {
+    "who": "amei",
+    "text": "说好守岁，守到十二点。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "说好守岁",
+      "t0": 5.432,
+      "slot": 1.026,
+      "natural": 1.13,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.05,
+      "final": 1.03,
+      "overrun": 0.004,
+      "speedup_total": 1.05,
+      "heard": {
+       "sensevoice": "说好守岁",
+       "paraformer": "说好手碎"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "守到十二点",
+      "t0": 6.66,
+      "slot": 1.282,
+      "natural": 1.29,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 0.968,
+      "final": 1.335,
+      "overrun": 0.053,
+      "speedup_total": 0.97,
+      "heard": {
+       "sensevoice": "守到十二点",
+       "paraformer": "守到十二点"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "说好守岁守到十二点",
+     "paraformer": "说好手碎手到十二点"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "这才，八点半。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "这才",
+      "t0": 8.706,
+      "slot": 0.513,
+      "natural": 0.565,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.049,
+      "final": 0.545,
+      "overrun": 0.032,
+      "speedup_total": 1.05,
+      "heard": {
+       "sensevoice": "这才",
+       "paraformer": "这才"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "八点半",
+      "t0": 9.421,
+      "slot": 0.769,
+      "natural": 0.81,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.003,
+      "final": 0.805,
+      "overrun": 0.036,
+      "speedup_total": 1.0,
+      "heard": {
+       "sensevoice": "八点半",
+       "paraformer": "八点半"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "这才八点半",
+     "paraformer": "这才八点半"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "daliu",
+    "text": "过年啦——！",
+    "tone": "shout",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "过年啦",
+      "t0": 14.385,
+      "slot": 1.15,
+      "natural": 0.81,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.988,
+      "final": 0.865,
+      "overrun": -0.285,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "过年了",
+       "paraformer": "过年来"
+      },
+      "cer": 0.333,
+      "pcer": 0.333,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年了",
+     "paraformer": "过年来"
+    },
+    "line_cer": 0.333,
+    "line_pcer": 0.333
+   },
+   {
+    "who": "amei",
+    "text": "妈刚睡着！",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "妈刚睡着",
+      "t0": 18.655,
+      "slot": 1.048,
+      "natural": 1.235,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.97,
+      "final": 1.095,
+      "overrun": 0.047,
+      "speedup_total": 1.12,
+      "heard": {
+       "sensevoice": "妈刚睡着",
+       "paraformer": "妈刚睡着"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "妈刚睡着",
+     "paraformer": "妈刚睡着"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "从现在起，谁出声，谁洗碗。",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "从现在起",
+      "t0": 20.13,
+      "slot": 1.048,
+      "natural": 1.255,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.038,
+      "final": 1.065,
+      "overrun": 0.017,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "从现在起",
+       "paraformer": "从现在起"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "谁出声",
+      "t0": 21.383,
+      "slot": 0.786,
+      "natural": 0.775,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 0.785,
+      "overrun": -0.001,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "谁出生",
+       "paraformer": "谁出生"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "谁洗碗",
+      "t0": 22.374,
+      "slot": 0.786,
+      "natural": 0.99,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.094,
+      "final": 0.835,
+      "overrun": 0.049,
+      "speedup_total": 1.18,
+      "heard": {
+       "sensevoice": "谁洗碗",
+       "paraformer": "水洗碗"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "从现在起谁出生谁洗碗",
+     "paraformer": "从现在起谁出生谁洗碗"
+    },
+    "line_cer": 0.1,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "锅……糊了……",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "锅",
+      "t0": 61.953,
+      "slot": 0.435,
+      "natural": 0.465,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.92,
+      "final": 0.465,
+      "overrun": 0.03,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "不过",
+       "paraformer": "你过啊"
+      },
+      "cer": 2.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.025
+     },
+     {
+      "text": "糊了",
+      "t0": 63.047,
+      "slot": 0.604,
+      "natural": 0.75,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 1.025,
+      "final": 0.635,
+      "overrun": 0.031,
+      "speedup_total": 1.18,
+      "heard": {
+       "sensevoice": "糊了",
+       "paraformer": "普南"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "不过糊了",
+     "paraformer": "不过苦了"
+    },
+    "line_cer": 0.667,
+    "line_pcer": 0.333
+   },
+   {
+    "who": "nainai",
+    "text": "急死我了。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "急死我了",
+      "t0": 85.665,
+      "slot": 1.208,
+      "natural": 1.22,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.994,
+      "final": 1.255,
+      "overrun": 0.047,
+      "speedup_total": 0.97,
+      "heard": {
+       "sensevoice": "急死我了",
+       "paraformer": "急死我了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "急死我了",
+     "paraformer": "急死我了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "后备箱……腊肉，香肠……都装好了。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "后备箱",
+      "t0": 137.83,
+      "slot": 0.906,
+      "natural": 0.99,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.041,
+      "final": 0.955,
+      "overrun": 0.049,
+      "speedup_total": 1.04,
+      "heard": {
+       "sensevoice": "后备箱",
+       "paraformer": "后备箱"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "腊肉",
+      "t0": 139.395,
+      "slot": 0.604,
+      "natural": 0.655,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.978,
+      "final": 0.63,
+      "overrun": 0.026,
+      "speedup_total": 1.03,
+      "heard": {
+       "sensevoice": "腊肉",
+       "paraformer": "腊肉"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "香肠",
+      "t0": 140.219,
+      "slot": 0.604,
+      "natural": 0.745,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.112,
+      "final": 0.64,
+      "overrun": 0.036,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "香肠",
+       "paraformer": ""
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "都装好了",
+      "t0": 141.482,
+      "slot": 1.208,
+      "natural": 1.245,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 0.95,
+      "final": 1.25,
+      "overrun": 0.042,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "都装好了",
+       "paraformer": "都装好了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "后备箱腊肉香肠都装好了",
+     "paraformer": "后备箱腊肉香肠都装好了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "daliu",
+    "text": "妈？您没睡啊？",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "妈",
+      "t0": 144.784,
+      "slot": 0.4,
+      "natural": 0.345,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.92,
+      "final": 0.37,
+      "overrun": -0.03,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "慢",
+       "paraformer": ""
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.01
+     },
+     {
+      "text": "您没睡啊",
+      "t0": 145.542,
+      "slot": 1.111,
+      "natural": 1.01,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.975,
+      "final": 1.095,
+      "overrun": -0.016,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "您没睡啊",
+       "paraformer": "您没睡啊"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "慢您没睡啊",
+     "paraformer": "慢您没睡啊"
+    },
+    "line_cer": 0.2,
+    "line_pcer": 0.2
+   },
+   {
+    "who": "nainai",
+    "text": "睡着了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "睡着了",
+      "t0": 147.855,
+      "slot": 0.834,
+      "natural": 0.975,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 1.097,
+      "final": 0.825,
+      "overrun": -0.009,
+      "speedup_total": 1.17,
+      "heard": {
+       "sensevoice": "睡着了",
+       "paraformer": "睡着了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "睡着了",
+     "paraformer": "睡着了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "睡着了，还能说话？",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "睡着了",
+      "t0": 151.247,
+      "slot": 0.786,
+      "natural": 0.79,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.029,
+      "final": 0.84,
+      "overrun": 0.054,
+      "speedup_total": 0.94,
+      "heard": {
+       "sensevoice": "睡着了",
+       "paraformer": "睡着了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "还能说话",
+      "t0": 152.238,
+      "slot": 1.048,
+      "natural": 1.035,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.984,
+      "final": 1.1,
+      "overrun": 0.052,
+      "speedup_total": 0.94,
+      "heard": {
+       "sensevoice": "还能说话",
+       "paraformer": "还能说话"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.05
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "睡着了还能说话",
+     "paraformer": "睡着了还能说话"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "说梦话。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "说梦话",
+      "t0": 154.478,
+      "slot": 0.834,
+      "natural": 0.91,
+      "strategy": "carrier",
+      "tts_speed": 1.1,
+      "stretch": 1.013,
+      "final": 0.835,
+      "overrun": 0.001,
+      "speedup_total": 1.09,
+      "heard": {
+       "sensevoice": "说梦话",
+       "paraformer": "说梦话"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "说梦话",
+     "paraformer": "说梦话"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "daliu",
+    "text": "那您，梦见啥了？",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "那您",
+      "t0": 164.33,
+      "slot": 0.544,
+      "natural": 0.51,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.992,
+      "final": 0.555,
+      "overrun": 0.011,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "那您",
+       "paraformer": "那您"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     },
+     {
+      "text": "梦见啥了",
+      "t0": 165.082,
+      "slot": 1.087,
+      "natural": 1.015,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.015,
+      "final": 1.11,
+      "overrun": 0.023,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "梦见啥了",
+       "paraformer": "梦见啥了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那您梦见啥了",
+     "paraformer": "那您梦见啥了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "梦见天亮了……你们还没走。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "梦见天亮了",
+      "t0": 167.966,
+      "slot": 1.509,
+      "natural": 1.505,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.013,
+      "final": 1.57,
+      "overrun": 0.061,
+      "speedup_total": 0.97,
+      "heard": {
+       "sensevoice": "梦见天亮了",
+       "paraformer": "梦见天亮了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "你们还没走",
+      "t0": 170.135,
+      "slot": 1.509,
+      "natural": 1.375,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.97,
+      "final": 1.49,
+      "overrun": -0.019,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "你们还没走",
+       "paraformer": "你们还没走"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "梦见天亮了你们还没走",
+     "paraformer": "梦见天亮了你们还没走"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "我一醒，你们就该说，妈，我们走了。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "我一醒",
+      "t0": 174.938,
+      "slot": 0.906,
+      "natural": 0.945,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.03,
+      "final": 0.955,
+      "overrun": 0.049,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "我一醒",
+       "paraformer": "我一醒"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "你们就该说",
+      "t0": 176.064,
+      "slot": 1.509,
+      "natural": 1.37,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.997,
+      "final": 1.485,
+      "overrun": -0.024,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "你们就该说",
+       "paraformer": "你们就该说"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     },
+     {
+      "text": "妈",
+      "t0": 177.793,
+      "slot": 0.435,
+      "natural": 0.485,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.084,
+      "final": 0.445,
+      "overrun": 0.01,
+      "speedup_total": 1.06,
+      "heard": {
+       "sensevoice": "什马",
+       "paraformer": "芝马"
+      },
+      "cer": 2.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.03
+     },
+     {
+      "text": "我们走了",
+      "t0": 178.448,
+      "slot": 1.207,
+      "natural": 1.16,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.002,
+      "final": 1.26,
+      "overrun": 0.053,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我们走了",
+       "paraformer": "我们走了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我一醒你们就该说妈我们走了",
+     "paraformer": "我一醒你们就该说子马我们走了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "所以我，不醒。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "所以我",
+      "t0": 180.149,
+      "slot": 0.906,
+      "natural": 0.985,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.957,
+      "final": 0.95,
+      "overrun": 0.044,
+      "speedup_total": 1.04,
+      "heard": {
+       "sensevoice": "所以我",
+       "paraformer": "所以我"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "不醒",
+      "t0": 181.275,
+      "slot": 0.603,
+      "natural": 0.64,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.971,
+      "final": 0.63,
+      "overrun": 0.027,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "不行",
+       "paraformer": "不行"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "所以我不行",
+     "paraformer": "所以我不行"
+    },
+    "line_cer": 0.2,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "初三再走。行。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "初三再走",
+      "t0": 189.592,
+      "slot": 1.027,
+      "natural": 1.38,
+      "strategy": "line",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 1.06,
+      "overrun": 0.033,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "初三再走",
+       "paraformer": "初三再走"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     },
+     {
+      "text": "行",
+      "t0": 190.899,
+      "slot": 0.369,
+      "natural": 0.54,
+      "strategy": "line",
+      "tts_speed": 1.25,
+      "stretch": 1.083,
+      "final": 0.415,
+      "overrun": 0.046,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "行",
+       "paraformer": "行"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0175
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "初三再走行",
+     "paraformer": "初三再走行"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "妈，这您都看得懂？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "妈",
+      "t0": 193.727,
+      "slot": 0.316,
+      "natural": 0.375,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.187,
+      "final": 0.32,
+      "overrun": 0.004,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "骂",
+       "paraformer": "妈"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0375
+     },
+     {
+      "text": "这您都看得懂",
+      "t0": 194.19,
+      "slot": 1.316,
+      "natural": 1.585,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.204,
+      "final": 1.31,
+      "overrun": -0.006,
+      "speedup_total": 1.2,
+      "heard": {
+       "sensevoice": "这您都看得懂",
+       "paraformer": "这您都看得懂"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那这您都看得懂",
+     "paraformer": "妈这您都看得懂"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "他三岁跟我要糖，就这么比划。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "他三岁跟我要糖",
+      "t0": 196.429,
+      "slot": 1.759,
+      "natural": 2.045,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 1.052,
+      "final": 1.76,
+      "overrun": 0.001,
+      "speedup_total": 1.16,
+      "heard": {
+       "sensevoice": "他三岁跟我要糖",
+       "paraformer": "他三岁跟我要糖"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "就这么比划",
+      "t0": 198.343,
+      "slot": 1.256,
+      "natural": 1.5,
+      "strategy": "line",
+      "tts_speed": 1.2,
+      "stretch": 0.963,
+      "final": 1.255,
+      "overrun": -0.001,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "就这么比划",
+       "paraformer": "就这么笔画"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "他三岁跟我要糖就这么比划",
+     "paraformer": "他三岁跟我要糖就这么比划"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "嘘——！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "嘘",
+      "t0": 202.992,
+      "slot": 0.624,
+      "natural": 0.38,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.029,
+      "final": 0.415,
+      "overrun": -0.209,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "不讯",
+       "paraformer": "不去"
+      },
+      "cer": 2.0,
+      "pcer": 2.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "不讯",
+     "paraformer": "不去"
+    },
+    "line_cer": 2.0,
+    "line_pcer": 2.0
+   },
+   {
+    "who": "daliu",
+    "text": "嘘——！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "嘘",
+      "t0": 202.992,
+      "slot": 0.65,
+      "natural": 0.34,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.37,
+      "overrun": -0.28,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "玉",
+       "paraformer": "继续"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "玉",
+     "paraformer": "继续"
+    },
+    "line_cer": 1.0,
+    "line_pcer": 1.0
+   },
+   {
+    "who": "nainai",
+    "text": "嘘——！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "嘘",
+      "t0": 203.292,
+      "slot": 0.699,
+      "natural": 0.52,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.982,
+      "final": 0.56,
+      "overrun": -0.139,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我旭",
+       "paraformer": "王旭"
+      },
+      "cer": 2.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": null,
+      "onset_note": "与另一句台词重叠，无法单独测量"
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我旭",
+     "paraformer": "王旭"
+    },
+    "line_cer": 2.0,
+    "line_pcer": 1.0
+   },
+   {
+    "who": "daliu",
+    "text": "妈，没人睡了。能出声了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "妈",
+      "t0": 206.407,
+      "slot": 0.36,
+      "natural": 0.32,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.345,
+      "overrun": -0.015,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "么",
+       "paraformer": "卖"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "没人睡了",
+      "t0": 206.967,
+      "slot": 1.0,
+      "natural": 1.01,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.01,
+      "final": 0.995,
+      "overrun": -0.005,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "没人睡了",
+       "paraformer": "没人睡了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "能出声了",
+      "t0": 208.307,
+      "slot": 1.0,
+      "natural": 1.03,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.03,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 1.03,
+      "heard": {
+       "sensevoice": "能出声了",
+       "paraformer": "能出生了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "慢没人睡了能出声了",
+     "paraformer": "慢没人睡了能出声来"
+    },
+    "line_cer": 0.111,
+    "line_pcer": 0.111
+   },
+   {
+    "who": "nainai",
+    "text": "那这碗，谁洗？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "那这碗",
+      "t0": 210.491,
+      "slot": 0.834,
+      "natural": 1.025,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.229,
+      "final": 0.845,
+      "overrun": 0.011,
+      "speedup_total": 1.23,
+      "heard": {
+       "sensevoice": "那这完了",
+       "paraformer": "那这玩"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "谁洗",
+      "t0": 211.535,
+      "slot": 0.556,
+      "natural": 0.945,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 0.685,
+      "overrun": 0.129,
+      "speedup_total": 1.4,
+      "heard": {
+       "sensevoice": "水洗",
+       "paraformer": "水洗"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "rushed",
+      "need_slot": 0.727,
+      "comfortable_slot": 0.859,
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那这完了谁写",
+     "paraformer": "那这玩谁写"
+    },
+    "line_cer": 0.4,
+    "line_pcer": 0.2
+   },
+   {
+    "who": "nainai",
+    "text": "你们听，台下，有人出声。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "你们听",
+      "t0": 221.264,
+      "slot": 0.906,
+      "natural": 0.755,
+      "strategy": "carrier",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.81,
+      "overrun": -0.096,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "你们听",
+       "paraformer": "你们听"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     },
+     {
+      "text": "台下",
+      "t0": 222.39,
+      "slot": 0.604,
+      "natural": 0.825,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.3,
+      "final": 0.635,
+      "overrun": 0.031,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "还下",
+       "paraformer": "海小"
+      },
+      "cer": 0.5,
+      "pcer": 0.5,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "有人出声",
+      "t0": 223.214,
+      "slot": 1.207,
+      "natural": 1.245,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.99,
+      "final": 1.255,
+      "overrun": 0.048,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "有人出声",
+       "paraformer": "有人出声了"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "你们听还叫有人出声",
+     "paraformer": "你们听海下有人出声了"
+    },
+    "line_cer": 0.222,
+    "line_pcer": 0.222
+   },
+   {
+    "who": "nainai",
+    "text": "谁笑的，谁洗碗！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "谁笑的",
+      "t0": 225.315,
+      "slot": 0.833,
+      "natural": 0.885,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 0.92,
+      "final": 0.825,
+      "overrun": -0.008,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "谁笑的",
+       "paraformer": "谁笑的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "谁洗碗",
+      "t0": 226.359,
+      "slot": 0.833,
+      "natural": 1.055,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 1.044,
+      "final": 0.84,
+      "overrun": 0.007,
+      "speedup_total": 1.27,
+      "heard": {
+       "sensevoice": "水洗碗",
+       "paraformer": "水洗碗"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "谁笑的谁洗完",
+     "paraformer": "谁笑的水洗碗"
+    },
+    "line_cer": 0.167,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "nainai",
+    "text": "过年好！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_051",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 231.149,
+      "slot": 0.833,
+      "natural": 1.095,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.0,
+      "final": 0.83,
+      "overrun": -0.003,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "amei",
+    "text": "过年好！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_003",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 231.149,
+      "slot": 0.707,
+      "natural": 0.81,
+      "strategy": "carrier",
+      "tts_speed": 1.15,
+      "stretch": 0.976,
+      "final": 0.7,
+      "overrun": -0.007,
+      "speedup_total": 1.15,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "daliu",
+    "text": "过年好！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_014",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 231.149,
+      "slot": 0.75,
+      "natural": 0.755,
+      "strategy": "carrier",
+      "tts_speed": 1.0,
+      "stretch": 1.007,
+      "final": 0.75,
+      "overrun": 0.0,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 0,
+  "cache_hits": 205,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -7.72,
+  "onsets": {
+   "checked": 53,
+   "overlapped_not_measured": 1,
+   "missing": 0,
+   "max_abs_ms": 50.0,
+   "within_tol": 53,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 29,
+   "phrases": 54,
+   "line_cer_mean": 0.255,
+   "line_pcer_mean": 0.186,
+   "lines_failed": [
+    "过年啦——！",
+    "锅……糊了……",
+    "妈？您没睡啊？",
+    "嘘——！",
+    "嘘——！",
+    "嘘——！",
+    "妈，没人睡了。能出声了。",
+    "那这碗，谁洗？",
+    "你们听，台下，有人出声。"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "过年啦",
+    "锅",
+    "妈",
+    "妈",
+    "嘘",
+    "嘘",
+    "嘘",
+    "妈",
+    "台下"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "初三再走",
+     "slot": 1.027,
+     "natural": 1.38,
+     "speedup_total": 1.3,
+     "overrun": 0.033
+    },
+    {
+     "text": "行",
+     "slot": 0.369,
+     "natural": 0.54,
+     "speedup_total": 1.3,
+     "overrun": 0.046
+    },
+    {
+     "text": "谁洗",
+     "slot": 0.556,
+     "natural": 0.945,
+     "speedup_total": 1.4,
+     "overrun": 0.129
+    },
+    {
+     "text": "台下",
+     "slot": 0.604,
+     "natural": 0.825,
+     "speedup_total": 1.3,
+     "overrun": 0.031
+    },
+    {
+     "text": "谁洗碗",
+     "slot": 0.833,
+     "natural": 1.055,
+     "speedup_total": 1.27,
+     "overrun": 0.007
+    },
+    {
+     "text": "过年好",
+     "slot": 0.833,
+     "natural": 1.095,
+     "speedup_total": 1.3,
+     "overrun": -0.003
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.285,
+    "2-3字": 0.318,
+    "1字": 0.419
+   },
+   "phrases_not_fitting": [
+    {
+     "text": "谁洗",
+     "fit": "rushed",
+     "slot": 0.556,
+     "natural": 0.945,
+     "final": 0.685,
+     "need_slot": 0.727,
+     "comfortable_slot": 0.859
+    }
+   ],
+   "natural_sec_per_syllable": 0.304,
+   "slot_sec_per_syllable": 0.287
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -19.75,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": -0.14,
+  "m4a": {
+   "integrated_lufs": -18.3,
+   "lra": 19.5,
+   "true_peak_dbfs": -2.0
+  },
+  "wav": {
+   "integrated_lufs": -18.3,
+   "true_peak_dbfs": -2.0,
+   "python_lufs": -18.25
+  },
+  "dialogue_lufs": -15.65,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -13.9,
+   "at": 195.5,
+   "curve_every_5s": [
+    -31.7,
+    -16.5,
+    -23.3,
+    -24.5,
+    -19.7,
+    -38.6,
+    -22.9,
+    -34.5,
+    -24.8,
+    -33.6,
+    -24.0,
+    -40.6,
+    -23.1,
+    -27.8,
+    -33.1,
+    -33.8,
+    -36.3,
+    -18.1,
+    -24.7,
+    -32.1,
+    -36.1,
+    -44.4,
+    -36.0,
+    -24.5,
+    -34.4,
+    -43.7,
+    -37.0,
+    -29.2,
+    -17.3,
+    -24.0,
+    -21.8,
+    -24.0,
+    -34.8,
+    -22.9,
+    -18.5,
+    -16.9,
+    -18.1,
+    -49.3,
+    -18.8,
+    -14.4,
+    -34.4,
+    -18.4,
+    -16.4,
+    -35.3,
+    -19.1,
+    -15.5,
+    -17.6
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/gala-hush.m4a",
+  "bytes": 4871704,
+  "duration": 237.089,
+  "bit_rate": 164383,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/gala-hush",
+ "warnings": [],
+ "build_seconds": 227.1
+}

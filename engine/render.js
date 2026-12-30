@@ -70,7 +70,8 @@ function drawActorLit(ctx, P, a, t, L, part) {
   const R = actorRect(P, a); if (R.w < 2 || R.h < 2) return;
   const S = _scale; const dr = [R.x * S, R.y * S, R.w * S, R.h * S];
   const [cc, cx] = layer('char'); cx.clearRect(R.x, R.y, R.w, R.h);
-  drawPuppet(cx, a.A.body, a.A.look, a.st.sk, P, a.st.face, part ? { ...a.extra, part } : a.extra);
+  const bk = a.extra && a.extra.belly, B0 = a.A.body, body = bk && bk !== 1 ? { ...B0, bellyD: B0.bellyD * bk, waistW: B0.waistW * (0.45 + 0.55 * bk) } : B0; // 吸肚子 / 泄气
+  drawPuppet(cx, body, a.A.look, a.st.sk, P, a.st.face, part ? { ...a.extra, part } : a.extra);
   const feet = P([a.st.P.x, 0, a.st.P.z]); const head = P(a.st.sk.head);
   const mid = [(feet[0] + head[0]) / 2, (feet[1] + head[1]) / 2];
   const li = lightAt(L, P, [a.st.P.x, 0, a.st.P.z], mid); const lit = li.lit, dx = li.dx, dy = li.dy;

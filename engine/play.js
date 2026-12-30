@@ -3,6 +3,7 @@ import { renderFrame, drawSubtitle, drawTitle, drawFade, W, H } from './render.j
 import { PROPS, drawProp, gripPoint } from './props.js';
 import { drawPuffs, drawFootprints } from './fx.js';
 import { clamp, smooth, sub, mul } from './math.js';
+import { drawBubbles, drawViewfinder, drawPhotoCard } from './bubble.js';
 
 function evalActor(A, t) {
   const st = A.pose(t); const prev = A._reach(t - 0.1).sk;
@@ -10,11 +11,28 @@ function evalActor(A, t) {
   return st;
 }
 
+// 照片：把那一刻真的再渲染一遍（用相机的机位）。同一张只画一次；仍然只取决于演出数据和拍照时刻
+const _photos = new WeakMap();
+function photoOf(show, p, ctx) { let m = _photos.get(show); if (!m) _photos.set(show, (m = new Map())); const k = ctx.canvas.width / W, key = p.t + '@' + k; if (!m.has(key)) { const c = new OffscreenCanvas(W * k, H * k), x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); drawScene(x, show, p.t + 0.04, show.set.lens || show.cam.at(p.t), true); m.set(key, c); } return m.get(key); }
+
 export function drawShow(ctx, show, t, opt = {}) {
+  const ph = (show.photos || []).find((p) => t >= p.t && t <= p.t1), img = ph && t >= ph.t0 - 0.05 ? photoOf(show, ph, ctx) : null;
+  const shot = show.shots.length && show.script.acting > 4 ? show.shots.filter((s) => s.t0 <= t).pop() : null, lens = !!(shot && shot.type === 'lens');
+  const { poses, P } = drawScene(ctx, show, t, show.cam.at(t), lens);
+  if (show.script.acting > 4) { if (lens) drawViewfinder(ctx, t); drawBubbles(ctx, show, t, P, poses); if (img && t >= ph.t0) drawPhotoCard(ctx, ph, img, t); for (const p of show.photos) { const d = t - p.t; if (d >= 0 && d < 0.6) drawFade(ctx, d < 0.05 ? 0.95 : 0.95 * Math.exp(-(d - 0.05) * 8), '#ffffff'); } }
+
+  // 标题 / 字幕 / 首尾淡入淡出
+  if (!opt.notitle && show.title) drawTitle(ctx, show.title, show.script.subtitle || '', smooth(clamp((t - 0.7) / 1.0)) * smooth(clamp((4.4 - t) / 1.0)));
+  if (!opt.nosub) { const s = show.subs.filter((s) => t >= s.t0 && t <= s.t1).pop(); if (s) drawSubtitle(ctx, { text: s.text, color: s.color, band: show.script.acting >= 3, alpha: clamp((t - s.t0) / 0.15) * clamp((s.t1 - t) / 0.25) }); }
+  drawFade(ctx, Math.max(1 - t / 1.0, (t - (show.dur - 1.6)) / 1.4));
+  if (show.script.endCard && t > show.dur - 1.0) { ctx.save(); ctx.globalAlpha = clamp((t - (show.dur - 1.0)) / 0.5); ctx.fillStyle = '#f6efe0'; ctx.font = '400 28px "LXGW WenKai","Noto Serif SC","WenQuanYi Zen Hei",serif'; ctx.textAlign = 'center'; ctx.fillText(show.script.endCard, W / 2, H / 2); ctx.restore(); }
+  return { poses, P };
+}
+
+function drawScene(ctx, show, t, cam, lens) {
   const poses = {}; for (const id of show.order) poses[id] = evalActor(show.actors[id], t);
-  const cam = show.cam.at(t);
-  const env = { cue: (n) => (n in show.cues ? t - show.cues[n] : -1), lightK: show.light.at(t), ...(show.script.env || {}) };
-  const extras = {}; for (const id of show.order) { const st = poses[id]; extras[id] = { lag: st.lag, hairLag: st.hairLag, wind: Math.sin(t * 0.9) * 0.4, props: [], gripL: st.gripL, gripR: st.gripR, shapeL: st.shapeL, shapeR: st.shapeR, pad: 0 }; }
+  const env = { lens, cue: (n) => (n in show.cues ? t - show.cues[n] : -1), lightK: show.light.at(t), ...(show.script.env || {}) };
+  const extras = {}; for (const id of show.order) { const st = poses[id]; extras[id] = { lag: st.lag, hairLag: st.hairLag, wind: Math.sin(t * 0.9) * 0.4, props: [], gripL: st.gripL, gripR: st.gripR, shapeL: st.shapeL, shapeR: st.shapeR, pad: 0, belly: st.belly }; }
   const items = [], T = show.set.table;
   if (T) { env.spin = show.spin.at(t); env.places = {}; for (const id of show.order) { const n = show.seatOf[id]; if (!n) continue; const A = show.actors[id], tool = A.toolAt(t), B = show.bowls.filter((b) => b.seat === n && b.t <= t); env.places[n] = { bowl: B.length, cols: B.map((b) => b.col), cup: tool !== 'cup', chop: tool !== 'chop' }; } }
   for (const id of show.order) { const A = show.actors[id], k = A.tools.filter((q) => q.t <= t).pop(); if (!k || !k.v) continue; const side = k.s || 'R'; // 手里的筷子 / 酒杯
@@ -40,10 +58,5 @@ export function drawShow(ctx, show, t, opt = {}) {
   if (show.set.ground === 'snow') items.push({ z: -1e6, draw: (c, P) => { for (const id of show.order) drawFootprints(c, P, t, show.actors[id], show.set.bounds); } });
   const overlays = []; if (show.cold) overlays.push((c, P) => { for (const id of show.order) if (poses[id].on > 0.5) drawPuffs(c, P, t, show.actors[id]); });
   const P = renderFrame(ctx, t, { cam, set: show.set, env, actors, items, overlays });
-  // 标题 / 字幕 / 首尾淡入淡出
-  if (!opt.notitle && show.title) drawTitle(ctx, show.title, show.script.subtitle || '', smooth(clamp((t - 0.7) / 1.0)) * smooth(clamp((4.4 - t) / 1.0)));
-  if (!opt.nosub) { const s = show.subs.filter((s) => t >= s.t0 && t <= s.t1).pop(); if (s) drawSubtitle(ctx, { text: s.text, color: s.color, band: show.script.acting >= 3, alpha: clamp((t - s.t0) / 0.15) * clamp((s.t1 - t) / 0.25) }); }
-  drawFade(ctx, Math.max(1 - t / 1.0, (t - (show.dur - 1.6)) / 1.4));
-  if (show.script.endCard && t > show.dur - 1.0) { ctx.save(); ctx.globalAlpha = clamp((t - (show.dur - 1.0)) / 0.5); ctx.fillStyle = '#f6efe0'; ctx.font = '400 28px "LXGW WenKai","Noto Serif SC","WenQuanYi Zen Hei",serif'; ctx.textAlign = 'center'; ctx.fillText(show.script.endCard, W / 2, H / 2); ctx.restore(); }
   return { poses, P };
 }

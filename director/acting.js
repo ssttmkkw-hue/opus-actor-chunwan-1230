@@ -92,7 +92,7 @@ export function microLeaks(C, dur) {
 
 export function punchReactions(C) {
   for (const p of C.punches) for (const id in C.actors) {
-    const a = C.actors[id]; if (a.tr.on.at(p.t) < 0.5 || Math.abs(a.path.at(p.t).x) > 4) continue;
+    const a = C.actors[id]; if (C.sleeps && C.sleeps.some((s) => s.who === id && p.t >= s.t0 && p.t < s.t1)) continue; if (a.tr.on.at(p.t) < 0.5 || Math.abs(a.path.at(p.t).x) > 4) continue;
     if (id === p.who) { a.tr.energy.to(p.t + 0.05, p.t + 0.15, 0.15); a.tr.energy.to(p.t + p.hold, p.t + p.hold + 0.4, 1); continue; } // 抖完包袱的人自己绷住
     const r = a.persona.react, t = p.t + r; const k = p.k / 2; if (a.tr.robot.at(t) > 0.5) continue;
     a.fxPulse(t, { brow: 0.55 * k, wide: 0.35 * k, browL: 0.3 * k * (hash(p.t + r) > 0.5 ? 1 : -1) }, 0.1, 0.35 + 0.2 * k, 0.4); a.blinks.push(t + 0.55, t + 0.8);

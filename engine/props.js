@@ -25,6 +25,15 @@ export const PROPS = {
       if (st.crumple) { ctx.strokeStyle = 'rgba(120,80,40,0.35)'; ctx.lineWidth = 0.004; ctx.beginPath(); ctx.moveTo(-w * 0.2, -h / 2); ctx.lineTo(-w * 0.05, h / 2); ctx.moveTo(w * 0.25, -h / 2); ctx.lineTo(w * 0.12, h / 2); ctx.stroke(); }
     },
   },
+  lid: { // 锅盖
+    name: '锅盖', size: 0.24, grip: { k: 1.2, rot: 0.15, follow: 0.3, under: true }, ground: 0.03,
+    draw(ctx) { sh(ctx); ctx.fillStyle = '#9aa6b8'; ctx.beginPath(); ctx.ellipse(0, 0, 0.15, 0.13, 0, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#6d788b'; ctx.lineWidth = 0.012; ctx.beginPath(); ctx.ellipse(0, 0, 0.15, 0.13, 0, 0, TAU); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 0.01; ctx.beginPath(); ctx.ellipse(0, 0, 0.1, 0.085, 0, 2.6, 4.4); ctx.stroke(); ctx.fillStyle = '#b8362e'; ctx.beginPath(); ctx.arc(0, 0, 0.028, 0, TAU); ctx.fill(); },
+  },
+  potful: { // 一口锅：state.burnt 0..1 糊的程度（冒黑烟）
+    name: '锅', size: 0.34, big: 0.12, grip: { k: 1.25, rot: 0, follow: 0, dy: -0.02, under: false }, ground: 0.1, twoHands: true, upright: true,
+    draw(ctx, st) { sh(ctx); ctx.fillStyle = '#4d5666'; ctx.beginPath(); ctx.moveTo(-0.17, -0.07); ctx.lineTo(0.17, -0.07); ctx.quadraticCurveTo(0.17, 0.1, 0.09, 0.1); ctx.lineTo(-0.09, 0.1); ctx.quadraticCurveTo(-0.17, 0.1, -0.17, -0.07); ctx.fill(); sh(ctx, false); ctx.fillStyle = '#2a2628'; ctx.beginPath(); ctx.ellipse(0, -0.07, 0.17, 0.035, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#6f4a32'; for (const x of [-0.08, 0, 0.08]) { ctx.beginPath(); ctx.ellipse(x, -0.077, 0.034, 0.014, 0, 0, TAU); ctx.fill(); } ctx.strokeStyle = '#4d5666'; ctx.lineWidth = 0.022; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 0.18, -0.03, 0.03, 0, TAU); ctx.stroke(); }
+      const k = st.burnt ?? 1; if (k > 0) for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(60,55,58,${0.42 * k})`; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.moveTo(-0.08 + i * 0.08, -0.1); ctx.bezierCurveTo(-0.13 + i * 0.08, -0.17, -0.02 + i * 0.08, -0.2, -0.08 + i * 0.08, -0.29); ctx.stroke(); } },
+  },
   redpack: { // 红包：state.thick 0..1 鼓不鼓
     name: '红包', size: 0.19, grip: { k: 1.4, rot: 0.12, follow: 0.35, under: true },
     draw(ctx, st) { const w = 0.125, h = 0.19, k = st.thick || 0; if (k > 0) { ctx.fillStyle = '#7d1814'; rr(ctx, -w / 2 + 0.012 * k, -h / 2 + 0.01 * k, w + 0.01 * k, h, 0.012); ctx.fill(); } sh(ctx); ctx.fillStyle = '#d5342b'; rr(ctx, -w / 2, -h / 2, w, h, 0.012); ctx.fill(); sh(ctx, false);

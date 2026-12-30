@@ -223,3 +223,49 @@ test('自动剪辑：没有跳切、没有碎镜头；包袱响了切给指定�
     L.forEach((s, i) => { if (s.auto && L[i + 1] && L[i + 1].auto) assert.ok(s.t1 - s.t0 >= 1.4, `${id} ${s.t0} 太短`); const n = L[i + 1]; if (n && n.auto) assert.ok(!(n.type === s.type && String(n.on) === String(s.on)), `${id} ${n.t0} 跳切`); }); }
   const r = compile(trio([{ who: 'a', act: 'say', text: '这件事情我可以慢慢解释。', to: 'b', punch: 3, react: 'b' }, { shot: 'close:c' }, { wait: 3 }], { acting: 4 }), env); const p = r.C.punches[0]; assert.ok(r.shots.some((s) => s.on && s.on.includes('b') && s.t0 < p.t + 0.5 && s.t1 > p.t + 1)); assert.ok(r.shots.some((s) => s.type === 'close' && s.on[0] === 'c' && !s.auto));
 });
+
+// —— 表演层 5 ——
+const mute = (beat, o = {}) => trio(beat, { acting: 5, ...o });
+
+test('哑剧：每个词都能比划、手真的在动、不出声（不进配音）但嘴在动；猜的人头顶是另一个图', async () => {
+  const { MIME } = await import('../director/acting5.js');
+  for (const w of Object.keys(MIME)) { const r = compile(mute([{ wait: 0.4 }, { who: 'a', act: 'mime', word: w, icon: 'pot', lips: '锅糊了', to: 'b' }, { who: 'b', act: 'guess', icon: 'moon' }, { wait: 1.5 }]), env); assert.deepEqual(r.log.warnings, [], w); assert.equal(r.says.length, 0); const m = r.C.mimes[0]; let mv = 0, open = 0, v = 0;
+    for (let t = m.t0; t < m.t1; t += 1 / 30) { const p = r.actors.a.pose(t).sk, q = r.actors.a.pose(t + 1 / 30).sk; const d = Math.max(...['armL', 'armR'].map((k) => Math.hypot(...p[k].wr.map((x, i) => x - q[k].wr[i])))); mv += d; v = Math.max(v, d * 30); open = Math.max(open, r.actors.a.tr.mouth.at(t).open); } assert.ok(mv > 0.4 && open > 0.4 && v < 9, `${w} 动 ${mv.toFixed(2)} 嘴 ${open.toFixed(2)} 手速 ${v.toFixed(1)}`);
+    assert.deepEqual(r.bubbles.map((b) => [b.who, b.icon[0], b.kind]), [['a', 'pot', 'say'], ['b', 'moon', 'think']]); }
+  const S = mute([{ who: 'a', act: 'mime', word: 'pot', to: 'b' }]); S.props = [{ id: 'l', type: 'lid', holder: 'a' }]; assert.match(compile(S, env).log.warnings.join(), /手里有东西/);
+});
+
+test('睡着：闭着眼、有鼾声，别人说话也不看；偷看只睁一只眼且鼾声停住；醒来睁眼', () => {
+  const S = mute([{ who: 'c', act: 'sleep', dur: 0.2 }, { wait: 5 }, { who: 'a', act: 'say', text: '小声点，妈睡着了。', to: 'b' }, { who: 'c', act: 'peep', side: 'left', hold: 1.5 }, { wait: 3 }, { who: 'c', act: 'wake' }, { wait: 1 }]), r = compile(S, env); assert.deepEqual(r.log.warnings, []); const A = r.actors.c, s = r.says[0], p = r.C.peeps[0];
+  assert.ok(A.pose(s.t0 + 0.5).face.lid > 0.97); assert.ok(!A.tr.gazeE.keys.some((k) => k.t0 > s.t0 && k.t0 < s.t1), '睡着的人转眼看人'); const f = A.pose(p.t0 + 1).face; assert.ok(f.lid + f.lidL < 0.6 && f.lid + f.lidR > 0.97); const sn = r.audio.filter((x) => x.name === 'snore'); assert.ok(sn.length >= 1 && !sn.some((x) => x.t > p.t0 - 0.2 && x.t < p.t1)); assert.ok(A.pose(r.dur - 0.7).face.lid < 0.6);
+});
+
+test('手滑：东西颠几下、落到离地很近才捞住，道具不跳变；捞住以后全身定住，东西还在手里', () => {
+  const S = mute([{ wait: 0.5 }, { who: 'a', act: 'fumble', prop: 'l', times: 3 }, { wait: 0.5 }]); S.props = [{ id: 'l', type: 'lid', holder: 'a' }]; const r = compile(S, env), f = r.C.fumbles[0]; let lo = 9; for (let t = f.t0; t < f.t1 + 0.2; t += 1 / 60) lo = Math.min(lo, r.props.l.at(t).p[1]); assert.ok(lo < 0.35, `最低 ${lo}`); assert.equal(r.props.l.at(r.dur - 0.5).owner.kind, 'hand');
+  assert.equal(r.actors.a.tr.energy.at(f.t1 + 0.5), 0); const q = qaShow(S); assert.deepEqual(q.issues, []);
+});
+
+test('照相：快门那一刻全体定格，之前切到相机里、照片亮完之前不切；吸肚子会憋红、会泄', () => {
+  const S = mute([{ wait: 5 }, { who: 'a', act: 'gesture', name: 'suck_belly', hold: 4, keep: true }, { wait: 4 }, { who: 'a', act: 'gesture', name: 'belly_pop' }, { photo: 'x' }, { wait: 3 }], { set: 'photo_studio' }), r = compile(S, env), p = r.photos[0]; for (const id of r.order) assert.equal(r.actors[id].tr.energy.at(p.t + 0.2), 0);
+  const L = r.shots.find((s) => s.type === 'lens'); assert.ok(L && L.t0 < p.t - 1 && L.t1 > p.t1 - 0.4, JSON.stringify(L)); const A = r.actors.a, g = r.timeline.find((x) => x.arg === 'suck_belly'), b = r.timeline.find((x) => x.arg === 'belly_pop'); assert.ok(A.pose(g.t0 + 1).belly < 0.65); assert.ok(A.pose(g.t0 + 4).face.blush > A.pose(g.t0 + 0.6).face.blush + 0.6); assert.ok(A.pose(b.t0 + 0.09).belly > 1.2);
+});
+
+test('自动剪辑（层 5）：特写留给动情的话；大惊先给反应、再给原因；最后一个全身镜头停到落幕', async () => {
+  const { measureCut } = await import('../tools/edit.mjs'); for (const id of ['gala-photo', 'gala-hush', 'gala-redpack', 'gala-robot']) { const r = compile(shows.find((s) => s.id === id).S, env), m = measureCut(r); assert.ok(m['动情的话给特写%'] > m['平常的话给特写%'] + 10, id + JSON.stringify(m)); assert.ok(['full', 'lens'].includes(r.shots[r.shots.length - 1].type), id); }
+  const r = compile(mute([{ who: 'a', act: 'say', text: '今年总算能歇一歇了，你说是不是。', to: 'b' }, { wait: 3 }, { who: 'b', act: 'gesture', name: 'big_take', at: 'c' }, { wait: 4 }]), env), t = r.timeline.find((x) => x.arg === 'big_take').t0; const { makeCamera, W } = await import('../engine/render.js'); const inFrame = (id, u) => { const q = makeCamera(r.cam.at(u))(r.actors[id].approxHead(u)); return q[0] > 0 && q[0] < W; };
+  assert.ok(inFrame('b', t + 0.4) && !inFrame('c', t + 0.4), '先看反应的人'); assert.ok([1.4, 1.8, 2.2, 2.6].some((d) => inFrame('c', t + d)), '再看原因 ' + JSON.stringify(r.shots));
+});
+
+test('自动剪辑（层 5）：手滑看得见地面，拉手两个人同框，齐声说话谁也不漏，不留碎镜头', async () => {
+  const { makeCamera, W, H } = await import('../engine/render.js'); let nf = 0, nk = 0, nc = 0;
+  for (const id of ['gala-photo', 'gala-hush']) { const r = compile(shows.find((s) => s.id === id).S, env), at = (t) => makeCamera(r.cam.at(t)), head = (w, t) => at(t)(r.actors[w].approxHead(t));
+    for (const f of r.C.fumbles) { nf++; const h = r.actors[f.who].approxHead(f.t1), g = at(f.t1)([h[0], 0.05, h[2]]); assert.ok(g[1] < H && g[0] > 0 && g[0] < W, `${id} 手滑时看不见地面 ${g}`); }
+    for (const k of r.C.contacts) { nk++; const tm = k.t1 - 1.2, ha = ['L', 'R'].flatMap((x) => ['L', 'R'].map((y) => { const u = r.actors[k.a].handPos(x, tm), v = r.actors[k.b].handPos(y, tm); return Math.hypot(...u.map((c, i) => c - v[i])); })); assert.ok(Math.min(...ha) < 0.15, `${id} 说是拉手，两只手差 ${Math.min(...ha).toFixed(2)} 米`); const t = (k.t0 + k.t1) / 2 - 0.8; for (const w of [k.a, k.b]) { const q = head(w, t); assert.ok(q[0] > 0 && q[0] < W, `${id} ${w} 被拉手时在画外`); } }
+    const S = r.says; for (const s of S) { const g = S.filter((q) => q.text === s.text && Math.abs(q.t0 - s.t0) < 0.6); if (g.length < 3 || g[0] !== s) continue; nc++; const t = s.t0 + 1.1; if (t < s.t1) for (const q of g) { const x = head(q.who, t); assert.ok(x[0] > 0 && x[0] < W, `${id} “${s.text}” 漏了 ${q.who}`); } }
+    for (const s of r.shots.slice(0, -1)) assert.ok(s.t1 - s.t0 > 0.9, `${id} 碎镜头 ${JSON.stringify(s)}`); }
+  assert.ok(nf >= 1 && nk >= 1 && nc >= 3, `${nf} ${nk} ${nc}`);
+});
+
+test('源码里没有被行尾注释吞掉的语句（这个错让"动情给特写"的规则沉睡了一整轮）', () => {
+  for (const d of ['director', 'engine']) for (const f of fs.readdirSync(d)) fs.readFileSync(`${d}/${f}`, 'utf8').split('\n').forEach((l, i) => { const m = /;\s*\/\/ [^;]*?[一-鿿] (if|for|const|let) ?[({\w][^\n]*;/.exec(l.replace(/`[^`]*`/g, '')); assert.ok(!m, `${d}/${f}:${i + 1} ${m && m[0].slice(0, 90)}`); });
+});
