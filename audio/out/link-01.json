@@ -1,0 +1,452 @@
+{
+ "id": "link-01",
+ "title": "",
+ "dur": 16.758,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:26:17",
+ "events_hash": "45a98678776efa9e",
+ "stems": {
+  "ambience": {
+   "lufs": -49.5,
+   "peak_db": -34.75,
+   "rms_db": -49.05,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -34.47,
+   "peak_db": -21.64,
+   "rms_db": -45.3,
+   "dc": 1e-06
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -28.6,
+   "peak_db": -14.05,
+   "rms_db": -34.56,
+   "dc": 2e-06
+  },
+  "voice": {
+   "lufs": -15.82,
+   "peak_db": -2.12,
+   "rms_db": -20.63,
+   "dc": 1e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-01.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 9.76,
+    "t1": 16.76,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "applause": 1,
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "过年好！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 1.16,
+      "slot": 0.75,
+      "natural": 0.845,
+      "strategy": "solo",
+      "tts_speed": 1.15,
+      "stretch": 0.953,
+      "final": 0.745,
+      "overrun": -0.005,
+      "speedup_total": 1.13,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "过年好！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "过年好",
+      "t0": 1.16,
+      "slot": 0.721,
+      "natural": 0.79,
+      "strategy": "carrier",
+      "tts_speed": 1.1,
+      "stretch": 1.006,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "过年好",
+       "paraformer": "过年好"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "过年好",
+     "paraformer": "过年好"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "社区春晚，现在开始！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "社区春晚",
+      "t0": 2.82,
+      "slot": 0.962,
+      "natural": 1.295,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.004,
+      "final": 1.0,
+      "overrun": 0.038,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "社区春晚",
+       "paraformer": "这区纯丸"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "现在开始",
+      "t0": 3.978,
+      "slot": 0.961,
+      "natural": 1.355,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.3,
+      "final": 1.045,
+      "overrun": 0.084,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "现在开始",
+       "paraformer": "现在开始"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "这区春晚现在开始",
+     "paraformer": "这区春晚现在开始"
+    },
+    "line_cer": 0.125,
+    "line_pcer": 0.125
+   },
+   {
+    "who": "xiaobei",
+    "text": "我给大家，变个鸽子！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我给大家",
+      "t0": 5.565,
+      "slot": 1.0,
+      "natural": 0.945,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.99,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 0.94,
+      "heard": {
+       "sensevoice": "我给大家",
+       "paraformer": "我给大家"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "变个鸽子",
+      "t0": 6.765,
+      "slot": 1.0,
+      "natural": 0.965,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 1.0,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "变个歌贼",
+       "paraformer": "变个鸽子"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我给大家变个鸽子",
+     "paraformer": "我给大家变个歌子"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "先看节目。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "先看节目",
+      "t0": 8.699,
+      "slot": 0.962,
+      "natural": 1.195,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.242,
+      "final": 0.97,
+      "overrun": 0.008,
+      "speedup_total": 1.24,
+      "heard": {
+       "sensevoice": "先看节目",
+       "paraformer": "先看节目"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "先看节目",
+     "paraformer": "先看节目"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "头一个，《机器人回家过年》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "头一个",
+      "t0": 11.044,
+      "slot": 0.721,
+      "natural": 0.635,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 0.695,
+      "overrun": -0.026,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "投一个",
+       "paraformer": "投一个"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.015
+     },
+     {
+      "text": "机器人回家过年",
+      "t0": 11.961,
+      "slot": 1.683,
+      "natural": 1.88,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.067,
+      "final": 1.685,
+      "overrun": 0.002,
+      "speedup_total": 1.12,
+      "heard": {
+       "sensevoice": "机器人回家过年",
+       "paraformer": "机器人回家过年"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "头一个机器人回家过年",
+     "paraformer": "投一个机器人回家过年"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 22,
+  "cache_hits": 8,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -5.32,
+  "onsets": {
+   "checked": 9,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 15.0,
+   "within_tol": 9,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 6,
+   "phrases": 9,
+   "line_cer_mean": 0.021,
+   "line_pcer_mean": 0.021,
+   "lines_failed": [
+    "社区春晚，现在开始！"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [],
+   "phrases_at_speed_limit": [
+    {
+     "text": "社区春晚",
+     "slot": 0.962,
+     "natural": 1.295,
+     "speedup_total": 1.3,
+     "overrun": 0.038
+    },
+    {
+     "text": "现在开始",
+     "slot": 0.961,
+     "natural": 1.355,
+     "speedup_total": 1.3,
+     "overrun": 0.084
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "2-3字": 0.252,
+    "4字以上": 0.285
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.275,
+   "slot_sec_per_syllable": 0.243
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -16.83,
+  "target_lufs": -16.0,
+  "master_gain_db": 0.83,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.0,
+   "lra": 4.2,
+   "true_peak_dbfs": -2.5
+  },
+  "wav": {
+   "integrated_lufs": -16.0,
+   "true_peak_dbfs": -2.5,
+   "python_lufs": -16.0
+  },
+  "dialogue_lufs": -15.82,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -15.9,
+   "at": 12.5,
+   "curve_every_5s": [
+    -17.8,
+    -16.8,
+    -16.1
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-01.m4a",
+  "bytes": 341535,
+  "duration": 16.758,
+  "bit_rate": 163043,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-01",
+ "warnings": [],
+ "build_seconds": 63.0
+}

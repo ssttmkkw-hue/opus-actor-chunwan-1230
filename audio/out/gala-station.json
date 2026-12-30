@@ -1,37 +1,37 @@
 {
  "id": "gala-station",
  "title": "接站",
- "dur": 228.248,
+ "dur": 230.723,
  "set": "spring_platform",
  "sample_rate": 48000,
- "generated_at": "2026-12-30 16:44:10",
- "events_hash": "15ea81184cd81883",
+ "generated_at": "2026-12-30 22:58:46",
+ "events_hash": "7b6ef5676ee482be",
  "stems": {
   "ambience": {
-   "lufs": -34.45,
-   "peak_db": -16.2,
-   "rms_db": -35.04,
+   "lufs": -33.9,
+   "peak_db": -15.73,
+   "rms_db": -34.78,
    "dc": 0.0
   },
   "sfx": {
-   "lufs": -33.9,
+   "lufs": -33.91,
    "peak_db": -13.37,
-   "rms_db": -40.93,
-   "dc": 8e-05
+   "rms_db": -40.98,
+   "dc": 7.9e-05
   },
   "cues": {
    "silent": true
   },
   "music": {
-   "lufs": -25.9,
-   "peak_db": -10.66,
-   "rms_db": -39.02,
+   "lufs": -25.94,
+   "peak_db": -10.68,
+   "rms_db": -39.09,
    "dc": 0.0
   },
   "voice": {
    "lufs": -15.85,
-   "peak_db": -3.07,
-   "rms_db": -21.43,
+   "peak_db": -3.08,
+   "rms_db": -21.49,
    "dc": 3e-06
   }
  },
@@ -51,8 +51,8 @@
    },
    {
     "id": "auto-caught-warm",
-    "t0": 182.73,
-    "t1": 196.91,
+    "t0": 184.32,
+    "t1": 198.5,
     "key": "G",
     "mode": "major",
     "tempo": 100.0,
@@ -62,8 +62,8 @@
    },
    {
     "id": "auto-coda",
-    "t0": 221.25,
-    "t1": 228.25,
+    "t0": 223.72,
+    "t1": 230.72,
     "key": "G",
     "mode": "major",
     "tempo": 100.0,
@@ -110,7 +110,7 @@
   {
    "type": "sfx",
    "cue": "fireworks",
-   "t0": 215.499
+   "t0": 217.974
   }
  ],
  "voice": {
@@ -823,7 +823,7 @@
     "phrases": [
      {
       "text": "谈了三年了",
-      "t0": 51.916,
+      "t0": 51.816,
       "slot": 1.201,
       "natural": 1.295,
       "strategy": "solo",
@@ -857,7 +857,7 @@
     "phrases": [
      {
       "text": "我才站了三分钟",
-      "t0": 54.083,
+      "t0": 53.983,
       "slot": 1.75,
       "natural": 1.58,
       "strategy": "solo",
@@ -891,7 +891,7 @@
     "phrases": [
      {
       "text": "你叫大卫",
-      "t0": 58.383,
+      "t0": 58.283,
       "slot": 0.949,
       "natural": 1.095,
       "strategy": "solo",
@@ -911,7 +911,7 @@
      },
      {
       "text": "海归",
-      "t0": 59.391,
+      "t0": 59.291,
       "slot": 0.462,
       "natural": 0.255,
       "strategy": "solo",
@@ -931,7 +931,7 @@
      },
      {
       "text": "做金融",
-      "t0": 59.912,
+      "t0": 59.812,
       "slot": 0.679,
       "natural": 0.85,
       "strategy": "solo",
@@ -951,7 +951,7 @@
      },
      {
       "text": "有房有车",
-      "t0": 60.65,
+      "t0": 60.55,
       "slot": 0.88,
       "natural": 1.05,
       "strategy": "solo",
@@ -971,7 +971,7 @@
      },
      {
       "text": "会做饭",
-      "t0": 61.589,
+      "t0": 61.489,
       "slot": 0.642,
       "natural": 0.845,
       "strategy": "solo",
@@ -991,7 +991,7 @@
      },
      {
       "text": "爱干净",
-      "t0": 62.29,
+      "t0": 62.19,
       "slot": 0.628,
       "natural": 0.795,
       "strategy": "carrier",
@@ -1011,7 +1011,7 @@
      },
      {
       "text": "不打呼",
-      "t0": 62.976,
+      "t0": 62.876,
       "slot": 0.614,
       "natural": 0.775,
       "strategy": "solo",
@@ -1031,7 +1031,7 @@
      },
      {
       "text": "还孝顺",
-      "t0": 63.648,
+      "t0": 63.548,
       "slot": 0.6,
       "natural": 0.89,
       "strategy": "solo",
@@ -1065,7 +1065,7 @@
     "phrases": [
      {
       "text": "那",
-      "t0": 64.818,
+      "t0": 64.718,
       "slot": 0.424,
       "natural": 0.48,
       "strategy": "line",
@@ -1085,7 +1085,7 @@
      },
      {
       "text": "我自己",
-      "t0": 65.893,
+      "t0": 65.793,
       "slot": 0.882,
       "natural": 0.8,
       "strategy": "solo",
@@ -1105,7 +1105,7 @@
      },
      {
       "text": "还剩点啥",
-      "t0": 66.992,
+      "t0": 66.892,
       "slot": 1.176,
       "natural": 1.12,
       "strategy": "solo",
@@ -1139,7 +1139,7 @@
     "phrases": [
      {
       "text": "剩个人",
-      "t0": 69.237,
+      "t0": 69.137,
       "slot": 0.759,
       "natural": 0.975,
       "strategy": "solo",
@@ -1173,14 +1173,14 @@
     "phrases": [
      {
       "text": "来",
-      "t0": 73.562,
-      "slot": 0.341,
+      "t0": 73.462,
+      "slot": 0.34,
       "natural": 0.375,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 1.012,
+      "stretch": 1.015,
       "final": 0.345,
-      "overrun": 0.004,
+      "overrun": 0.005,
       "speedup_total": 1.1,
       "heard": {
        "sensevoice": "来",
@@ -1189,18 +1189,18 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.0075
      },
      {
       "text": "我演我爸",
-      "t0": 74.089,
-      "slot": 0.946,
+      "t0": 73.987,
+      "slot": 0.945,
       "natural": 1.05,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 0.92,
-      "final": 0.94,
-      "overrun": -0.006,
+      "stretch": 0.921,
+      "final": 0.935,
+      "overrun": -0.01,
       "speedup_total": 1.11,
       "heard": {
        "sensevoice": "我演我爸",
@@ -1227,15 +1227,15 @@
     "phrases": [
      {
       "text": "小伙子",
-      "t0": 75.471,
-      "slot": 0.702,
+      "t0": 75.367,
+      "slot": 0.709,
       "natural": 0.875,
       "strategy": "line",
-      "tts_speed": 1.0,
-      "stretch": 1.222,
-      "final": 0.72,
-      "overrun": 0.018,
-      "speedup_total": 1.22,
+      "tts_speed": 1.1,
+      "stretch": 1.065,
+      "final": 0.725,
+      "overrun": 0.016,
+      "speedup_total": 1.21,
       "heard": {
        "sensevoice": "小伙子",
        "paraformer": "小伙子"
@@ -1247,15 +1247,15 @@
      },
      {
       "text": "干什么的",
-      "t0": 76.331,
-      "slot": 0.936,
-      "natural": 0.825,
-      "strategy": "line",
-      "tts_speed": 1.0,
-      "stretch": 0.92,
-      "final": 0.9,
-      "overrun": -0.036,
-      "speedup_total": 0.92,
+      "t0": 76.239,
+      "slot": 0.946,
+      "natural": 0.98,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.938,
+      "final": 0.965,
+      "overrun": 0.019,
+      "speedup_total": 1.02,
       "heard": {
        "sensevoice": "干什么的",
        "paraformer": "干什么的"
@@ -1263,7 +1263,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.0075
      }
     ],
     "line_heard": {
@@ -1281,15 +1281,15 @@
     "phrases": [
      {
       "text": "修火车的",
-      "t0": 77.854,
-      "slot": 0.912,
+      "t0": 78.32,
+      "slot": 0.92,
       "natural": 1.065,
       "strategy": "solo",
       "tts_speed": 1.15,
-      "stretch": 1.02,
-      "final": 0.905,
-      "overrun": -0.007,
-      "speedup_total": 1.17,
+      "stretch": 1.011,
+      "final": 0.915,
+      "overrun": -0.005,
+      "speedup_total": 1.16,
       "heard": {
        "sensevoice": "修火车的",
        "paraformer": "修火车的"
@@ -1315,7 +1315,7 @@
     "phrases": [
      {
       "text": "金融",
-      "t0": 79.04,
+      "t0": 79.52,
       "slot": 0.439,
       "natural": 0.62,
       "strategy": "solo",
@@ -1349,14 +1349,14 @@
     "phrases": [
      {
       "text": "修",
-      "t0": 80.267,
-      "slot": 0.316,
+      "t0": 80.754,
+      "slot": 0.315,
       "natural": 0.35,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 1.108,
+      "stretch": 1.111,
       "final": 0.32,
-      "overrun": 0.004,
+      "overrun": 0.005,
       "speedup_total": 1.11,
       "heard": {
        "sensevoice": "就",
@@ -1369,15 +1369,15 @@
      },
      {
       "text": "金融的",
-      "t0": 80.98,
-      "slot": 0.657,
+      "t0": 81.471,
+      "slot": 0.658,
       "natural": 0.7,
       "strategy": "carrier",
       "tts_speed": 1.1,
-      "stretch": 1.065,
+      "stretch": 1.064,
       "final": 0.66,
-      "overrun": 0.003,
-      "speedup_total": 1.07,
+      "overrun": 0.002,
+      "speedup_total": 1.06,
       "heard": {
        "sensevoice": "金融的",
        "paraformer": "金融的"
@@ -1385,15 +1385,15 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0
+      "onset_err": 0.0025
      }
     ],
     "line_heard": {
      "sensevoice": "就金融的",
-     "paraformer": "就金融的"
+     "paraformer": "秀金融的"
     },
     "line_cer": 0.25,
-    "line_pcer": 0.25
+    "line_pcer": 0.0
    },
    {
     "who": "alan",
@@ -1403,7 +1403,7 @@
     "phrases": [
      {
       "text": "在哪儿认识的",
-      "t0": 83.414,
+      "t0": 83.925,
       "slot": 1.316,
       "natural": 1.435,
       "strategy": "solo",
@@ -1437,14 +1437,14 @@
     "phrases": [
      {
       "text": "牌子底下",
-      "t0": 85.146,
-      "slot": 0.878,
+      "t0": 85.66,
+      "slot": 0.877,
       "natural": 1.085,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.006,
       "final": 0.845,
-      "overrun": -0.033,
+      "overrun": -0.032,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "牌子底下",
@@ -1471,7 +1471,7 @@
     "phrases": [
      {
       "text": "图书馆",
-      "t0": 86.409,
+      "t0": 86.924,
       "slot": 0.658,
       "natural": 0.85,
       "strategy": "solo",
@@ -1505,14 +1505,14 @@
     "phrases": [
      {
       "text": "图书馆的",
-      "t0": 87.737,
-      "slot": 0.878,
+      "t0": 88.253,
+      "slot": 0.877,
       "natural": 0.855,
       "strategy": "line",
       "tts_speed": 1.0,
-      "stretch": 1.025,
+      "stretch": 1.026,
       "final": 0.83,
-      "overrun": -0.048,
+      "overrun": -0.047,
       "speedup_total": 1.03,
       "heard": {
        "sensevoice": "图书馆的",
@@ -1525,7 +1525,7 @@
      },
      {
       "text": "牌子底下",
-      "t0": 88.732,
+      "t0": 89.247,
       "slot": 0.877,
       "natural": 0.825,
       "strategy": "line",
@@ -1559,7 +1559,7 @@
     "phrases": [
      {
       "text": "那你",
-      "t0": 91.658,
+      "t0": 92.173,
       "slot": 0.481,
       "natural": 0.565,
       "strategy": "solo",
@@ -1579,7 +1579,7 @@
      },
      {
       "text": "喜欢我什么",
-      "t0": 92.335,
+      "t0": 92.85,
       "slot": 1.202,
       "natural": 1.335,
       "strategy": "solo",
@@ -1613,7 +1613,7 @@
     "phrases": [
      {
       "text": "你自己手都冻红了",
-      "t0": 94.99,
+      "t0": 95.506,
       "slot": 2.174,
       "natural": 1.75,
       "strategy": "line",
@@ -1633,7 +1633,7 @@
      },
      {
       "text": "还先给我掸雪",
-      "t0": 97.373,
+      "t0": 97.888,
       "slot": 1.63,
       "natural": 1.51,
       "strategy": "line",
@@ -1667,15 +1667,15 @@
     "phrases": [
      {
       "text": "这句",
-      "t0": 102.878,
-      "slot": 0.522,
+      "t0": 103.393,
+      "slot": 0.523,
       "natural": 0.595,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 0.976,
+      "stretch": 0.974,
       "final": 0.555,
-      "overrun": 0.033,
-      "speedup_total": 1.09,
+      "overrun": 0.032,
+      "speedup_total": 1.08,
       "heard": {
        "sensevoice": "这句",
        "paraformer": "这剧"
@@ -1683,18 +1683,18 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0175
+      "onset_err": 0.0125
      },
      {
       "text": "留着",
-      "t0": 103.605,
-      "slot": 0.522,
+      "t0": 104.12,
+      "slot": 0.523,
       "natural": 0.625,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 1.14,
+      "stretch": 1.138,
       "final": 0.55,
-      "overrun": 0.028,
+      "overrun": 0.027,
       "speedup_total": 1.14,
       "heard": {
        "sensevoice": "留着",
@@ -1721,27 +1721,27 @@
     "phrases": [
      {
       "text": "姐姐",
-      "t0": 108.675,
-      "slot": 0.48,
+      "t0": 109.19,
+      "slot": 0.481,
       "natural": 0.605,
       "strategy": "line",
       "tts_speed": 1.05,
-      "stretch": 1.125,
+      "stretch": 1.123,
       "final": 0.485,
-      "overrun": 0.005,
+      "overrun": 0.004,
       "speedup_total": 1.26,
       "heard": {
-       "sensevoice": "节姐",
-       "paraformer": "节节"
+       "sensevoice": "节俭",
+       "paraformer": "节俭"
       },
-      "cer": 0.5,
-      "pcer": 0.0,
+      "cer": 1.0,
+      "pcer": 0.5,
       "fit": "ok",
       "onset_err": 0.0025
      },
      {
       "text": "堵车了",
-      "t0": 109.352,
+      "t0": 109.867,
       "slot": 0.721,
       "natural": 0.76,
       "strategy": "line",
@@ -1761,14 +1761,14 @@
      },
      {
       "text": "赶不上了",
-      "t0": 110.269,
-      "slot": 0.961,
+      "t0": 110.784,
+      "slot": 0.962,
       "natural": 0.845,
       "strategy": "line",
       "tts_speed": 1.05,
       "stretch": 0.92,
       "final": 0.905,
-      "overrun": -0.056,
+      "overrun": -0.057,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "赶不上了",
@@ -1781,14 +1781,14 @@
      },
      {
       "text": "退您一半钱",
-      "t0": 111.427,
-      "slot": 1.201,
+      "t0": 111.942,
+      "slot": 1.202,
       "natural": 1.3,
       "strategy": "line",
       "tts_speed": 1.05,
       "stretch": 1.082,
       "final": 1.205,
-      "overrun": 0.004,
+      "overrun": 0.003,
       "speedup_total": 1.08,
       "heard": {
        "sensevoice": "退您一半钱",
@@ -1801,7 +1801,7 @@
      },
      {
       "text": "大卫",
-      "t0": 113.217,
+      "t0": 113.732,
       "slot": 0.481,
       "natural": 0.595,
       "strategy": "line",
@@ -1835,7 +1835,7 @@
     "phrases": [
      {
       "text": "那你",
-      "t0": 117.101,
+      "t0": 117.616,
       "slot": 0.523,
       "natural": 0.565,
       "strategy": "solo",
@@ -1855,7 +1855,7 @@
      },
      {
       "text": "是谁",
-      "t0": 118.237,
+      "t0": 118.752,
       "slot": 0.523,
       "natural": 0.67,
       "strategy": "solo",
@@ -1889,7 +1889,7 @@
     "phrases": [
      {
       "text": "我接周岚",
-      "t0": 121.737,
+      "t0": 122.252,
       "slot": 1.0,
       "natural": 1.05,
       "strategy": "solo",
@@ -1923,14 +1923,14 @@
     "phrases": [
      {
       "text": "我就是周岚",
-      "t0": 123.997,
-      "slot": 1.306,
+      "t0": 124.512,
+      "slot": 1.307,
       "natural": 1.415,
       "strategy": "solo",
       "tts_speed": 1.05,
       "stretch": 1.01,
       "final": 1.34,
-      "overrun": 0.034,
+      "overrun": 0.033,
       "speedup_total": 1.04,
       "heard": {
        "sensevoice": "我就是周兰",
@@ -1957,7 +1957,7 @@
     "phrases": [
      {
       "text": "小北",
-      "t0": 128.101,
+      "t0": 128.616,
       "slot": 0.492,
       "natural": 0.5,
       "strategy": "line",
@@ -1977,14 +1977,14 @@
      },
      {
       "text": "接着没有",
-      "t0": 128.822,
-      "slot": 0.983,
+      "t0": 129.337,
+      "slot": 0.984,
       "natural": 0.845,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 1.007,
       "final": 0.93,
-      "overrun": -0.053,
+      "overrun": -0.054,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "接着没有",
@@ -2011,7 +2011,7 @@
     "phrases": [
      {
       "text": "你师傅",
-      "t0": 130.185,
+      "t0": 130.7,
       "slot": 0.725,
       "natural": 0.825,
       "strategy": "carrier",
@@ -2031,14 +2031,14 @@
      },
      {
       "text": "是我爸",
-      "t0": 131.061,
-      "slot": 0.725,
+      "t0": 131.576,
+      "slot": 0.726,
       "natural": 0.85,
       "strategy": "solo",
       "tts_speed": 1.05,
-      "stretch": 1.032,
-      "final": 0.77,
-      "overrun": 0.045,
+      "stretch": 1.031,
+      "final": 0.775,
+      "overrun": 0.049,
       "speedup_total": 1.1,
       "heard": {
        "sensevoice": "是我爸",
@@ -2065,14 +2065,14 @@
     "phrases": [
      {
       "text": "爸",
-      "t0": 136.155,
-      "slot": 0.316,
+      "t0": 136.671,
+      "slot": 0.315,
       "natural": 0.36,
       "strategy": "solo",
       "tts_speed": 1.25,
-      "stretch": 1.06,
+      "stretch": 1.063,
       "final": 0.32,
-      "overrun": 0.004,
+      "overrun": 0.005,
       "speedup_total": 1.14,
       "heard": {
        "sensevoice": "大",
@@ -2085,7 +2085,7 @@
      },
      {
       "text": "这是我男朋友",
-      "t0": 136.687,
+      "t0": 137.202,
       "slot": 1.316,
       "natural": 1.69,
       "strategy": "solo",
@@ -2105,7 +2105,7 @@
      },
      {
       "text": "大卫",
-      "t0": 138.147,
+      "t0": 138.662,
       "slot": 0.439,
       "natural": 0.59,
       "strategy": "solo",
@@ -2139,7 +2139,7 @@
     "phrases": [
      {
       "text": "大卫",
-      "t0": 141.972,
+      "t0": 142.487,
       "slot": 0.572,
       "natural": 0.5,
       "strategy": "solo",
@@ -2173,7 +2173,7 @@
     "phrases": [
      {
       "text": "海归",
-      "t0": 142.687,
+      "t0": 143.203,
       "slot": 0.481,
       "natural": 0.655,
       "strategy": "solo",
@@ -2207,14 +2207,14 @@
     "phrases": [
      {
       "text": "就他",
-      "t0": 143.582,
-      "slot": 0.544,
+      "t0": 144.098,
+      "slot": 0.543,
       "natural": 0.495,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 0.976,
       "final": 0.55,
-      "overrun": 0.006,
+      "overrun": 0.007,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "有他",
@@ -2227,15 +2227,15 @@
      },
      {
       "text": "海归",
-      "t0": 144.48,
-      "slot": 0.544,
+      "t0": 144.996,
+      "slot": 0.543,
       "natural": 0.53,
       "strategy": "solo",
       "tts_speed": 0.95,
-      "stretch": 1.011,
+      "stretch": 1.013,
       "final": 0.545,
-      "overrun": 0.001,
-      "speedup_total": 0.97,
+      "overrun": 0.002,
+      "speedup_total": 0.98,
       "heard": {
        "sensevoice": "海贵",
        "paraformer": "海柜"
@@ -2248,7 +2248,7 @@
     ],
     "line_heard": {
      "sensevoice": "就他还贵",
-     "paraformer": "救他太贵"
+     "paraformer": "就他太贵"
     },
     "line_cer": 0.5,
     "line_pcer": 0.0
@@ -2261,7 +2261,7 @@
     "phrases": [
      {
       "text": "海",
-      "t0": 146.67,
+      "t0": 147.832,
       "slot": 0.423,
       "natural": 0.405,
       "strategy": "solo",
@@ -2281,7 +2281,7 @@
      },
      {
       "text": "边修过铁路",
-      "t0": 147.744,
+      "t0": 148.906,
       "slot": 1.471,
       "natural": 1.23,
       "strategy": "line",
@@ -2301,7 +2301,7 @@
      },
      {
       "text": "刚归来",
-      "t0": 149.432,
+      "t0": 150.594,
       "slot": 0.882,
       "natural": 0.81,
       "strategy": "line",
@@ -2335,7 +2335,7 @@
     "phrases": [
      {
       "text": "谈多久了",
-      "t0": 153.137,
+      "t0": 154.045,
       "slot": 1.087,
       "natural": 0.94,
       "strategy": "solo",
@@ -2369,14 +2369,14 @@
     "phrases": [
      {
       "text": "三年",
-      "t0": 154.77,
-      "slot": 0.481,
+      "t0": 155.678,
+      "slot": 0.48,
       "natural": 0.645,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.008,
       "final": 0.5,
-      "overrun": 0.019,
+      "overrun": 0.02,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "三年",
@@ -2403,7 +2403,7 @@
     "phrases": [
      {
       "text": "三分钟",
-      "t0": 154.77,
+      "t0": 155.678,
       "slot": 0.75,
       "natural": 0.835,
       "strategy": "solo",
@@ -2437,14 +2437,14 @@
     "phrases": [
      {
       "text": "岚岚",
-      "t0": 159.77,
-      "slot": 0.591,
+      "t0": 160.678,
+      "slot": 0.59,
       "natural": 0.51,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 0.938,
       "final": 0.56,
-      "overrun": -0.031,
+      "overrun": -0.03,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "文文",
@@ -2457,7 +2457,7 @@
      },
      {
       "text": "你妈让我带句话",
-      "t0": 160.578,
+      "t0": 161.486,
       "slot": 2.067,
       "natural": 1.465,
       "strategy": "solo",
@@ -2491,7 +2491,7 @@
     "phrases": [
      {
       "text": "催我结婚",
-      "t0": 165.146,
+      "t0": 166.054,
       "slot": 1.045,
       "natural": 1.18,
       "strategy": "solo",
@@ -2511,14 +2511,14 @@
      },
      {
       "text": "是吧",
-      "t0": 166.396,
-      "slot": 0.522,
+      "t0": 167.303,
+      "slot": 0.523,
       "natural": 0.58,
       "strategy": "solo",
       "tts_speed": 1.05,
-      "stretch": 1.058,
+      "stretch": 1.056,
       "final": 0.54,
-      "overrun": 0.018,
+      "overrun": 0.017,
       "speedup_total": 1.06,
       "heard": {
        "sensevoice": "是吧",
@@ -2545,14 +2545,14 @@
     "phrases": [
      {
       "text": "她说",
-      "t0": 168.417,
-      "slot": 0.591,
+      "t0": 170.006,
+      "slot": 0.59,
       "natural": 0.505,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 0.966,
       "final": 0.55,
-      "overrun": -0.041,
+      "overrun": -0.04,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "他说",
@@ -2565,7 +2565,7 @@
      },
      {
       "text": "一个人回来",
-      "t0": 169.225,
+      "t0": 170.814,
       "slot": 1.477,
       "natural": 1.025,
       "strategy": "line",
@@ -2585,14 +2585,14 @@
      },
      {
       "text": "也叫团圆",
-      "t0": 170.919,
-      "slot": 1.182,
+      "t0": 172.508,
+      "slot": 1.181,
       "natural": 1.005,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.97,
       "final": 1.09,
-      "overrun": -0.092,
+      "overrun": -0.091,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "也叫团圆",
@@ -2619,27 +2619,27 @@
     "phrases": [
      {
       "text": "爸",
-      "t0": 176.698,
-      "slot": 0.394,
+      "t0": 178.287,
+      "slot": 0.393,
       "natural": 0.375,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.92,
       "final": 0.355,
-      "overrun": -0.039,
+      "overrun": -0.038,
       "speedup_total": 0.92,
       "heard": {
-       "sensevoice": "把",
+       "sensevoice": "爸",
        "paraformer": ""
       },
-      "cer": 1.0,
+      "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
       "onset_err": 0.015
      },
      {
       "text": "对不起",
-      "t0": 177.301,
+      "t0": 178.89,
       "slot": 0.819,
       "natural": 0.83,
       "strategy": "line",
@@ -2673,7 +2673,7 @@
     "phrases": [
      {
       "text": "装得挺像",
-      "t0": 184.219,
+      "t0": 185.808,
       "slot": 1.087,
       "natural": 1.03,
       "strategy": "line",
@@ -2693,14 +2693,14 @@
      },
      {
       "text": "就是挑错人了",
-      "t0": 185.661,
-      "slot": 1.63,
+      "t0": 187.249,
+      "slot": 1.631,
       "natural": 1.315,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.99,
       "final": 1.42,
-      "overrun": -0.21,
+      "overrun": -0.211,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "就是挑错人了",
@@ -2727,14 +2727,14 @@
     "phrases": [
      {
       "text": "他昨天还跟我哭",
-      "t0": 188.166,
-      "slot": 1.902,
+      "t0": 189.754,
+      "slot": 1.903,
       "natural": 1.58,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 1.004,
       "final": 1.71,
-      "overrun": -0.192,
+      "overrun": -0.193,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "他昨天还跟我哭",
@@ -2747,14 +2747,14 @@
      },
      {
       "text": "说找不着对象",
-      "t0": 190.276,
-      "slot": 1.631,
+      "t0": 191.865,
+      "slot": 1.63,
       "natural": 1.32,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 1.038,
       "final": 1.44,
-      "overrun": -0.191,
+      "overrun": -0.19,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "说找布着对象",
@@ -2781,7 +2781,7 @@
     "phrases": [
      {
       "text": "拎稳了",
-      "t0": 198.889,
+      "t0": 200.478,
       "slot": 0.721,
       "natural": 0.75,
       "strategy": "line",
@@ -2801,7 +2801,7 @@
      },
      {
       "text": "大卫",
-      "t0": 199.806,
+      "t0": 201.395,
       "slot": 0.481,
       "natural": 0.565,
       "strategy": "line",
@@ -2835,7 +2835,7 @@
     "phrases": [
      {
       "text": "我叫小北",
-      "t0": 201.229,
+      "t0": 202.818,
       "slot": 1.087,
       "natural": 1.085,
       "strategy": "solo",
@@ -2869,7 +2869,7 @@
     "phrases": [
      {
       "text": "加钱不",
-      "t0": 202.991,
+      "t0": 204.82,
       "slot": 0.721,
       "natural": 0.865,
       "strategy": "solo",
@@ -2903,14 +2903,14 @@
     "phrases": [
      {
       "text": "不",
-      "t0": 205.337,
-      "slot": 0.423,
+      "t0": 207.812,
+      "slot": 0.424,
       "natural": 0.27,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 1.141,
       "final": 0.295,
-      "overrun": -0.128,
+      "overrun": -0.129,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "不",
@@ -2923,7 +2923,7 @@
      },
      {
       "text": "不收费",
-      "t0": 206.411,
+      "t0": 208.886,
       "slot": 0.883,
       "natural": 0.79,
       "strategy": "solo",
@@ -2957,7 +2957,7 @@
     "phrases": [
      {
       "text": "那也得先排练三年",
-      "t0": 210.562,
+      "t0": 213.038,
       "slot": 2.174,
       "natural": 1.7,
       "strategy": "solo",
@@ -2991,7 +2991,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 221.898,
+      "t0": 224.373,
       "slot": 0.75,
       "natural": 0.845,
       "strategy": "solo",
@@ -3025,7 +3025,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 221.898,
+      "t0": 224.373,
       "slot": 0.721,
       "natural": 0.81,
       "strategy": "carrier",
@@ -3059,7 +3059,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 221.898,
+      "t0": 224.373,
       "slot": 0.815,
       "natural": 0.78,
       "strategy": "solo",
@@ -3086,14 +3086,14 @@
     "line_pcer": 0.0
    }
   ],
-  "tts_calls": 47,
-  "cache_hits": 397,
+  "tts_calls": 4,
+  "cache_hits": 444,
   "asr_models": [
    "sensevoice",
    "paraformer"
   ],
   "rubberband": true,
-  "bus_limiter_db": -13.61,
+  "bus_limiter_db": -13.6,
   "onsets": {
    "checked": 106,
    "overlapped_not_measured": 0,
@@ -3106,10 +3106,9 @@
    "lines": 59,
    "phrases": 106,
    "line_cer_mean": 0.058,
-   "line_pcer_mean": 0.006,
+   "line_pcer_mean": 0.002,
    "lines_failed": [
-    "那……我自己，还剩点啥？",
-    "修……金融的。"
+    "那……我自己，还剩点啥？"
    ],
    "lines_unverified": [],
    "phrases_failed": [
@@ -3117,6 +3116,7 @@
     "做金融",
     "那",
     "修",
+    "姐姐",
     "你师傅",
     "爸",
     "岚岚"
@@ -3222,10 +3222,10 @@
     },
     {
      "text": "牌子底下",
-     "slot": 0.878,
+     "slot": 0.877,
      "natural": 1.085,
      "speedup_total": 1.3,
-     "overrun": -0.033
+     "overrun": -0.032
     },
     {
      "text": "图书馆",
@@ -3236,10 +3236,10 @@
     },
     {
      "text": "姐姐",
-     "slot": 0.48,
+     "slot": 0.481,
      "natural": 0.605,
      "speedup_total": 1.26,
-     "overrun": 0.005
+     "overrun": 0.004
     },
     {
      "text": "这是我男朋友",
@@ -3264,14 +3264,14 @@
     },
     {
      "text": "三年",
-     "slot": 0.481,
+     "slot": 0.48,
      "natural": 0.645,
      "speedup_total": 1.3,
-     "overrun": 0.019
+     "overrun": 0.02
     }
    ],
    "natural_sec_per_syllable_by_length": {
-    "4字以上": 0.247,
+    "4字以上": 0.248,
     "2-3字": 0.277,
     "1字": 0.389
    },
@@ -3281,19 +3281,19 @@
   }
  },
  "loudness": {
-  "premaster_lufs": -18.0,
+  "premaster_lufs": -18.32,
   "target_lufs": -16.0,
   "master_gain_db": 1.5,
   "limiter_max_reduction_db": 0.0,
   "m4a": {
-   "integrated_lufs": -16.5,
-   "lra": 15.1,
-   "true_peak_dbfs": -2.4
+   "integrated_lufs": -16.8,
+   "lra": 12.6,
+   "true_peak_dbfs": -2.7
   },
   "wav": {
-   "integrated_lufs": -16.5,
-   "true_peak_dbfs": -2.4,
-   "python_lufs": -16.5
+   "integrated_lufs": -16.8,
+   "true_peak_dbfs": -2.6,
+   "python_lufs": -16.82
   },
   "dialogue_lufs": -15.85,
   "clipped_samples": 0,
@@ -3301,67 +3301,67 @@
   "dead_silence_gaps": [],
   "short_term": {
    "max": -14.3,
-   "at": 137.5,
+   "at": 62.5,
    "curve_every_5s": [
-    -35.4,
+    -36.5,
     -18.3,
-    -23.6,
-    -16.1,
-    -17.9,
-    -15.7,
-    -33.7,
-    -18.8,
-    -21.1,
-    -15.6,
-    -16.1,
-    -22.0,
-    -15.0,
-    -18.4,
-    -28.0,
-    -16.9,
-    -19.9,
-    -15.6,
-    -17.6,
-    -17.9,
-    -26.9,
-    -31.3,
-    -15.5,
-    -24.4,
-    -19.8,
-    -24.2,
-    -22.6,
-    -15.9,
-    -20.1,
-    -21.8,
-    -26.1,
-    -20.9,
-    -20.3,
-    -18.9,
-    -20.9,
-    -19.5,
-    -28.4,
+    -23.7,
+    -16.2,
     -18.1,
-    -19.4,
-    -34.4,
-    -20.8,
-    -18.9,
+    -15.7,
+    -34.3,
+    -18.8,
+    -20.7,
+    -15.5,
+    -16.0,
+    -21.9,
+    -14.8,
+    -19.0,
+    -31.8,
+    -17.6,
+    -20.2,
     -16.4,
-    -33.6,
-    -18.4,
-    -27.2
+    -19.5,
+    -19.8,
+    -36.5,
+    -30.3,
+    -15.0,
+    -24.6,
+    -20.0,
+    -20.7,
+    -21.1,
+    -16.8,
+    -23.1,
+    -21.5,
+    -19.9,
+    -19.2,
+    -19.3,
+    -18.8,
+    -18.3,
+    -29.0,
+    -32.9,
+    -17.8,
+    -16.6,
+    -30.5,
+    -17.2,
+    -21.4,
+    -27.6,
+    -27.4,
+    -27.5,
+    -21.1
    ]
   }
  },
  "file": {
   "path": "audio/out/gala-station.m4a",
-  "bytes": 4637788,
-  "duration": 228.248,
-  "bit_rate": 162552,
+  "bytes": 4685603,
+  "duration": 230.723,
+  "bit_rate": 162466,
   "codec": "aac",
   "sample_rate": 48000,
   "channels": 2
  },
  "spectrograms": "$AUDIO_CACHE/work/gala-station",
  "warnings": [],
- "build_seconds": 270.6
+ "build_seconds": 917.5
 }

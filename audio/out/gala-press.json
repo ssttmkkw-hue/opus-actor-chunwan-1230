@@ -1,37 +1,37 @@
 {
  "id": "gala-press",
  "title": "家庭新闻发布会",
- "dur": 213.489,
+ "dur": 214.903,
  "set": "spring_home",
  "sample_rate": 48000,
- "generated_at": "2026-12-30 16:44:10",
- "events_hash": "db17b5788aff1d40",
+ "generated_at": "2026-12-30 23:14:08",
+ "events_hash": "66f14f25887df233",
  "stems": {
   "ambience": {
    "lufs": -50.14,
-   "peak_db": -34.83,
+   "peak_db": -35.46,
    "rms_db": -49.69,
    "dc": 0.0
   },
   "sfx": {
-   "lufs": -32.62,
-   "peak_db": -11.31,
-   "rms_db": -38.83,
-   "dc": 7.3e-05
+   "lufs": -32.6,
+   "peak_db": -10.76,
+   "rms_db": -38.85,
+   "dc": 7.2e-05
   },
   "cues": {
    "silent": true
   },
   "music": {
-   "lufs": -24.12,
+   "lufs": -24.13,
    "peak_db": -10.9,
-   "rms_db": -36.45,
+   "rms_db": -36.47,
    "dc": 0.0
   },
   "voice": {
-   "lufs": -15.54,
-   "peak_db": -0.02,
-   "rms_db": -22.08,
+   "lufs": -15.5,
+   "peak_db": -0.03,
+   "rms_db": -22.07,
    "dc": 1e-06
   }
  },
@@ -41,7 +41,7 @@
    {
     "id": "auto-hire-light",
     "t0": 18.67,
-    "t1": 33.65,
+    "t1": 33.67,
     "key": "G",
     "mode": "major",
     "tempo": 104.0,
@@ -51,8 +51,8 @@
    },
    {
     "id": "auto-arrive-light2",
-    "t0": 34.15,
-    "t1": 54.73,
+    "t0": 34.17,
+    "t1": 54.76,
     "key": "G",
     "mode": "major",
     "tempo": 104.0,
@@ -62,8 +62,8 @@
    },
    {
     "id": "auto-bribe-light",
-    "t0": 96.28,
-    "t1": 116.01,
+    "t0": 96.6,
+    "t1": 116.32,
     "key": "G",
     "mode": "major",
     "tempo": 104.0,
@@ -73,8 +73,8 @@
    },
    {
     "id": "auto-tired-light",
-    "t0": 165.68,
-    "t1": 181.65,
+    "t0": 167.09,
+    "t1": 183.06,
     "key": "G",
     "mode": "major",
     "tempo": 104.0,
@@ -84,8 +84,8 @@
    },
    {
     "id": "auto-coda",
-    "t0": 206.49,
-    "t1": 213.49,
+    "t0": 207.9,
+    "t1": 214.9,
     "key": "G",
     "mode": "major",
     "tempo": 104.0,
@@ -120,7 +120,7 @@
    "click": 1
   },
   "skipped": {},
-  "steps": 184,
+  "steps": 183,
   "surface": "wood",
   "from_cues": [
    {
@@ -139,7 +139,7 @@
   {
    "type": "sfx",
    "cue": "fireworks",
-   "t0": 197.136
+   "t0": 198.551
   }
  ],
  "voice": {
@@ -312,13 +312,13 @@
      {
       "text": "哥",
       "t0": 19.159,
-      "slot": 0.337,
+      "slot": 0.336,
       "natural": 0.605,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.3,
       "final": 0.465,
-      "overrun": 0.128,
+      "overrun": 0.129,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "哥",
@@ -348,13 +348,13 @@
      {
       "text": "待会儿他们问我",
       "t0": 21.044,
-      "slot": 1.859,
+      "slot": 1.869,
       "natural": 1.39,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.996,
       "final": 1.51,
-      "overrun": -0.349,
+      "overrun": -0.359,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "待会儿他们问我",
@@ -367,14 +367,14 @@
      },
      {
       "text": "你替我答",
-      "t0": 23.087,
-      "slot": 1.062,
+      "t0": 23.1,
+      "slot": 1.068,
       "natural": 0.925,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 1.044,
       "final": 1.0,
-      "overrun": -0.062,
+      "overrun": -0.068,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "你替我答",
@@ -401,7 +401,7 @@
     "phrases": [
      {
       "text": "按次收",
-      "t0": 28.957,
+      "t0": 28.981,
       "slot": 0.658,
       "natural": 0.78,
       "strategy": "line",
@@ -421,15 +421,15 @@
      },
      {
       "text": "还是包年",
-      "t0": 29.765,
-      "slot": 0.877,
+      "t0": 29.789,
+      "slot": 0.878,
       "natural": 1.075,
       "strategy": "line",
       "tts_speed": 1.2,
-      "stretch": 1.078,
+      "stretch": 1.076,
       "final": 0.875,
-      "overrun": -0.002,
-      "speedup_total": 1.23,
+      "overrun": -0.003,
+      "speedup_total": 1.22,
       "heard": {
        "sensevoice": "还是包年",
        "paraformer": "还是包年"
@@ -455,7 +455,7 @@
     "phrases": [
      {
       "text": "哎哟",
-      "t0": 36.361,
+      "t0": 36.386,
       "slot": 0.5,
       "natural": 0.475,
       "strategy": "line",
@@ -475,7 +475,7 @@
      },
      {
       "text": "小树回来啦",
-      "t0": 37.061,
+      "t0": 37.086,
       "slot": 1.25,
       "natural": 1.27,
       "strategy": "line",
@@ -509,7 +509,7 @@
     "phrases": [
      {
       "text": "各位",
-      "t0": 42.494,
+      "t0": 42.519,
       "slot": 0.472,
       "natural": 0.53,
       "strategy": "solo",
@@ -529,14 +529,14 @@
      },
      {
       "text": "请坐",
-      "t0": 43.16,
-      "slot": 0.471,
+      "t0": 43.185,
+      "slot": 0.472,
       "natural": 0.66,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.064,
       "final": 0.51,
-      "overrun": 0.039,
+      "overrun": 0.038,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "请坐",
@@ -563,7 +563,7 @@
     "phrases": [
      {
       "text": "家庭新闻发布会",
-      "t0": 49.464,
+      "t0": 49.49,
       "slot": 1.651,
       "natural": 2.045,
       "strategy": "line",
@@ -583,14 +583,14 @@
      },
      {
       "text": "现在开始",
-      "t0": 51.309,
-      "slot": 0.944,
+      "t0": 51.335,
+      "slot": 0.943,
       "natural": 1.345,
       "strategy": "line",
       "tts_speed": 1.25,
       "stretch": 1.0,
       "final": 1.035,
-      "overrun": 0.091,
+      "overrun": 0.092,
       "speedup_total": 1.31,
       "heard": {
        "sensevoice": "现在开始",
@@ -619,15 +619,15 @@
     "phrases": [
      {
       "text": "我先问",
-      "t0": 54.883,
-      "slot": 0.713,
+      "t0": 54.909,
+      "slot": 0.712,
       "natural": 0.73,
       "strategy": "carrier",
       "tts_speed": 1.1,
-      "stretch": 1.024,
+      "stretch": 1.025,
       "final": 0.705,
-      "overrun": -0.008,
-      "speedup_total": 1.02,
+      "overrun": -0.007,
+      "speedup_total": 1.03,
       "heard": {
        "sensevoice": "我先问",
        "paraformer": "我先问"
@@ -639,7 +639,7 @@
      },
      {
       "text": "小树",
-      "t0": 55.85,
+      "t0": 55.876,
       "slot": 0.475,
       "natural": 0.62,
       "strategy": "solo",
@@ -659,14 +659,14 @@
      },
      {
       "text": "一个月挣多少啊",
-      "t0": 56.495,
-      "slot": 1.662,
+      "t0": 56.52,
+      "slot": 1.663,
       "natural": 1.75,
       "strategy": "solo",
       "tts_speed": 1.1,
       "stretch": 0.92,
       "final": 1.635,
-      "overrun": -0.027,
+      "overrun": -0.028,
       "speedup_total": 1.07,
       "heard": {
        "sensevoice": "一个月挣多少啊",
@@ -680,9 +680,9 @@
     ],
     "line_heard": {
      "sensevoice": "我先问教授一个月挣多少啊",
-     "paraformer": "我先问教数一个月蒸多少啊"
+     "paraformer": "我先问教数一个月挣多少啊"
     },
-    "line_cer": 0.25,
+    "line_cer": 0.167,
     "line_pcer": 0.083
    },
    {
@@ -693,14 +693,14 @@
     "phrases": [
      {
       "text": "这个问题",
-      "t0": 58.865,
-      "slot": 0.878,
+      "t0": 58.891,
+      "slot": 0.877,
       "natural": 0.92,
       "strategy": "line",
       "tts_speed": 1.0,
-      "stretch": 1.048,
+      "stretch": 1.049,
       "final": 0.885,
-      "overrun": 0.007,
+      "overrun": 0.008,
       "speedup_total": 1.05,
       "heard": {
        "sensevoice": "这个问题",
@@ -713,7 +713,7 @@
      },
      {
       "text": "我们注意到了",
-      "t0": 59.887,
+      "t0": 59.912,
       "slot": 1.316,
       "natural": 1.28,
       "strategy": "line",
@@ -747,7 +747,7 @@
     "phrases": [
      {
       "text": "那到底是多少",
-      "t0": 62.561,
+      "t0": 62.497,
       "slot": 1.336,
       "natural": 1.575,
       "strategy": "solo",
@@ -781,14 +781,14 @@
     "phrases": [
      {
       "text": "下一个问题",
-      "t0": 64.591,
-      "slot": 1.097,
+      "t0": 64.528,
+      "slot": 1.096,
       "natural": 1.405,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.036,
       "final": 1.085,
-      "overrun": -0.012,
+      "overrun": -0.011,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "下一个问题",
@@ -815,14 +815,14 @@
     "phrases": [
      {
       "text": "那",
-      "t0": 68.365,
-      "slot": 0.435,
+      "t0": 68.302,
+      "slot": 0.434,
       "natural": 0.37,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 1.032,
       "final": 0.405,
-      "overrun": -0.03,
+      "overrun": -0.029,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "那",
@@ -835,7 +835,7 @@
      },
      {
       "text": "有对象没有",
-      "t0": 69.02,
+      "t0": 68.956,
       "slot": 1.51,
       "natural": 1.365,
       "strategy": "solo",
@@ -869,7 +869,7 @@
     "phrases": [
      {
       "text": "双方",
-      "t0": 71.223,
+      "t0": 71.159,
       "slot": 0.472,
       "natural": 0.575,
       "strategy": "line",
@@ -889,7 +889,7 @@
      },
      {
       "text": "一直保持着良好沟通",
-      "t0": 71.889,
+      "t0": 71.825,
       "slot": 2.123,
       "natural": 2.15,
       "strategy": "line",
@@ -923,7 +923,7 @@
     "phrases": [
      {
       "text": "哟",
-      "t0": 74.362,
+      "t0": 74.298,
       "slot": 0.36,
       "natural": 0.385,
       "strategy": "solo",
@@ -943,7 +943,7 @@
      },
      {
       "text": "跟谁",
-      "t0": 75.022,
+      "t0": 74.958,
       "slot": 0.5,
       "natural": 0.6,
       "strategy": "solo",
@@ -977,23 +977,23 @@
     "phrases": [
      {
       "text": "跟他妈",
-      "t0": 76.982,
+      "t0": 76.918,
       "slot": 0.708,
       "natural": 0.835,
-      "strategy": "solo",
+      "strategy": "carrier",
       "tts_speed": 1.2,
-      "stretch": 1.003,
-      "final": 0.71,
-      "overrun": 0.002,
+      "stretch": 0.932,
+      "final": 0.705,
+      "overrun": -0.003,
       "speedup_total": 1.18,
       "heard": {
        "sensevoice": "跟他吗",
-       "paraformer": "跟常吗"
+       "paraformer": "跟他吗"
       },
       "cer": 0.333,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      }
     ],
     "line_heard": {
@@ -1011,7 +1011,7 @@
     "phrases": [
      {
       "text": "那房子呢",
-      "t0": 83.621,
+      "t0": 83.557,
       "slot": 1.0,
       "natural": 1.005,
       "strategy": "line",
@@ -1031,7 +1031,7 @@
      },
      {
       "text": "啥时候买",
-      "t0": 84.961,
+      "t0": 84.897,
       "slot": 1.0,
       "natural": 1.13,
       "strategy": "line",
@@ -1051,10 +1051,10 @@
      }
     ],
     "line_heard": {
-     "sensevoice": "那房子呢扎实后埋",
+     "sensevoice": "那房子呢扎时后埋",
      "paraformer": "那房子呢扎实后埋"
     },
-    "line_cer": 0.5,
+    "line_cer": 0.375,
     "line_pcer": 0.125
    },
    {
@@ -1065,7 +1065,7 @@
     "phrases": [
      {
       "text": "有关方面",
-      "t0": 86.551,
+      "t0": 86.487,
       "slot": 0.943,
       "natural": 0.945,
       "strategy": "line",
@@ -1085,14 +1085,14 @@
      },
      {
       "text": "高度重视",
-      "t0": 87.688,
-      "slot": 0.944,
+      "t0": 87.625,
+      "slot": 0.943,
       "natural": 0.99,
       "strategy": "line",
       "tts_speed": 1.05,
-      "stretch": 1.049,
-      "final": 0.95,
-      "overrun": 0.006,
+      "stretch": 1.05,
+      "final": 0.945,
+      "overrun": 0.002,
       "speedup_total": 1.05,
       "heard": {
        "sensevoice": "高度重视",
@@ -1119,7 +1119,7 @@
     "phrases": [
      {
       "text": "哪个方面",
-      "t0": 89.246,
+      "t0": 89.556,
       "slot": 0.877,
       "natural": 1.035,
       "strategy": "solo",
@@ -1153,7 +1153,7 @@
     "phrases": [
      {
       "text": "银行",
-      "t0": 90.933,
+      "t0": 91.243,
       "slot": 0.472,
       "natural": 0.665,
       "strategy": "solo",
@@ -1187,7 +1187,7 @@
     "phrases": [
      {
       "text": "得换个打法",
-      "t0": 95.685,
+      "t0": 95.995,
       "slot": 1.25,
       "natural": 1.335,
       "strategy": "solo",
@@ -1221,7 +1221,7 @@
     "phrases": [
      {
       "text": "爸这儿",
-      "t0": 99.995,
+      "t0": 100.305,
       "slot": 0.815,
       "natural": 0.495,
       "strategy": "line",
@@ -1241,14 +1241,14 @@
      },
      {
       "text": "也有个问题",
-      "t0": 101.019,
-      "slot": 1.358,
+      "t0": 101.329,
+      "slot": 1.359,
       "natural": 1.25,
       "strategy": "solo",
       "tts_speed": 0.95,
       "stretch": 0.979,
       "final": 1.36,
-      "overrun": 0.002,
+      "overrun": 0.001,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "也有个问题",
@@ -1275,14 +1275,14 @@
     "phrases": [
      {
       "text": "经研究决定",
-      "t0": 110.609,
-      "slot": 1.18,
+      "t0": 110.92,
+      "slot": 1.179,
       "natural": 1.46,
       "strategy": "line",
       "tts_speed": 1.0,
-      "stretch": 1.237,
+      "stretch": 1.238,
       "final": 1.18,
-      "overrun": -0.0,
+      "overrun": 0.001,
       "speedup_total": 1.24,
       "heard": {
        "sensevoice": "经研究决定",
@@ -1291,11 +1291,11 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0075
      },
      {
       "text": "换个立场",
-      "t0": 111.983,
+      "t0": 112.293,
       "slot": 0.943,
       "natural": 1.27,
       "strategy": "line",
@@ -1329,14 +1329,14 @@
     "phrases": [
      {
       "text": "工资多少",
-      "t0": 116.406,
-      "slot": 0.933,
+      "t0": 116.717,
+      "slot": 0.932,
       "natural": 0.945,
       "strategy": "line",
       "tts_speed": 1.25,
-      "stretch": 1.013,
+      "stretch": 1.014,
       "final": 0.935,
-      "overrun": 0.002,
+      "overrun": 0.003,
       "speedup_total": 1.01,
       "heard": {
        "sensevoice": "工资多少",
@@ -1349,7 +1349,7 @@
      },
      {
       "text": "存款几位",
-      "t0": 117.397,
+      "t0": 117.707,
       "slot": 0.903,
       "natural": 1.14,
       "strategy": "line",
@@ -1369,7 +1369,7 @@
      },
      {
       "text": "对象哪年的",
-      "t0": 118.358,
+      "t0": 118.668,
       "slot": 1.091,
       "natural": 1.37,
       "strategy": "line",
@@ -1389,15 +1389,15 @@
      },
      {
       "text": "房子几室几厅",
-      "t0": 119.507,
-      "slot": 1.256,
+      "t0": 119.817,
+      "slot": 1.257,
       "natural": 1.79,
       "strategy": "line",
       "tts_speed": 1.25,
-      "stretch": 1.083,
+      "stretch": 1.082,
       "final": 1.255,
-      "overrun": -0.001,
-      "speedup_total": 1.43,
+      "overrun": -0.002,
+      "speedup_total": 1.42,
       "heard": {
        "sensevoice": "房子几室几厅",
        "paraformer": "房子几室几厅"
@@ -1407,11 +1407,11 @@
       "fit": "rushed",
       "need_slot": 1.377,
       "comfortable_slot": 1.627,
-      "onset_err": 0.0025
+      "onset_err": 0.005
      },
      {
       "text": "头发",
-      "t0": 120.822,
+      "t0": 121.132,
       "slot": 0.407,
       "natural": 0.575,
       "strategy": "line",
@@ -1433,14 +1433,14 @@
      },
      {
       "text": "为什么变少了",
-      "t0": 121.287,
+      "t0": 121.597,
       "slot": 1.188,
       "natural": 1.35,
       "strategy": "line",
       "tts_speed": 1.25,
       "stretch": 0.92,
-      "final": 1.18,
-      "overrun": -0.008,
+      "final": 1.21,
+      "overrun": 0.022,
       "speedup_total": 1.15,
       "heard": {
        "sensevoice": "为什么变少了",
@@ -1467,7 +1467,7 @@
     "phrases": [
      {
       "text": "这个",
-      "t0": 126.174,
+      "t0": 126.484,
       "slot": 0.6,
       "natural": 0.455,
       "strategy": "solo",
@@ -1487,7 +1487,7 @@
      },
      {
       "text": "有关方面",
-      "t0": 127.432,
+      "t0": 127.742,
       "slot": 1.2,
       "natural": 1.015,
       "strategy": "solo",
@@ -1521,7 +1521,7 @@
     "phrases": [
      {
       "text": "请正面回答",
-      "t0": 129.37,
+      "t0": 129.68,
       "slot": 1.179,
       "natural": 1.505,
       "strategy": "solo",
@@ -1555,7 +1555,7 @@
     "phrases": [
      {
       "text": "问得好",
-      "t0": 133.015,
+      "t0": 133.325,
       "slot": 0.75,
       "natural": 0.845,
       "strategy": "solo",
@@ -1589,14 +1589,14 @@
     "phrases": [
      {
       "text": "下面",
-      "t0": 136.661,
-      "slot": 0.471,
+      "t0": 136.971,
+      "slot": 0.472,
       "natural": 0.6,
       "strategy": "line",
       "tts_speed": 1.15,
-      "stretch": 1.157,
-      "final": 0.475,
-      "overrun": 0.004,
+      "stretch": 1.155,
+      "final": 0.48,
+      "overrun": 0.008,
       "speedup_total": 1.27,
       "heard": {
        "sensevoice": "下面",
@@ -1609,23 +1609,23 @@
      },
      {
       "text": "轮到您了",
-      "t0": 137.327,
+      "t0": 137.637,
       "slot": 0.943,
       "natural": 1.015,
       "strategy": "line",
       "tts_speed": 1.15,
-      "stretch": 0.97,
-      "final": 0.95,
-      "overrun": 0.007,
+      "stretch": 0.986,
+      "final": 0.945,
+      "overrun": 0.002,
       "speedup_total": 1.08,
       "heard": {
        "sensevoice": "轮到您了",
-       "paraformer": "轮到您了"
+       "paraformer": "轮到年了"
       },
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.005
      }
     ],
     "line_heard": {
@@ -1643,7 +1643,7 @@
     "phrases": [
      {
       "text": "我",
-      "t0": 138.884,
+      "t0": 139.568,
       "slot": 0.36,
       "natural": 0.34,
       "strategy": "solo",
@@ -1677,7 +1677,7 @@
     "phrases": [
      {
       "text": "爸",
-      "t0": 139.834,
+      "t0": 141.248,
       "slot": 0.34,
       "natural": 0.25,
       "strategy": "line",
@@ -1697,14 +1697,14 @@
      },
      {
       "text": "您的私房钱",
-      "t0": 140.368,
-      "slot": 1.179,
+      "t0": 141.782,
+      "slot": 1.18,
       "natural": 1.45,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 1.111,
-      "final": 1.18,
-      "overrun": 0.001,
+      "stretch": 1.11,
+      "final": 1.185,
+      "overrun": 0.005,
       "speedup_total": 1.23,
       "heard": {
        "sensevoice": "您的私房钱",
@@ -1713,18 +1713,18 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0075
+      "onset_err": 0.005
      },
      {
       "text": "藏哪儿了",
-      "t0": 141.741,
-      "slot": 0.944,
+      "t0": 143.156,
+      "slot": 0.943,
       "natural": 1.065,
       "strategy": "solo",
       "tts_speed": 1.1,
-      "stretch": 1.049,
-      "final": 0.95,
-      "overrun": 0.006,
+      "stretch": 1.05,
+      "final": 0.945,
+      "overrun": 0.002,
       "speedup_total": 1.13,
       "heard": {
        "sensevoice": "藏哪儿了",
@@ -1751,7 +1751,7 @@
     "phrases": [
      {
       "text": "下一个问题",
-      "t0": 144.635,
+      "t0": 146.049,
       "slot": 1.25,
       "natural": 1.28,
       "strategy": "solo",
@@ -1785,7 +1785,7 @@
     "phrases": [
      {
       "text": "奶奶",
-      "t0": 149.385,
+      "t0": 150.799,
       "slot": 0.604,
       "natural": 0.785,
       "strategy": "solo",
@@ -1805,7 +1805,7 @@
      },
      {
       "text": "也问一个",
-      "t0": 150.209,
+      "t0": 151.623,
       "slot": 1.208,
       "natural": 0.98,
       "strategy": "solo",
@@ -1839,14 +1839,14 @@
     "phrases": [
      {
       "text": "请讲",
-      "t0": 152.61,
-      "slot": 0.439,
+      "t0": 154.025,
+      "slot": 0.438,
       "natural": 0.76,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.3,
       "final": 0.585,
-      "overrun": 0.146,
+      "overrun": 0.147,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "请讲",
@@ -1875,14 +1875,14 @@
     "phrases": [
      {
       "text": "小树",
-      "t0": 154.623,
-      "slot": 0.604,
+      "t0": 156.038,
+      "slot": 0.603,
       "natural": 0.71,
       "strategy": "solo",
       "tts_speed": 1.0,
-      "stretch": 1.12,
-      "final": 0.64,
-      "overrun": 0.036,
+      "stretch": 1.121,
+      "final": 0.635,
+      "overrun": 0.032,
       "speedup_total": 1.12,
       "heard": {
        "sensevoice": "小数",
@@ -1891,19 +1891,19 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.02
+      "onset_err": 0.0175
      },
      {
       "text": "累不累",
-      "t0": 155.447,
+      "t0": 156.861,
       "slot": 0.906,
-      "natural": 0.9,
+      "natural": 0.88,
       "strategy": "solo",
       "tts_speed": 1.0,
-      "stretch": 0.946,
-      "final": 0.935,
-      "overrun": 0.029,
-      "speedup_total": 0.95,
+      "stretch": 0.925,
+      "final": 0.955,
+      "overrun": 0.049,
+      "speedup_total": 0.93,
       "heard": {
        "sensevoice": "累不累",
        "paraformer": "累不累"
@@ -1911,7 +1911,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.005
+      "onset_err": 0.0025
      }
     ],
     "line_heard": {
@@ -1929,14 +1929,14 @@
     "phrases": [
      {
       "text": "这个",
-      "t0": 161.346,
-      "slot": 0.513,
+      "t0": 162.761,
+      "slot": 0.512,
       "natural": 0.545,
       "strategy": "line",
       "tts_speed": 1.0,
-      "stretch": 1.012,
+      "stretch": 1.014,
       "final": 0.535,
-      "overrun": 0.022,
+      "overrun": 0.023,
       "speedup_total": 1.01,
       "heard": {
        "sensevoice": "这个",
@@ -1949,7 +1949,7 @@
      },
      {
       "text": "没准备",
-      "t0": 162.467,
+      "t0": 163.881,
       "slot": 0.769,
       "natural": 0.815,
       "strategy": "carrier",
@@ -1983,7 +1983,7 @@
     "phrases": [
      {
       "text": "累",
-      "t0": 170.912,
+      "t0": 172.326,
       "slot": 0.399,
       "natural": 0.335,
       "strategy": "solo",
@@ -2017,14 +2017,14 @@
     "phrases": [
      {
       "text": "一进门",
-      "t0": 172.589,
-      "slot": 0.832,
+      "t0": 174.004,
+      "slot": 0.831,
       "natural": 0.73,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.989,
       "final": 0.795,
-      "overrun": -0.037,
+      "overrun": -0.036,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "一进门",
@@ -2037,7 +2037,7 @@
      },
      {
       "text": "就不累了",
-      "t0": 173.632,
+      "t0": 175.046,
       "slot": 1.109,
       "natural": 0.895,
       "strategy": "solo",
@@ -2071,7 +2071,7 @@
     "phrases": [
      {
       "text": "那三个问题",
-      "t0": 176.769,
+      "t0": 178.183,
       "slot": 1.51,
       "natural": 1.355,
       "strategy": "line",
@@ -2091,14 +2091,14 @@
      },
      {
       "text": "明年再答",
-      "t0": 178.498,
-      "slot": 1.208,
+      "t0": 179.913,
+      "slot": 1.207,
       "natural": 1.17,
       "strategy": "line",
       "tts_speed": 0.95,
       "stretch": 0.994,
       "final": 1.25,
-      "overrun": 0.042,
+      "overrun": 0.043,
       "speedup_total": 0.93,
       "heard": {
        "sensevoice": "明年再答",
@@ -2125,14 +2125,14 @@
     "phrases": [
      {
       "text": "豆豆",
-      "t0": 181.45,
-      "slot": 0.555,
+      "t0": 182.864,
+      "slot": 0.556,
       "natural": 0.5,
       "strategy": "line",
       "tts_speed": 1.0,
       "stretch": 0.92,
       "final": 0.54,
-      "overrun": -0.015,
+      "overrun": -0.016,
       "speedup_total": 0.92,
       "heard": {
        "sensevoice": "豆豆",
@@ -2145,14 +2145,14 @@
      },
      {
       "text": "奶奶问你",
-      "t0": 182.216,
-      "slot": 1.111,
+      "t0": 183.63,
+      "slot": 1.112,
       "natural": 1.14,
       "strategy": "line",
       "tts_speed": 1.0,
-      "stretch": 1.026,
-      "final": 1.115,
-      "overrun": 0.004,
+      "stretch": 1.025,
+      "final": 1.12,
+      "overrun": 0.008,
       "speedup_total": 1.03,
       "heard": {
        "sensevoice": "奶奶问你",
@@ -2161,7 +2161,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.025
+      "onset_err": 0.0225
      }
     ],
     "line_heard": {
@@ -2179,14 +2179,14 @@
     "phrases": [
      {
       "text": "请讲",
-      "t0": 183.706,
-      "slot": 0.471,
+      "t0": 185.12,
+      "slot": 0.472,
       "natural": 0.75,
       "strategy": "solo",
       "tts_speed": 1.25,
       "stretch": 1.3,
       "final": 0.58,
-      "overrun": 0.109,
+      "overrun": 0.108,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "请讲",
@@ -2215,14 +2215,14 @@
     "phrases": [
      {
       "text": "期末",
-      "t0": 185.013,
-      "slot": 0.555,
+      "t0": 186.427,
+      "slot": 0.556,
       "natural": 0.53,
       "strategy": "line",
       "tts_speed": 0.95,
-      "stretch": 0.982,
+      "stretch": 0.98,
       "final": 0.56,
-      "overrun": 0.005,
+      "overrun": 0.004,
       "speedup_total": 0.95,
       "heard": {
        "sensevoice": "期末",
@@ -2235,23 +2235,23 @@
      },
      {
       "text": "考了多少分",
-      "t0": 185.779,
+      "t0": 187.193,
       "slot": 1.389,
       "natural": 1.315,
-      "strategy": "line",
+      "strategy": "solo",
       "tts_speed": 0.95,
-      "stretch": 0.92,
-      "final": 1.315,
-      "overrun": -0.074,
-      "speedup_total": 0.92,
+      "stretch": 1.019,
+      "final": 1.38,
+      "overrun": -0.009,
+      "speedup_total": 0.95,
       "heard": {
-       "sensevoice": "考了多少分",
-       "paraformer": "考了多少分"
+       "sensevoice": "扣了多少分",
+       "paraformer": "靠了多少分"
       },
-      "cer": 0.0,
+      "cer": 0.2,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0025
+      "onset_err": 0.01
      }
     ],
     "line_heard": {
@@ -2269,14 +2269,14 @@
     "phrases": [
      {
       "text": "今天的发布会",
-      "t0": 190.096,
-      "slot": 1.316,
+      "t0": 191.511,
+      "slot": 1.315,
       "natural": 1.695,
       "strategy": "line",
       "tts_speed": 1.25,
       "stretch": 1.016,
       "final": 1.31,
-      "overrun": -0.006,
+      "overrun": -0.005,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "今天的发布会",
@@ -2289,14 +2289,14 @@
      },
      {
       "text": "到此结束",
-      "t0": 191.599,
-      "slot": 0.878,
+      "t0": 193.014,
+      "slot": 0.877,
       "natural": 1.285,
       "strategy": "line",
       "tts_speed": 1.25,
       "stretch": 1.3,
       "final": 0.995,
-      "overrun": 0.117,
+      "overrun": 0.118,
       "speedup_total": 1.3,
       "heard": {
        "sensevoice": "到此结束",
@@ -2325,7 +2325,7 @@
     "phrases": [
      {
       "text": "站住",
-      "t0": 192.296,
+      "t0": 193.711,
       "slot": 0.5,
       "natural": 0.58,
       "strategy": "solo",
@@ -2346,7 +2346,7 @@
      },
      {
       "text": "到底多少分",
-      "t0": 193.096,
+      "t0": 194.511,
       "slot": 1.25,
       "natural": 1.29,
       "strategy": "solo",
@@ -2380,7 +2380,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 207.139,
+      "t0": 208.553,
       "slot": 0.765,
       "natural": 0.845,
       "strategy": "solo",
@@ -2414,14 +2414,14 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 207.139,
-      "slot": 0.707,
+      "t0": 208.553,
+      "slot": 0.708,
       "natural": 0.82,
       "strategy": "carrier",
       "tts_speed": 1.15,
-      "stretch": 0.997,
+      "stretch": 0.996,
       "final": 0.715,
-      "overrun": 0.008,
+      "overrun": 0.007,
       "speedup_total": 1.16,
       "heard": {
        "sensevoice": "过年好",
@@ -2448,7 +2448,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 207.139,
+      "t0": 208.553,
       "slot": 0.75,
       "natural": 0.755,
       "strategy": "carrier",
@@ -2482,7 +2482,7 @@
     "phrases": [
      {
       "text": "过年好",
-      "t0": 207.139,
+      "t0": 208.553,
       "slot": 0.833,
       "natural": 0.81,
       "strategy": "carrier",
@@ -2509,14 +2509,14 @@
     "line_pcer": 0.0
    }
   ],
-  "tts_calls": 181,
-  "cache_hits": 104,
+  "tts_calls": 0,
+  "cache_hits": 283,
   "asr_models": [
    "sensevoice",
    "paraformer"
   ],
   "rubberband": true,
-  "bus_limiter_db": -11.94,
+  "bus_limiter_db": -11.91,
   "onsets": {
    "checked": 82,
    "overlapped_not_measured": 1,
@@ -2528,7 +2528,7 @@
   "summary": {
    "lines": 47,
    "phrases": 83,
-   "line_cer_mean": 0.052,
+   "line_cer_mean": 0.047,
    "line_pcer_mean": 0.023,
    "lines_failed": [
     "挣多少？有对象没？啥时候买房？",
@@ -2550,24 +2550,24 @@
    "phrases_at_speed_limit": [
     {
      "text": "哥",
-     "slot": 0.337,
+     "slot": 0.336,
      "natural": 0.605,
      "speedup_total": 1.3,
-     "overrun": 0.128
+     "overrun": 0.129
     },
     {
      "text": "请坐",
-     "slot": 0.471,
+     "slot": 0.472,
      "natural": 0.66,
      "speedup_total": 1.3,
-     "overrun": 0.039
+     "overrun": 0.038
     },
     {
      "text": "现在开始",
-     "slot": 0.944,
+     "slot": 0.943,
      "natural": 1.345,
      "speedup_total": 1.31,
-     "overrun": 0.091
+     "overrun": 0.092
     },
     {
      "text": "小树",
@@ -2578,10 +2578,10 @@
     },
     {
      "text": "下一个问题",
-     "slot": 1.097,
+     "slot": 1.096,
      "natural": 1.405,
      "speedup_total": 1.3,
-     "overrun": -0.012
+     "overrun": -0.011
     },
     {
      "text": "银行",
@@ -2613,10 +2613,10 @@
     },
     {
      "text": "房子几室几厅",
-     "slot": 1.256,
+     "slot": 1.257,
      "natural": 1.79,
-     "speedup_total": 1.43,
-     "overrun": -0.001
+     "speedup_total": 1.42,
+     "overrun": -0.002
     },
     {
      "text": "头发",
@@ -2634,38 +2634,38 @@
     },
     {
      "text": "下面",
-     "slot": 0.471,
+     "slot": 0.472,
      "natural": 0.6,
      "speedup_total": 1.27,
-     "overrun": 0.004
+     "overrun": 0.008
     },
     {
      "text": "请讲",
-     "slot": 0.439,
+     "slot": 0.438,
      "natural": 0.76,
      "speedup_total": 1.3,
-     "overrun": 0.146
+     "overrun": 0.147
     },
     {
      "text": "请讲",
-     "slot": 0.471,
+     "slot": 0.472,
      "natural": 0.75,
      "speedup_total": 1.3,
-     "overrun": 0.109
+     "overrun": 0.108
     },
     {
      "text": "今天的发布会",
-     "slot": 1.316,
+     "slot": 1.315,
      "natural": 1.695,
      "speedup_total": 1.3,
-     "overrun": -0.006
+     "overrun": -0.005
     },
     {
      "text": "到此结束",
-     "slot": 0.878,
+     "slot": 0.877,
      "natural": 1.285,
      "speedup_total": 1.3,
-     "overrun": 0.117
+     "overrun": 0.118
     }
    ],
    "natural_sec_per_syllable_by_length": {
@@ -2677,7 +2677,7 @@
     {
      "text": "哥",
      "fit": "overrun",
-     "slot": 0.337,
+     "slot": 0.336,
      "natural": 0.605,
      "final": 0.465,
      "need_slot": 0.465,
@@ -2686,7 +2686,7 @@
     {
      "text": "现在开始",
      "fit": "overrun",
-     "slot": 0.944,
+     "slot": 0.943,
      "natural": 1.345,
      "final": 1.035,
      "need_slot": 1.035,
@@ -2695,7 +2695,7 @@
     {
      "text": "房子几室几厅",
      "fit": "rushed",
-     "slot": 1.256,
+     "slot": 1.257,
      "natural": 1.79,
      "final": 1.255,
      "need_slot": 1.377,
@@ -2713,7 +2713,7 @@
     {
      "text": "请讲",
      "fit": "overrun",
-     "slot": 0.439,
+     "slot": 0.438,
      "natural": 0.76,
      "final": 0.585,
      "need_slot": 0.585,
@@ -2722,7 +2722,7 @@
     {
      "text": "请讲",
      "fit": "overrun",
-     "slot": 0.471,
+     "slot": 0.472,
      "natural": 0.75,
      "final": 0.58,
      "need_slot": 0.577,
@@ -2731,7 +2731,7 @@
     {
      "text": "到此结束",
      "fit": "overrun",
-     "slot": 0.878,
+     "slot": 0.877,
      "natural": 1.285,
      "final": 0.995,
      "need_slot": 0.988,
@@ -2743,84 +2743,84 @@
   }
  },
  "loudness": {
-  "premaster_lufs": -17.88,
+  "premaster_lufs": -17.85,
   "target_lufs": -16.0,
   "master_gain_db": 1.5,
   "limiter_max_reduction_db": -1.83,
   "m4a": {
    "integrated_lufs": -16.4,
-   "lra": 17.2,
-   "true_peak_dbfs": -1.9
+   "lra": 17.4,
+   "true_peak_dbfs": -1.8
   },
   "wav": {
    "integrated_lufs": -16.4,
    "true_peak_dbfs": -2.0,
-   "python_lufs": -16.39
+   "python_lufs": -16.36
   },
-  "dialogue_lufs": -15.54,
+  "dialogue_lufs": -15.5,
   "clipped_samples": 0,
   "dc_offset": 0.0,
   "dead_silence_gaps": [],
   "short_term": {
-   "max": -14.4,
-   "at": 119.5,
+   "max": -14.1,
+   "at": 118.5,
    "curve_every_5s": [
-    -41.3,
-    -37.2,
+    -41.2,
+    -37.3,
     -18.3,
     -19.8,
     -20.2,
-    -38.1,
-    -20.2,
-    -17.4,
+    -38.3,
+    -19.9,
+    -17.5,
     -19.3,
-    -32.8,
-    -15.9,
+    -33.6,
+    -15.8,
     -16.3,
-    -16.2,
-    -20.1,
+    -16.1,
+    -20.7,
     -16.7,
-    -16.8,
-    -36.0,
+    -17.3,
+    -35.5,
     -15.2,
-    -20.8,
-    -19.0,
+    -20.1,
+    -19.2,
     -19.3,
     -40.0,
-    -14.8,
+    -15.5,
+    -17.8,
+    -15.3,
+    -21.7,
     -17.4,
-    -15.8,
-    -20.3,
-    -20.3,
-    -17.9,
-    -15.1,
-    -20.0,
-    -19.8,
-    -18.3,
-    -20.4,
-    -23.6,
-    -21.6,
-    -22.0,
-    -18.0,
-    -15.7,
-    -15.2,
-    -32.3,
-    -31.8,
-    -17.3,
-    -26.4
+    -18.7,
+    -16.1,
+    -18.7,
+    -19.9,
+    -17.8,
+    -25.9,
+    -28.4,
+    -22.4,
+    -22.1,
+    -18.5,
+    -15.3,
+    -19.0,
+    -19.3,
+    -33.2,
+    -31.3,
+    -22.5
    ]
   }
  },
  "file": {
   "path": "audio/out/gala-press.m4a",
-  "bytes": 4406839,
-  "duration": 213.489,
-  "bit_rate": 165135,
+  "bytes": 4438949,
+  "duration": 214.903,
+  "bit_rate": 165244,
   "codec": "aac",
   "sample_rate": 48000,
   "channels": 2
  },
  "spectrograms": "$AUDIO_CACHE/work/gala-press",
  "warnings": [],
- "build_seconds": 300.5
+ "build_seconds": 174.1
 }

@@ -1,0 +1,351 @@
+{
+ "id": "link-08",
+ "title": "",
+ "dur": 13.248,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:31:57",
+ "events_hash": "2c1944a4448642cb",
+ "stems": {
+  "ambience": {
+   "lufs": -48.79,
+   "peak_db": -35.5,
+   "rms_db": -48.33,
+   "dc": 1e-06
+  },
+  "sfx": {
+   "lufs": -32.56,
+   "peak_db": -18.79,
+   "rms_db": -43.94,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -27.58,
+   "peak_db": -11.56,
+   "rms_db": -32.51,
+   "dc": 2e-06
+  },
+  "voice": {
+   "lufs": -15.6,
+   "peak_db": -0.77,
+   "rms_db": -21.66,
+   "dc": 1e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-08.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 6.25,
+    "t1": 13.25,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "我饿了。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我饿了",
+      "t0": 0.9,
+      "slot": 0.815,
+      "natural": 0.655,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.997,
+      "final": 0.71,
+      "overrun": -0.105,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我赫人",
+       "paraformer": "沃克人"
+      },
+      "cer": 0.667,
+      "pcer": 0.667,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我赫人",
+     "paraformer": "沃克人"
+    },
+    "line_cer": 0.667,
+    "line_pcer": 0.667
+   },
+   {
+    "who": "xiaobei",
+    "text": "不行！它不能吃！",
+    "tone": "loud",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "不行",
+      "t0": 3.6,
+      "slot": 0.5,
+      "natural": 0.515,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.03,
+      "final": 0.5,
+      "overrun": 0.0,
+      "speedup_total": 1.03,
+      "heard": {
+       "sensevoice": "不行",
+       "paraformer": "不行"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "它不能吃",
+      "t0": 4.4,
+      "slot": 1.0,
+      "natural": 0.96,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.96,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "他不能吃",
+       "paraformer": "他不能吃"
+      },
+      "cer": 0.25,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "不行他不能吃",
+     "paraformer": "不行他不能吃"
+    },
+    "line_cer": 0.167,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，有鱼。《鱼头对着谁》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 7.2,
+      "slot": 0.721,
+      "natural": 0.735,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 0.92,
+      "final": 0.73,
+      "overrun": 0.009,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "嫁一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "有鱼",
+      "t0": 8.117,
+      "slot": 0.481,
+      "natural": 0.605,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 0.967,
+      "final": 0.48,
+      "overrun": -0.001,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "诱鱼",
+       "paraformer": "诱鱼"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "鱼头对着谁",
+      "t0": 8.931,
+      "slot": 1.202,
+      "natural": 1.535,
+      "strategy": "solo",
+      "tts_speed": 1.2,
+      "stretch": 1.032,
+      "final": 1.21,
+      "overrun": 0.008,
+      "speedup_total": 1.28,
+      "heard": {
+       "sensevoice": "鱼头对着谁",
+       "paraformer": "鱼头对着谁"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个诱鱼鱼头对着谁",
+     "paraformer": "下一个幼鱼鱼头对着谁"
+    },
+    "line_cer": 0.1,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 16,
+  "cache_hits": 4,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -5.13,
+  "onsets": {
+   "checked": 6,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 5.0,
+   "within_tol": 6,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 6,
+   "line_cer_mean": 0.311,
+   "line_pcer_mean": 0.222,
+   "lines_failed": [
+    "我饿了。"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "我饿了"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "有鱼",
+     "slot": 0.481,
+     "natural": 0.605,
+     "speedup_total": 1.26,
+     "overrun": -0.001
+    },
+    {
+     "text": "鱼头对着谁",
+     "slot": 1.202,
+     "natural": 1.535,
+     "speedup_total": 1.28,
+     "overrun": 0.008
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "2-3字": 0.256,
+    "4字以上": 0.273
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.263,
+   "slot_sec_per_syllable": 0.248
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -17.22,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.22,
+  "limiter_max_reduction_db": -1.22,
+  "m4a": {
+   "integrated_lufs": -16.1,
+   "lra": 8.6,
+   "true_peak_dbfs": -2.0
+  },
+  "wav": {
+   "integrated_lufs": -16.1,
+   "true_peak_dbfs": -2.0,
+   "python_lufs": -16.1
+  },
+  "dialogue_lufs": -15.6,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -15.6,
+   "at": 8.5,
+   "curve_every_5s": [
+    -24.1,
+    -18.3,
+    -31.3
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-08.m4a",
+  "bytes": 268945,
+  "duration": 13.248,
+  "bit_rate": 162406,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-08",
+ "warnings": [],
+ "build_seconds": 27.2
+}

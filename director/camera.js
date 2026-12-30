@@ -8,7 +8,7 @@ import { coverage, shaken } from './acting3.js';
 import { planEdit } from './editor.js';
 
 export function parseShot(spec) {
-  if (!spec) return null; if (typeof spec === 'object') return { type: spec.type || 'two', on: spec.on ? [].concat(spec.on) : null, move: spec.move || null, w: spec.w, dx: spec.dx, dy: spec.dy, trans: spec.trans, dur: spec.dur };
+  if (!spec) return null; if (typeof spec === 'object') return { type: spec.type || 'two', on: spec.on ? [].concat(spec.on) : null, move: spec.move || null, w: spec.w, at: spec.at, dx: spec.dx, dy: spec.dy, trans: spec.trans, dur: spec.dur };
   const parts = String(spec).split(':'); const o = { type: parts[0], on: null, move: null };
   for (const p of parts.slice(1)) { if (['push', 'pull', 'follow', 'static', 'snap'].includes(p)) o.move = p; else if (p === 'move') o.trans = 'move'; else if (p === 'whip') { o.trans = 'move'; o.dur = 0.3; } else o.on = (o.on || []).concat(p.split(',')); }
   return o;
@@ -21,13 +21,15 @@ function frameAt(C, sh, t) {
   const set = C.set; const wide = set.wide || { x: 0.2, y: 0.85, w: 6.0 };
   const more = set.pitchAdd || 0; if (sh.type === 'table' && set.table) { const T = set.table; return { x: T.x + (sh.dx || 0), y: T.h + 0.24, z: T.z, w: sh.w || 2.7, pitch: 0.3 }; } // 桌面：俯一点，看得清鱼头指着谁
   if (sh.type === 'lens') return { ...(set.lens || { x: wide.x, y: wide.y, z: 0, w: wide.w * 0.75, pitch: 5 * DEG }) }; // 从照相机里看
+  if (sh.type === 'see') { // 大家在看的东西：把看的人和被看的东西装进同一个画面
+    const w = lookAt(C, sh.at, t), H0 = (sh.on || []).filter((id) => C.actors[id]).map((id) => C.actors[id].approxHead(t)); if (w && H0.length) { const xs = [...H0.map((h) => h[0]), w[0]], ys = [...H0.map((h) => h[1]), w[1]]; const x0 = Math.min(...xs) - 0.55, x1 = Math.max(...xs) + 0.55, top = Math.max(...H0.map((h) => h[1] + 0.38), w[1] + 0.2), bot = Math.min(...ys) - 0.9; return { x: (x0 + x1) / 2, y: (top + bot) / 2, z: H0.reduce((s, h) => s + h[2], 0) / H0.length, w: clamp(Math.max(x1 - x0, (top - bot) / 0.5625, sh.w || 2.4), 2.4, 6.4), pitch: 4 * DEG }; } }
   if (more && !sh._in) { const f = frameAt(C, { ...sh, _in: 1 }, t); return { ...f, pitch: f.pitch + more }; }
   let ids = (sh.on || []).filter((id) => C.actors[id]); const propId = (sh.on || []).find((id) => C.props[id]);
   if (sh.type === 'insert' && propId) { const p = C.props[propId].at(t).p; return { x: p[0] + (sh.dx || 0), y: p[1] + 0.03 + (sh.dy || 0), z: p[2], w: sh.w || 1.05, pitch: 3 * DEG }; }
   if (C.acting >= 3 && sh.type === 'wide' && !ids.length) { // 全景：从侧幕走进来的人不把镜头拽出舞台；台上没人就给空镜
     const B = set.bounds, xs = onStage(C, t).map((id) => clamp(C.actors[id].approxHead(t)[0], B.x0 - 0.1, B.x1 + 0.1)); const a = xs.length ? Math.min(...xs) : wide.x, b = xs.length ? Math.max(...xs) : wide.x, w = Math.max(wide.w, b - a + 2.2); return { x: lerp(wide.x, (a + b) / 2, 0.55), y: wide.y, z: 0, w, pitch: 5 * DEG }; }
   if (!ids.length) ids = onStage(C, t); if (!ids.length) ids = Object.keys(C.actors).slice(0, 2);
-  const heads = ids.map((id) => C.actors[id].approxHead(t));
+  const heads = ids.map((id) => C.actors[id].approxHead(t)); if (C.acting >= 6 && !(sh.on || []).length) for (const h of heads) h[0] = clamp(h[0], set.bounds.x0 - 0.1, set.bounds.x1 + 0.1); // 没点名的全身镜头：不被还在侧幕里走的人拽宽
   const x0 = Math.min(...heads.map((h) => h[0])), x1 = Math.max(...heads.map((h) => h[0])); const cx = (x0 + x1) / 2, span = x1 - x0;
   const hy = heads.reduce((s, h) => s + h[1], 0) / heads.length, hyMax = Math.max(...heads.map((h) => h[1])); const cz = heads.reduce((s, h) => s + h[2], 0) / heads.length;
   const lead = (k) => { if (ids.length !== 1) return 0; const a = C.actors[ids[0]]; const f = wrapPi(a.tr.face.at(t)); return Math.sin(f) * k; };
@@ -61,6 +63,8 @@ function frameAt(C, sh, t) {
   if (sh.w) f.w = sh.w; f.x += sh.dx || 0; f.y += sh.dy || 0;
   return f;
 }
+
+export const lookAt = (C, at, t) => { if (C.props[at]) return C.props[at].at(t).p; if (C.set.looks && C.set.looks[at]) return C.set.looks[at]; if (C.set.marks && C.set.marks[at]) return [C.set.marks[at][0], 0.9, C.set.marks[at][1]]; const [id, part] = String(at).split('.'), a = C.actors[id]; if (a && /^hand/.test(part || '')) return a.handPos(part === 'handL' ? 'L' : 'R', t); return null; };
 
 // 没有指定景别时的自动选择
 function autoShot(C, beat, idx, prev, nBeats) {
@@ -104,6 +108,7 @@ export function planCamera(C, beats, dur) {
     // 采样这个镜头期间的取景，判断是否需要跟拍
     const fr = []; for (let k = 0; k <= n; k++) fr.push(frameAt(C, sh, lerp(t0, t1, k / n) ));
     const xs = fr.map((f) => f.x); const drift = Math.max(...xs) - Math.min(...xs); const ws = fr.map((f) => f.w);
+    if (C.acting >= 6 && ['wide', 'full'].includes(sh.type) && !sh.on) { const cap = ((C.set.wide || {}).w || 6) + 0.5; if (Math.max(...ws) + drift > cap) { const x0 = fr.map((f) => f.x - f.w / 2), x1 = fr.map((f) => f.x + f.w / 2); const c = clamp((Math.min(...x0) + Math.max(...x1)) / 2, C.set.bounds.x0 + cap / 2 - 0.9, Math.max(C.set.bounds.x0 + cap / 2 - 0.9, C.set.bounds.x1 - cap / 2 + 0.9)); for (const f of fr) { f.x = c; f.w = cap; } sh.move = sh.move || 'static'; ws.fill(cap); xs.fill(c); } } // 全景 / 全身：有人进出场时宽到整个舞台为止，不再往外退
     let move = sh.move || (drift > 0.55 ? 'follow' : 'static');
     const zoom = move === 'push' ? 0.9 : move === 'pull' ? 1.12 : 0.975;
     const mk = (f, k) => ({ x: f.x, y: f.y, z: f.z, w: f.w * lerp(1, zoom, k), pitch: f.pitch });

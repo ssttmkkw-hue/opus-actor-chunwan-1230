@@ -1,0 +1,75 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（5/10）：小北刚接了妈的电话",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "小北刚接了妈的电话", "shot": "full:push", "do": [
+    {"who": "xiaobei", "act": "say", "text": "我妈来电话，问了仨事。", "to": "xiaohe", "stress": "仨事"},
+    {"who": "xiaohe", "act": "say", "text": "挣多少，有对象没，啥时候买房。", "to": "xiaobei", "tone": "quick"},
+    {"who": "xiaobei", "act": "gesture", "name": "startle"},
+    {"who": "xiaobei", "act": "say", "text": "你咋知道？", "to": "xiaohe", "stress": "咋", "punch": 2, "react": "xiaobei"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "下一个，《家庭新闻发布会》！", "to": "audience", "stress": "发布会"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

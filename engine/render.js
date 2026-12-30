@@ -126,7 +126,8 @@ function drawActorLit(ctx, P, a, t, L, part) {
     ctx.drawImage(sc, dr[0], dr[1], dr[2], dr[3], R.x, R.y, R.w, R.h); ctx.restore();
     ctx.save(); ctx.fillStyle = rgba(sh.color, 0.35 * al); ctx.beginPath(); ctx.ellipse(feet[0], feet[1] + 2, 0.2 * feet[2], 0.045 * feet[2], 0, 0, TAU); ctx.fill(); ctx.restore();
   }
-  if (al < 1) { ctx.save(); ctx.globalAlpha = al; ctx.drawImage(cc, dr[0], dr[1], dr[2], dr[3], R.x, R.y, R.w, R.h); ctx.restore(); }
+  if (a.blur > 0.35) { ctx.save(); ctx.globalAlpha = al; ctx.filter = `blur(${a.blur.toFixed(2)}px)`; ctx.drawImage(cc, dr[0], dr[1], dr[2], dr[3], R.x, R.y, R.w, R.h); ctx.restore(); } // 此刻没戏的人：虚一点（表演层 6）
+  else if (al < 1) { ctx.save(); ctx.globalAlpha = al; ctx.drawImage(cc, dr[0], dr[1], dr[2], dr[3], R.x, R.y, R.w, R.h); ctx.restore(); }
   else ctx.drawImage(cc, dr[0], dr[1], dr[2], dr[3], R.x, R.y, R.w, R.h);
 }
 

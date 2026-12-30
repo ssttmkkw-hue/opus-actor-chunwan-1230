@@ -5,6 +5,8 @@
 // 剪辑的规矩写成代价：镜头别太短、别拖太久、同一个人同样大小不硬切、切要有理由。剧本写了 shot 的地方当作硬性要求。
 import { clamp, lerp } from '../engine/math.js';
 import { makeCamera, W, H } from '../engine/render.js';
+import { focusCurve } from './acting6.js';
+import { lookAt } from './camera.js';
 
 const DT = 0.25, MIN = 1.5, MAX = 13;
 const BODY = { walk: 1, enter: 1.1, exit: 1.1, step: 0.4, sit: 0.7, stand: 0.7, press: 1, form: 1.2, give: 0.8, offer: 0.8, take: 0.8, take_out: 0.6, show: 0.7, put_down: 0.7, pick_up: 0.7, touch: 0.9, hug: 1.2, spin: 1.2, pick: 0.8, toast: 0.9, inspect: 0.6 };
@@ -25,23 +27,34 @@ export function interest(C, dur) { // 每一刻、每个人：脸有多值得看
     for (const m of mimes) { span(F[m.who], m.t0, m.t1, 1.0); span(B[m.who], m.t0, m.t1, 1.4); if (F[m.to]) span(F[m.to], m.t0 + 0.6, m.t1 + 0.4, 0.6); } for (const g of C.guesses) span(F[g.who], g.t0, g.t1, 1.35); for (const p of C.peeps) { span(F[p.who], p.t0 - 0.2, p.t1, 2.2); span(peak, p.t0 - 0.2, p.t1, 1); } for (const s of C.strains) span(F[s.who], s.t0 + 0.4, s.t1, s.k ?? 1.35); for (const f of C.fumbles) span(B[f.who], f.t0 - 0.3, f.t1 + 0.6, 2.2);
     for (const x of C.timeline) if (x.act === 'gesture' && ['big_take', 'double_take', 'startle'].includes(x.arg) && x.at && C.actors[x.at]) { reveals.push({ t: x.t0, who: x.who, at: x.at }); span(F[x.who], x.t0 - 0.1, x.t0 + 1.2, 2); span(F[x.at], x.t0 + 1.2, x.t0 + 2.8, 1.8); } }
   if (C.acting >= 5) for (const s of C.says) { const g = C.says.filter((q) => q.text === s.text && Math.abs(q.t0 - s.t0) < 0.6); if (g.length >= 3 && g[0] === s) chorus.push({ who: g.map((q) => q.who), t0: s.t0 - 0.1, t1: Math.max(...g.map((q) => q.t1)) + 0.2 }); } // 三个人以上同时说同一句
-  return { F, B, tab, calm, hot, N, peak, mimes, reveals, chorus };
+  // —— 表演层 6 ——
+  const joint = []; if (C.acting >= 6) {
+    for (const h of C.hits) { span(F[h.who], h.t - 0.15, h.t1 + 0.5, 2.3); span(hot, h.t, h.t1, 0.6); } // 被一句话打中的人：这一刻是他的
+    for (const b of C.bites) { span(F[b.who], b.t - 0.5, b.t1, 2.2); span(hot, b.t, b.t1, 0.9); } for (const k of C.tucks) { span(F[k.who], k.t0, k.t1, 1.5); span(B[k.who], k.t0 + 0.5, k.t1, 1.2); }
+    for (const w of C.works) for (const s of w.steps) span(B[w.who], s.t, s.t + 0.5, 0.25);
+    // 几个人先后把目光转向同一样东西（不是人）：那样东西就是下一个该给的画面
+    const L = C.timeline.filter((x) => ((x.act === 'look') || (x.act === 'gesture' && ['point', 'double_take', 'slow_burn', 'big_take'].includes(x.arg))) && x.warn === false).map((x) => ({ t: x.t0, who: x.who, at: String(x.act === 'look' ? x.arg : x.at || '') })).filter((x) => x.at && !C.actors[x.at] && (C.props[x.at] || (C.set.looks && C.set.looks[x.at] && !/^far/.test(x.at)))); const used = new Set();
+    for (const x of L) { if (used.has(x)) continue; const g = L.filter((y) => y.at === x.at && y.t >= x.t - 0.01 && y.t < x.t + 1.1); const who = [...new Set(g.map((y) => y.who))]; if (who.length < 2) continue; g.forEach((y) => used.add(y)); joint.push({ t: Math.max(...g.map((y) => y.t)), at: x.at, who }); } C.actingStats.joint = joint.length; }
+  return { F, B, tab, calm, hot, N, peak, mimes, reveals, chorus, joint };
 }
 
 export function planEdit(C, beats, dur, { parseShot, frameAt, onStage }) {
-  const V5 = C.acting >= 5;
-  const I = interest(C, dur), ids = Object.keys(C.actors); const cand = []; const add = (sh) => { const k = `${sh.type}|${sh.on || ''}`; if (!cand.some((c) => c.key === k)) cand.push({ key: k, sh, pin: false }); return cand.findIndex((c) => c.key === k); };
+  const V5 = C.acting >= 5, V6 = C.acting >= 6;
+  const I = interest(C, dur); if (C.acting >= 6) C.sharp = focusCurve(C, I); const ids = Object.keys(C.actors); const cand = []; const add = (sh) => { const k = `${sh.type}|${sh.on || ''}${sh.at ? '|' + sh.at : ''}`; if (!cand.some((c) => c.key === k)) cand.push({ key: k, sh, pin: false }); return cand.findIndex((c) => c.key === k); };
   add({ type: 'wide' }); add({ type: 'full' }); if (C.set.table) add({ type: 'table' }); for (const id of ids) { add({ type: 'medium', on: [id] }); add({ type: 'close', on: [id] }); }
   const pairs = new Set(); for (const s of C.says) { const o = s.ear || s.to; if (C.actors[o]) pairs.add([s.who, o].sort().join('|')); } for (const x of C.punches) if (C.actors[x.react] && x.react !== x.who && C.actors[x.who]) pairs.add([x.who, x.react].sort().join('|')); for (const p of pairs) add({ type: 'two', on: p.split('|') });
   // —— 剧本写死的镜头 ——
-  const pins = []; beats.forEach((b) => { if (b.shot && !/^cover/.test(String(b.shot))) pins.push({ t: b === beats[0] ? 0 : b.t0, sh: parseShot(b.shot) }); }); for (const c of C.cuts) pins.push({ t: c.t, sh: parseShot(c.spec) }); if (V5) for (const p of C.photos) if (C.set.lens) pins.push({ t: +(p.t - 1.3).toFixed(3), sh: parseShot('lens'), len: 1.8 }); /* 按快门之前切到相机里看 */ pins.sort((a, b) => a.t - b.t); for (const p of pins) { p.k = add({ type: p.sh.type, on: p.sh.on }); p.len = p.sh.type === 'insert' ? 1.8 : 1.6; } if (V5) for (const k of C.contacts) add({ type: 'two', on: [k.a, k.b].sort() }); if (V5) for (const m of I.mimes) if (C.actors[m.to]) add({ type: 'two', on: [m.who, m.to].sort() });
+  const pins = []; beats.forEach((b) => { if (b.shot && !/^cover/.test(String(b.shot))) pins.push({ t: b === beats[0] ? 0 : b.t0, sh: parseShot(b.shot) }); }); for (const c of C.cuts) pins.push({ t: c.t, sh: parseShot(c.spec) }); if (V5) for (const p of C.photos) if (C.set.lens) pins.push({ t: +(p.t - 1.3).toFixed(3), sh: parseShot('lens'), len: 1.8 }); /* 按快门之前切到相机里看 */ pins.sort((a, b) => a.t - b.t); for (const p of pins) { p.k = add({ type: p.sh.type, on: p.sh.on, ...(p.sh.at ? { at: p.sh.at } : {}) }); p.len = p.sh.type === 'insert' ? 1.8 : 1.6; } if (V5) for (const k of C.contacts) add({ type: 'two', on: [k.a, k.b].sort() }); if (V5) for (const m of I.mimes) if (C.actors[m.to]) add({ type: 'two', on: [m.who, m.to].sort() });
+  if (V6) for (const j of I.joint) { j.k = add({ type: 'see', on: j.who, at: j.at }); if (j.who.length > 2) for (let q = 0; q + 1 < j.who.length; q++) add({ type: 'see', on: j.who.slice(q, q + 2), at: j.at }); }
   // —— 可以切的点 ——
   const pts = new Map(); const at = (t, bonus) => { if (t < 0.05 || t > dur - MIN) return; const q = Math.round(t * 20) / 20; for (const k of pts.keys()) if (Math.abs(k - q) < 0.13) { pts.set(k, Math.max(pts.get(k), bonus)); return; } pts.set(q, bonus); };
   for (const p of pins) pts.set(p.t, 0.3); pts.set(0, 0);
   for (const s of C.says) { at(s.t0 - 0.12, 0.4); if (s.stressT != null && s.t1 - s.t0 > 1.6) at(s.t0 + s.stressT + 0.4, 0.15); at(s.t1 + 0.12, 0.1); } for (const p of C.punches) { at(p.t + 0.16, 0.8); at(p.t + p.hold, 0.2); } for (const x of C.timeline) if (['walk', 'enter', 'exit', 'spin', 'pick', 'toast', 'touch', 'gesture', 'form', 'take_out', 'signal'].includes(x.act)) at(x.t0 - 0.05, 0.15); for (const b of beats) at(b.t0, 0.35); for (const s of C.stills) at(s.t0 + 0.05, 0.1); for (const s of C.steals || []) at(s.t0 - 0.3, 0.3);
   for (const r of I.reveals) { at(r.t - 0.08, 0.6); at(r.t + 1.15, 0.8); } for (const m of I.mimes) at(m.t0 - 0.05, 0.4); if (V5) for (const f of C.fumbles) at(f.t0 - 0.2, 0.7); if (V5) for (const k of C.contacts) at(k.t0, 0.5); for (const g of I.chorus) at(g.t0 - 0.05, 0.6); if (V5) for (const g of C.guesses) at(g.t0 + 0.05, 0.4); if (V5) for (const p of C.peeps) { at(p.t0 - 0.15, 0.9); at(p.t1 + 0.1, 0.5); }
+  if (V6) { for (const h of C.hits) at(h.t - 0.12, 0.9); for (const b of C.bites) { at(b.t - 0.3, 0.7); at(b.t + 0.6, 0.3); } for (const j of I.joint) at(j.t + 0.35, 0.9); for (const k of C.tucks) at(k.t0 - 0.05, 0.5); }
   if (V5 && C.set.lens) for (const p of C.photos) for (const k of [...pts.keys()]) if ((k > p.t - 1.29 && k < p.t1 - 0.3) || (k > p.t - 1.3 - 1.2 && k < p.t - 1.31 && !pins.some((q) => Math.abs(q.t - k) < 1e-6))) pts.delete(k); /* 从举起相机到照片亮完，中间不切；举起相机之前也不留一小截碎镜头 */
   if (V5 && beats.length) { const L = pins[pins.length - 1]; if (L && ['full', 'wide', 'lens'].includes(L.sh.type) && L.t >= beats[beats.length - 1].t0 - 0.01) for (const k of [...pts.keys()]) if (k > L.t + 0.01) pts.delete(k); } /* 收尾的全身 / 全景 / 照片：一直停到落幕，不再切 */
+  if (V6) for (const s of C.says) if (s.count) for (const k of [...pts.keys()]) if (k > s.t0 && k < s.t1 + 2.2 && !pins.some((q) => Math.abs(q.t - k) < 1e-6)) pts.delete(k); // 倒数的时候只照剧本切，不再添刀
   const T = [...pts.keys()].sort((a, b) => a - b); T.push(dur);
   // —— 每个候选镜头、每一刻的得分 ——
   const table = C.set.table, S = cand.map(() => new Float32Array(I.N + 1)); const heads = [...Array(I.N)].map((_, i) => Object.fromEntries(onStage(C, i * DT).map((id) => [id, C.actors[id].approxHead(i * DT)])));
@@ -61,10 +74,18 @@ export function planEdit(C, beats, dur, { parseShot, frameAt, onStage }) {
         for (const g of I.chorus) if (t >= g.t0 && t <= g.t1) { const out = g.who.filter((id) => { if (!heads[i][id]) return false; const q = P(heads[i][id]), R = C.actors[id].body.headR * q[2]; return q[0] < R || q[0] > W - R || q[1] < R * 0.6; }).length; v += out ? -0.7 * out : 0.8; } // 齐声说话：谁也不能漏
         if (lead && I.F[lead][i] > 0.6) { const q = P(heads[i][lead]), R = C.actors[lead].body.headR * q[2]; if (q[0] > 0 && q[0] < W) for (const id in heads[i]) if (id !== lead) { const o = P(heads[i][id]), r2 = C.actors[id].body.headR * o[2]; const d = Math.hypot(o[0] - q[0], o[1] - q[1]) / (R + r2); if (d < 0.95) v -= 0.5; } } // 两张脸叠在一起：换个拍法
         for (const r of I.reveals) { if (t < r.t - 0.1 || t > r.t + 2.6 || !heads[i][r.at]) continue; const q = P(heads[i][r.at]), seen = q[0] > 0 && q[0] < W; if (t < r.t + 1.15) v += seen ? -0.6 : 0.35; else if (seen) v += 0.5; } } // 先给反应，再给原因
+      if (V6) { // 表演层 6
+        const handsIn = (id) => { const w = C.actors[id].path.at(t), f = C.set.workFrame && C.works.some((k) => k.who === id) ? C.set.workFrame(C.works.find((k) => k.who === id).seat).p : null; if (!f) return true; void w; const q = P(f); return q[0] > 30 && q[0] < W - 30 && q[1] < H - 70; };
+        for (const h of C.hits) if (t >= h.t - 0.2 && t <= h.t1 + 0.3 && heads[i][h.who] && C.works.some((k) => k.who === h.who && k.t0 < t && k.t1 > t)) v += handsIn(h.who) ? 0.7 : -0.7; // 手停的那一下，手得在画面里
+        for (const g of C.grooves) { const L = C.says.filter((s) => s.verse && s.t0 >= g.t0 - 0.1 && s.t0 < g.t1); if (!L.length || t < L[0].t0 - 0.5 || t > L[L.length - 1].t1 + 0.3) continue; const w = g.who || [...new Set(L.map((s) => s.who))], out = w.filter((id) => { if (!heads[i][id]) return false; const q = P(heads[i][id]); return q[0] < 40 || q[0] > W - 40 || q[1] < 20; }).length; v += out ? -0.45 * out : 1.1; } // 合拍的段子：看的是一排人一起动
+        for (const b of C.bites) if (t >= b.t - 0.2 && t <= b.t1 + 0.6 && c.sh.type === 'close') v -= 1; // 从嘴里拿出来的东西要看得见，近景太紧
+        for (const k of C.tucks) if (t >= k.t0 + 0.4 && t <= k.t1) v += heads[i][k.who] && handsIn(k.who) ? 0.5 : -0.6;
+        for (const j of I.joint) { if (t < j.t + 0.3 || t > j.t + 3) continue; const w = lookAt(C, j.at, t), q = w && P(w); const seen = q && q[0] > 50 && q[0] < W - 50 && q[1] > 30 && q[1] < H - 40, by = j.who.filter((id) => { if (!heads[i][id]) return false; const o = P(heads[i][id]); return o[0] > 50 && o[0] < W - 50 && o[1] > 20 && o[1] < H; }).length; v += seen ? 0.75 + (by >= 2 ? 0.45 : by ? 0.2 : 0) : -0.7; } // 大家在看什么，就给什么；最好连看的人一起
+        if (c.sh.type === 'see' && !I.joint.some((j) => j.at === c.sh.at && t > j.t && t < j.t + 5)) v -= 1.5; }
       if (c.sh.on && c.sh.on.length === 1) { if (c.sh.on[0] === lead) v += 0.18; if (C.punches.some((p) => p.react === c.sh.on[0] && t >= p.t + 0.1 && t <= p.t + p.hold)) v += 0.7; } // 单人镜头就该以此刻的主角为中心；包袱响了，给剧本点名的那个人
       S[k][i + 1] = S[k][i] + v * DT; } });
   const sum = (k, a, b) => { const ia = clamp(a / DT, 0, I.N - 1), ib = clamp(b / DT, 0, I.N - 1); const g = (u) => { const i = Math.floor(u); return lerp(S[k][i], S[k][Math.min(I.N, i + 1)], u - i); }; return g(ib) - g(ia); };
-  const widthOf = (sh) => ({ close: 1.5, medium: 2.25, two: 3, three: 3.6, full: 4.4, wide: 6, table: 2.6, insert: 1, low: 2.6, lens: 4.1 }[sh.type] || 3); const calmAt = (a, b) => { let s = 0, n = 0; for (let i = Math.ceil(a / DT); i <= b / DT && i < I.N; i++) { s += I.calm[i]; n++; } return n ? s / n : 0; }; const tempoAt = (t) => { const b = beats.find((q) => t >= q.t0 && t < q.t1); return b ? [].concat(b.tempo ?? 1).reduce((x, y) => x + y, 0) / [].concat(b.tempo ?? 1).length : 1; };
+  const widthOf = (sh) => ({ close: 1.5, medium: 2.25, two: 3, three: 3.6, full: 4.4, wide: 6, table: 2.6, insert: 1, low: 2.6, lens: 4.1, see: 3.3 }[sh.type] || 3); const calmAt = (a, b) => { let s = 0, n = 0; for (let i = Math.ceil(a / DT); i <= b / DT && i < I.N; i++) { s += I.calm[i]; n++; } return n ? s / n : 0; }; const tempoAt = (t) => { const b = beats.find((q) => t >= q.t0 && t < q.t1); return b ? [].concat(b.tempo ?? 1).reduce((x, y) => x + y, 0) / [].concat(b.tempo ?? 1).length : 1; };
   const join = (p, q) => { if (p === q) return 9; const a = cand[p].sh, b = cand[q].sh; const oa = a.on || ids, ob = b.on || ids; const r = widthOf(a) / widthOf(b), z = Math.max(r, 1 / r); const same = oa.length === ob.length && oa.every((x) => ob.includes(x)); if (same) return z < 1.4 ? 3 : 0.35; const share = oa.some((x) => ob.includes(x)); if (share && a.type === b.type) return 0.8; return share && z < 1.25 ? 0.6 : 0; }; // 同一个人、差不多大小：跳切，不许
   // —— 动态规划 ——
   const n = T.length, K = cand.length, best = [...Array(n)].map(() => new Float64Array(K).fill(-1e9)), from = [...Array(n)].map(() => new Array(K).fill(null)); best[0].fill(0); const pinAt = (t) => pins.find((p) => Math.abs(p.t - t) < 1e-6);

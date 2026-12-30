@@ -1,0 +1,356 @@
+{
+ "id": "link-09",
+ "title": "",
+ "dur": 12.097,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:32:25",
+ "events_hash": "2ec38b4618f3c68f",
+ "stems": {
+  "ambience": {
+   "lufs": -49.83,
+   "peak_db": -36.18,
+   "rms_db": -49.31,
+   "dc": 0.0
+  },
+  "sfx": {
+   "silent": true
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -30.51,
+   "peak_db": -19.89,
+   "rms_db": -34.97,
+   "dc": 2e-06
+  },
+  "voice": {
+   "lufs": -15.97,
+   "peak_db": -2.3,
+   "rms_db": -20.61,
+   "dc": 0.0
+  }
+ },
+ "score": "auto（没有 audio/scores/link-09.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 5.1,
+    "t1": 12.1,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {},
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "刚吃完鱼，还吃？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "刚吃完鱼",
+      "t0": 0.9,
+      "slot": 1.0,
+      "natural": 1.015,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.015,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "刚吃完鱼",
+       "paraformer": "刚吃完鱼"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": -0.0025
+     },
+     {
+      "text": "还吃",
+      "t0": 2.1,
+      "slot": 0.5,
+      "natural": 0.565,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.13,
+      "final": 0.495,
+      "overrun": -0.005,
+      "speedup_total": 1.13,
+      "heard": {
+       "sensevoice": "排区",
+       "paraformer": "台区"
+      },
+      "cer": 1.0,
+      "pcer": 1.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "刚吃完鱼还吃",
+     "paraformer": "刚吃完鱼还吃"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "除夕嘛，不吃饺子，不算过年。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "除夕嘛",
+      "t0": 3.274,
+      "slot": 0.721,
+      "natural": 0.78,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 1.082,
+      "final": 0.71,
+      "overrun": -0.011,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "除夕吗",
+       "paraformer": "除夕马"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "不吃饺子",
+      "t0": 4.191,
+      "slot": 0.962,
+      "natural": 0.975,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 0.941,
+      "final": 0.96,
+      "overrun": -0.002,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "不吃饺子",
+       "paraformer": "不吃饺子"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     },
+     {
+      "text": "不算过年",
+      "t0": 5.349,
+      "slot": 0.961,
+      "natural": 1.215,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 1.082,
+      "final": 0.965,
+      "overrun": 0.004,
+      "speedup_total": 1.26,
+      "heard": {
+       "sensevoice": "不算过年",
+       "paraformer": "不算过年"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "除夕嘛不吃饺子不算过年",
+     "paraformer": "除夕嘛不吃饺子不算过年"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，《就一枚硬币》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 6.864,
+      "slot": 0.721,
+      "natural": 0.735,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.033,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "下一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "就一枚硬币",
+      "t0": 7.781,
+      "slot": 1.202,
+      "natural": 1.1,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.054,
+      "final": 1.19,
+      "overrun": -0.012,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "就一枚硬币",
+       "paraformer": "就一枚硬币"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0075
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个就一枚硬币",
+     "paraformer": "下一个就一枚硬币"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 24,
+  "cache_hits": 6,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -7.94,
+  "onsets": {
+   "checked": 7,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 7.5,
+   "within_tol": 7,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 7,
+   "line_cer_mean": 0.0,
+   "line_pcer_mean": 0.0,
+   "lines_failed": [],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "还吃"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "不算过年",
+     "slot": 0.961,
+     "natural": 1.215,
+     "speedup_total": 1.26,
+     "overrun": 0.004
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.255,
+    "2-3字": 0.263
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.255,
+   "slot_sec_per_syllable": 0.243
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -16.61,
+  "target_lufs": -16.0,
+  "master_gain_db": 0.61,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.0,
+   "lra": 9.0,
+   "true_peak_dbfs": -2.5
+  },
+  "wav": {
+   "integrated_lufs": -16.0,
+   "true_peak_dbfs": -2.5,
+   "python_lufs": -16.0
+  },
+  "dialogue_lufs": -15.97,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -15.5,
+   "at": 4.5,
+   "curve_every_5s": [
+    -18.9,
+    -16.2
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-09.m4a",
+  "bytes": 245583,
+  "duration": 12.097,
+  "bit_rate": 162409,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-09",
+ "warnings": [],
+ "build_seconds": 36.9
+}

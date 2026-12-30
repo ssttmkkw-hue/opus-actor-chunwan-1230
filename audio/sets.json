@@ -476,5 +476,83 @@
         "gain": 2
       }
     }
+  },
+  "spring_dough": {
+    "ambience": [
+      {
+        "type": "room",
+        "gain": -50
+      }
+    ],
+    "floor": "wood",
+    "space": {
+      "rt60": 0.45,
+      "size": 0.45,
+      "sfxWet": 0.14,
+      "voiceWet": 0.1
+    },
+    "whistle": "human",
+    "music": {
+      "key": "G",
+      "base": "light",
+      "end": "major",
+      "tempo": 104
+    },
+    "cues": {
+      "door_light": {
+        "type": "sfx",
+        "name": "click",
+        "unless": "click",
+        "x": -4.0,
+        "gain": 0
+      },
+      "door_dark": {
+        "type": "sfx",
+        "name": "click",
+        "unless": "click",
+        "x": -4.0,
+        "gain": -2
+      },
+      "clock": {
+        "type": "chime",
+        "strikes": [
+          0,
+          1.5,
+          3.0
+        ],
+        "gain": -22,
+        "x": 0.5
+      },
+      "fireworks": {
+        "type": "sfx",
+        "name": "firework",
+        "unless": "firework",
+        "x": -0.7,
+        "gain": 0
+      }
+    }
+  },
+  "gala_stage": {
+    "ambience": [
+      {
+        "type": "room",
+        "gain": -48
+      }
+    ],
+    "floor": "wood",
+    "space": {
+      "rt60": 0.9,
+      "size": 0.8,
+      "sfxWet": 0.18,
+      "voiceWet": 0.12
+    },
+    "whistle": "human",
+    "music": {
+      "key": "G",
+      "base": "light",
+      "end": "major",
+      "tempo": 108
+    },
+    "cues": {}
   }
 }

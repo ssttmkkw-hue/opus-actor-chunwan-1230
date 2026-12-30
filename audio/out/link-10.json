@@ -1,0 +1,380 @@
+{
+ "id": "link-10",
+ "title": "",
+ "dur": 17.917,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:33:02",
+ "events_hash": "57fa647c727ccd11",
+ "stems": {
+  "ambience": {
+   "lufs": -48.15,
+   "peak_db": -34.7,
+   "rms_db": -47.72,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -32.72,
+   "peak_db": -18.34,
+   "rms_db": -39.35,
+   "dc": 7.3e-05
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -28.33,
+   "peak_db": -14.02,
+   "rms_db": -34.52,
+   "dc": 1e-06
+  },
+  "voice": {
+   "lufs": -15.23,
+   "peak_db": -1.22,
+   "rms_db": -22.02,
+   "dc": 3e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-10.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 10.92,
+    "t1": 17.92,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "flap": 1,
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 16,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   },
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaohe",
+    "text": "哎？小北呢？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "哎",
+      "t0": 1.5,
+      "slot": 0.346,
+      "natural": 0.535,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.3,
+      "final": 0.415,
+      "overrun": 0.069,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "哎",
+       "paraformer": "哎"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.125
+     },
+     {
+      "text": "小北呢",
+      "t0": 2.18,
+      "slot": 0.721,
+      "natural": 0.945,
+      "strategy": "solo",
+      "tts_speed": 1.25,
+      "stretch": 1.3,
+      "final": 0.73,
+      "overrun": 0.009,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "小北呢",
+       "paraformer": "脚北呢"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "哎小北呢",
+     "paraformer": "哎小北呢"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "鸽子！鸽子飞了！",
+    "tone": "shout",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "鸽子",
+      "t0": 3.954,
+      "slot": 0.5,
+      "natural": 0.48,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.98,
+      "final": 0.495,
+      "overrun": -0.005,
+      "speedup_total": 0.98,
+      "heard": {
+       "sensevoice": "个子",
+       "paraformer": "个子"
+      },
+      "cer": 0.5,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "鸽子飞了",
+      "t0": 4.754,
+      "slot": 1.0,
+      "natural": 0.985,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.005,
+      "final": 0.98,
+      "overrun": -0.02,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "个子废人",
+       "paraformer": "个子废人"
+      },
+      "cer": 0.75,
+      "pcer": 0.25,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "个子个子肺人",
+     "paraformer": "个子个子废人"
+    },
+    "line_cer": 0.667,
+    "line_pcer": 0.167
+   },
+   {
+    "who": "xiaohe",
+    "text": "那……最后一个，《还剩十秒》。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "那",
+      "t0": 11.71,
+      "slot": 0.346,
+      "natural": 0.305,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 0.92,
+      "final": 0.325,
+      "overrun": -0.021,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "那",
+       "paraformer": "那"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "最后一个",
+      "t0": 12.644,
+      "slot": 0.962,
+      "natural": 1.12,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 0.977,
+      "final": 0.96,
+      "overrun": -0.002,
+      "speedup_total": 1.16,
+      "heard": {
+       "sensevoice": "最后一个",
+       "paraformer": "最后一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "还剩十秒",
+      "t0": 13.802,
+      "slot": 0.961,
+      "natural": 1.24,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 1.098,
+      "final": 0.955,
+      "overrun": -0.006,
+      "speedup_total": 1.29,
+      "heard": {
+       "sensevoice": "还剩十秒",
+       "paraformer": "还剩十秒"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那最后一个还剩十秒",
+     "paraformer": "那最后一个还剩十秒"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 29,
+  "cache_hits": 0,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -8.13,
+  "onsets": {
+   "checked": 7,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 125.0,
+   "within_tol": 6,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 7,
+   "line_cer_mean": 0.222,
+   "line_pcer_mean": 0.056,
+   "lines_failed": [
+    "鸽子！鸽子飞了！"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "鸽子飞了"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "哎",
+     "slot": 0.346,
+     "natural": 0.535,
+     "speedup_total": 1.3,
+     "overrun": 0.069
+    },
+    {
+     "text": "小北呢",
+     "slot": 0.721,
+     "natural": 0.945,
+     "speedup_total": 1.3,
+     "overrun": 0.009
+    },
+    {
+     "text": "还剩十秒",
+     "slot": 0.961,
+     "natural": 1.24,
+     "speedup_total": 1.29,
+     "overrun": -0.006
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "1字": 0.42,
+    "2-3字": 0.277,
+    "4字以上": 0.279
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.295,
+   "slot_sec_per_syllable": 0.255
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -17.53,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": -1.01,
+  "m4a": {
+   "integrated_lufs": -16.1,
+   "lra": 18.2,
+   "true_peak_dbfs": -1.8
+  },
+  "wav": {
+   "integrated_lufs": -16.1,
+   "true_peak_dbfs": -2.0,
+   "python_lufs": -16.08
+  },
+  "dialogue_lufs": -15.23,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -16.0,
+   "at": 13.5,
+   "curve_every_5s": [
+    -17.9,
+    -20.2,
+    -18.7
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-10.m4a",
+  "bytes": 368556,
+  "duration": 17.917,
+  "bit_rate": 164561,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-10",
+ "warnings": [],
+ "build_seconds": 36.0
+}

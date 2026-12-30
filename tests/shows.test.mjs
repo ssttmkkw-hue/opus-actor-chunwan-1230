@@ -269,3 +269,44 @@ test('自动剪辑（层 5）：手滑看得见地面，拉手两个人同框，
 test('源码里没有被行尾注释吞掉的语句（这个错让"动情给特写"的规则沉睡了一整轮）', () => {
   for (const d of ['director', 'engine']) for (const f of fs.readdirSync(d)) fs.readFileSync(`${d}/${f}`, 'utf8').split('\n').forEach((l, i) => { const m = /;\s*\/\/ [^;]*?[一-鿿] (if|for|const|let) ?[({\w][^\n]*;/.exec(l.replace(/`[^`]*`/g, '')); assert.ok(!m, `${d}/${f}:${i + 1} ${m && m[0].slice(0, 90)}`); });
 });
+
+// —— 表演层 6 ——
+const dough = (beat, o = {}) => ({ title: 'd', acting: 6, set: 'spring_dough', cast: [{ id: 'k', look: 'xiaobei', at: 'seat1', sit: true }, { id: 'm', look: 'amei', at: 'seat3', sit: true }], props: [], beats: [{ do: [{ who: 'k', act: 'work', do: 'wrap', clumsy: true }, { who: 'm', act: 'work', do: 'wrap' }, { wait: 5 }, ...beat] }], ...o });
+const handSpeed = (r, id, t) => Math.max(...['armL', 'armR'].map((s) => { const p = r.actors[id].pose(t).sk[s].wr, q = r.actors[id].pose(t + 1 / 30).sk[s].wr; return Math.hypot(...p.map((v, i) => v - q[i])) * 30; }));
+
+test('手里有活：说话时手不停；被一句话打中，手停住，别人的手跟着停；回过神来比刚才更快', () => {
+  const S = dough([{ who: 'm', act: 'say', text: '今年，工作忙不忙？', to: 'k', stress: '工作', hit: 'k', ripple: true, hitHold: 2 }, { wait: 9 }]), r = compile(S, env); assert.deepEqual(r.log.warnings, []); assert.deepEqual(qaShow(S).issues, []); const h = r.C.hits[0]; const avg = (id, a, b) => { let s = 0, n = 0; for (let t = a; t < b; t += 1 / 15) { s += handSpeed(r, id, t); n++; } return s / n; };
+  assert.ok(avg('k', 2.5, h.t - 0.3) > 0.08, '干活时手应该在动'); assert.ok(avg('k', h.t + 0.4, h.t1 - 0.1) < 0.05, `被打中时手没停 ${avg('k', h.t + 0.4, h.t1 - 0.1)}`); const w = r.works.find((x) => x.who === 'm').halts.find((x) => x.why === 'ripple'); assert.ok(w && w.t0 > h.t, '别人的手应当晚一点停');
+  const per = (id, a, b) => { const L = r.works.find((x) => x.who === id).steps.filter((s) => s.t > a && s.t < b); return L.length / (b - a); }; assert.ok(per('k', h.t1 + 0.5, h.t1 + 3.8) > per('k', 1.5, h.t - 0.3) * 1.25, '回过神来应当更快'); assert.ok(r.made.length >= 3);
+});
+
+test('包进去、咬出来：硬币进了饺子就看不见，咬到时全身一停，硬币回到手里', () => {
+  const S = dough([{ who: 'k', act: 'take_out', prop: 'c' }, { who: 'k', act: 'tuck', prop: 'c' }, { wait: 1 }, { who: 'k', act: 'work', off: true }, { who: 'm', act: 'work', off: true }, { cue: 'gather' }, { wait: 1.2 }, { who: 'm', act: 'bite', prop: 'c' }, { wait: 1.5 }], { props: [{ id: 'c', type: 'coin', holder: 'k', in: 'pocket' }, { id: 'x', type: 'coin', at: [0, 0] }] }), r = compile(S, env); assert.deepEqual(r.log.warnings, []); assert.deepEqual(qaShow(S).issues, []); const k = r.C.tucks[0], b = r.C.bites[0]; assert.equal(r.props.c.at((k.t1 + b.t) / 2).vis, 0); assert.equal(r.actors.m.tr.energy.at(b.t + 0.4), 0); const o = r.props.c.at(b.t1).owner; assert.equal(o.actor, 'm');
+  assert.match(compile(dough([{ who: 'm', act: 'bite', prop: 'x' }], { props: [{ id: 'x', type: 'coin', at: [0, 0] }] }), env).log.warnings.join(), /tuck/);
+});
+
+test('三句半：每个字落在半拍上，下一个人从小节头接，锣敲在拍点上，不说话的人也跟着拍子颠', () => {
+  const r = compile(shows.find((s) => s.id === 'gala-ten').S, env); let n = 0; for (const g of r.C.grooves) { const V = r.says.filter((s) => s.verse && s.t0 >= g.t0 && s.t0 < g.t1); assert.ok(V.length >= 4); const off = (t, u) => { const x = (t - g.t0) / (g.b * u); return Math.abs(x - Math.round(x)) * g.b * u; };
+    for (const s of V) { n++; assert.ok(off(s.t0, 1) < 0.01, `“${s.text}” 没踩在拍上`); for (const y of s.plan.syl) assert.ok(off(s.t0 + y.t, 0.5) < 0.01); } for (const t of r.C.gongs.filter((t) => t > g.t0 && t < g.t1)) assert.ok(off(t, 1) < 0.01); for (let i = 1; i < 4; i++) assert.ok(V[i].t0 >= V[i - 1].t1 - 0.01); const id = V[3].who, t0 = V[0].t0; let lo = 9, hi = -9; for (let t = t0; t < V[2].t1; t += 0.03) { const y = r.actors[id].tr.hipDy.at(t); lo = Math.min(lo, y); hi = Math.max(hi, y); } assert.ok(hi - lo > 0.02, '等着的人没跟着颠'); } assert.ok(n >= 12);
+});
+
+test('倒数：一秒一个数，和大屏上的数字对得上', async () => {
+  const { boardText } = await import('../sets/gala_stage.js'); const r = compile(shows.find((s) => s.id === 'gala-ten').S, env), s = r.says.find((x) => x.count); const D = '十九八七六五四三二一'; assert.equal(s.plan.syl.length, 10); s.plan.syl.forEach((y, i) => { assert.equal(y.ch, D[i]); const t = s.t0 + y.t + 0.2; assert.equal(+boardText({ cue: (n) => (n in r.cues ? t - r.cues[n] : -1) }), 10 - i, `第 ${i} 个数和屏幕对不上`); });
+});
+
+test('嘘、哈哈、唉是真的声音，不交给配音念字；正常台词不受影响', async () => {
+  const { voxOf } = await import('../director/acting6.js'); assert.equal(voxOf('嘘——！'), 'shh'); assert.equal(voxOf('哈哈哈！'), 'laugh'); for (const t of ['哎？小北呢？', '哎呀！', '哎哟！硬币！', '好！']) assert.equal(voxOf(t), null, t);
+  const { showEvents } = await import('../tools/events.mjs'); const e = showEvents(shows.find((s) => s.id === 'gala-hush').S, 'gala-hush'); assert.ok(e.sfx.some((x) => x.name === 'shh')); assert.ok(!e.says.some((x) => /^嘘/.test(x.text)));
+});
+
+test('自动剪辑（层 6）：大家一起看什么，就给什么；手停的那一下看得见手；焦点总在镜头点名的人身上', async () => {
+  const { makeCamera, W, H } = await import('../engine/render.js'); let n = 0, ok = 0, hn = 0, hok = 0; const { lookAt } = await import('../director/camera.js');
+  for (const id of ['gala-coin', 'gala-ten']) { const r = compile(shows.find((s) => s.id === id).S, env), at = (t) => makeCamera(r.cam.at(t)); const J = r.C.timeline.filter((x) => x.act === 'look' && ['ceiling', 'clock'].includes(x.arg)); const ts = [...new Set(J.map((x) => Math.round(x.t0 / 2)))]; void ts; let last = -9; for (const x of J) { if (x.t0 - last < 3) continue; last = x.t0; n++; for (const d of [1, 1.5, 2]) { const t = x.t0 + d, q = at(t)(lookAt(r.C, x.arg, t)); if (q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H) { ok++; break; } } }
+    for (const h of r.C.hits) if (r.works.some((w) => w.who === h.who && w.t0 < h.t && w.t1 > h.t)) { hn++; const t = (h.t + h.t1) / 2, q = at(t)(r.actors[h.who].handPos('R', t)); if (q[0] > 0 && q[0] < W && q[1] < H - 40) hok++; } }
+  assert.ok(n >= 3 && ok === n, `${ok}/${n}`); assert.ok(hn >= 1 && hok === hn, `${hok}/${hn}`);
+});
+
+test('整台晚会：顺序表里的每个节目和每段报幕都在，能编译、质检无问题，报幕念的就是下一个节目的名字', () => {
+  const G = JSON.parse(fs.readFileSync('shows/gala.json', 'utf8')); assert.equal(G.order.length, 10); const ids = shows.filter((s) => s.id.startsWith('gala-')).map((s) => s.id).sort(); assert.deepEqual(G.order.map((o) => o.show).sort(), ids);
+  for (const o of G.order) { const L = JSON.parse(fs.readFileSync(`shows/${o.link}.json`, 'utf8')), q = qaShow(L); assert.ok(q.ok); assert.deepEqual(q.warnings, []); assert.deepEqual(q.issues, []); assert.ok(q.metrics.dur < 20); const title = shows.find((s) => s.id === o.show).S.title; assert.ok(L.beats[0].do.some((x) => x.act === 'say' && x.text.includes(`《${title}》`)), o.link); }
+});

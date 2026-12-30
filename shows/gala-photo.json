@@ -102,7 +102,7 @@
     { "sfx": "beep", "x": 2 },
     { "who": ["daliu", "xiaohe"], "act": "turn", "to": "front" },
     { "who": ["nainai", "daliu", "xiaohe"], "act": "look", "at": "audience" },
-    { "who": ["nainai", "daliu", "xiaohe"], "act": "say", "text": "五，四，三，二……", "tone": "loud" },
+    { "who": ["nainai", "daliu", "xiaohe"], "act": "say", "text": "五，四，三，二……", "tone": "loud", "count": 0.62 },
     { "who": "laozhou", "act": "walk", "to": [0.8, 0.34], "pace": "run", "facing": "front", "sync": "with", "delay": 1.5 },
     { "photo": "第二张 · 占位的没坐住", "sync": "with", "delay": 0.8, "hold": 2.6, "punch": 3 } ] },
   { "id": "truth", "note": "小禾要回去合成。奶奶说：前三年那几张，我都看出来了", "do": [

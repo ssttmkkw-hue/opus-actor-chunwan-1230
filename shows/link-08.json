@@ -1,0 +1,76 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（8/10）：小北饿了",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "小北饿了", "shot": "full:push", "do": [
+    {"who": "xiaobei", "act": "gesture", "name": "rub_belly"},
+    {"who": "xiaobei", "act": "say", "text": "我饿了。", "to": "xiaohe", "tone": "soft", "sync": "with"},
+    {"who": "xiaohe", "act": "look", "at": "dove", "manner": "slow"},
+    {"wait": 0.6},
+    {"who": "xiaobei", "act": "say", "text": "不行！它不能吃！", "to": "xiaohe", "tone": "loud", "stress": "不能", "punch": 2, "react": "xiaohe"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "下一个，有鱼。《鱼头对着谁》！", "to": "audience", "stress": "鱼头"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

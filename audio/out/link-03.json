@@ -1,0 +1,334 @@
+{
+ "id": "link-03",
+ "title": "",
+ "dur": 13.758,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:28:43",
+ "events_hash": "d6251474f0377ab0",
+ "stems": {
+  "ambience": {
+   "lufs": -48.34,
+   "peak_db": -33.16,
+   "rms_db": -47.88,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -33.42,
+   "peak_db": -19.06,
+   "rms_db": -44.69,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -26.11,
+   "peak_db": -11.12,
+   "rms_db": -31.23,
+   "dc": 0.0
+  },
+  "voice": {
+   "lufs": -15.25,
+   "peak_db": -3.26,
+   "rms_db": -21.48,
+   "dc": 1e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-03.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 6.76,
+    "t1": 13.76,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "我这鸽子，有点闷了。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我这鸽子",
+      "t0": 2.5,
+      "slot": 1.0,
+      "natural": 0.995,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.995,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "我这鸽子",
+       "paraformer": "我这鸽子"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "有点闷了",
+      "t0": 3.7,
+      "slot": 1.0,
+      "natural": 0.965,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.965,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "有点闷来",
+       "paraformer": "有点闷来"
+      },
+      "cer": 0.25,
+      "pcer": 0.25,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我这鸽子有点闷了",
+     "paraformer": "我这鸽子有点闷了"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "春运呢，谁不闷。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "春运呢",
+      "t0": 5.674,
+      "slot": 0.721,
+      "natural": 0.835,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 1.012,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.16,
+      "heard": {
+       "sensevoice": "春运呢",
+       "paraformer": "春运呢"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "谁不闷",
+      "t0": 6.591,
+      "slot": 0.721,
+      "natural": 0.825,
+      "strategy": "line",
+      "tts_speed": 1.15,
+      "stretch": 0.964,
+      "final": 0.72,
+      "overrun": -0.001,
+      "speedup_total": 1.14,
+      "heard": {
+       "sensevoice": "谁不闷",
+       "paraformer": "谁不闷"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "春运呢谁不闷",
+     "paraformer": "春运呢谁不闷"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，《接站》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 9.246,
+      "slot": 0.721,
+      "natural": 0.77,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 0.943,
+      "final": 0.71,
+      "overrun": -0.011,
+      "speedup_total": 1.07,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "嫁一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "接站",
+      "t0": 10.163,
+      "slot": 0.481,
+      "natural": 0.545,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 1.081,
+      "final": 0.48,
+      "overrun": -0.001,
+      "speedup_total": 1.13,
+      "heard": {
+       "sensevoice": "接站",
+       "paraformer": ""
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个接站",
+     "paraformer": "嫁一个接站"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 21,
+  "cache_hits": 2,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -4.41,
+  "onsets": {
+   "checked": 6,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 5.0,
+   "within_tol": 6,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 6,
+   "line_cer_mean": 0.0,
+   "line_pcer_mean": 0.0,
+   "lines_failed": [],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "有点闷了"
+   ],
+   "phrases_at_speed_limit": [],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.245,
+    "2-3字": 0.271
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.26,
+   "slot_sec_per_syllable": 0.244
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -17.92,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.4,
+   "lra": 4.3,
+   "true_peak_dbfs": -3.1
+  },
+  "wav": {
+   "integrated_lufs": -16.4,
+   "true_peak_dbfs": -3.1,
+   "python_lufs": -16.42
+  },
+  "dialogue_lufs": -15.25,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -16.4,
+   "at": 5.5,
+   "curve_every_5s": [
+    -21.6,
+    -17.1,
+    -20.3
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-03.m4a",
+  "bytes": 280759,
+  "duration": 13.758,
+  "bit_rate": 163255,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-03",
+ "warnings": [],
+ "build_seconds": 41.4
+}

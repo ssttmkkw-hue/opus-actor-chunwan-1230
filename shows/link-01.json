@@ -1,0 +1,78 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（1/10）：头一回报幕。小北怀里揣着一只鸽子，想变魔术",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "头一回报幕。小北怀里揣着一只鸽子，想变魔术", "shot": "wide:push", "do": [
+    {"who": "all", "act": "look", "at": "audience"},
+    {"who": "all", "act": "say", "text": "过年好！", "tone": "loud"},
+    {"who": "all", "act": "gesture", "name": "cup_fist", "sync": "with"},
+    {"sfx": "applause", "dur": 2.5},
+    {"who": "xiaohe", "act": "say", "text": "社区春晚，现在开始！", "to": "audience", "stress": "现在"},
+    {"who": "xiaobei", "act": "say", "text": "我给大家，变个鸽子！", "to": "audience", "tone": "loud", "stress": "鸽子"},
+    {"who": "xiaohe", "act": "say", "text": "先看节目。", "to": "xiaobei", "stress": "先", "punch": 1, "react": "xiaobei"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "头一个，《机器人回家过年》！", "to": "audience", "stress": "机器人"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

@@ -1,0 +1,341 @@
+{
+ "id": "link-04",
+ "title": "",
+ "dur": 13.777,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:29:26",
+ "events_hash": "eac47c4212d6eb0e",
+ "stems": {
+  "ambience": {
+   "lufs": -48.54,
+   "peak_db": -33.38,
+   "rms_db": -48.21,
+   "dc": 1e-06
+  },
+  "sfx": {
+   "lufs": -34.71,
+   "peak_db": -19.22,
+   "rms_db": -44.09,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -26.2,
+   "peak_db": -10.76,
+   "rms_db": -31.34,
+   "dc": 1e-06
+  },
+  "voice": {
+   "lufs": -15.45,
+   "peak_db": -1.54,
+   "rms_db": -21.23,
+   "dc": 0.0
+  }
+ },
+ "score": "auto（没有 audio/scores/link-04.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 6.78,
+    "t1": 13.78,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "static": 1,
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "听啥呢？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "听啥呢",
+      "t0": 1.85,
+      "slot": 0.75,
+      "natural": 0.745,
+      "strategy": "carrier",
+      "tts_speed": 1.0,
+      "stretch": 0.993,
+      "final": 0.75,
+      "overrun": 0.0,
+      "speedup_total": 0.99,
+      "heard": {
+       "sensevoice": "听啥呢",
+       "paraformer": "听啥呢"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "听啥呢",
+     "paraformer": "听啥呢"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "导播说，让你的鸽子，小点声。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "导播说",
+      "t0": 3.574,
+      "slot": 0.721,
+      "natural": 0.725,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.957,
+      "final": 0.735,
+      "overrun": 0.014,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "导播说",
+       "paraformer": "导播说"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "让你的鸽子",
+      "t0": 4.491,
+      "slot": 1.202,
+      "natural": 1.115,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 1.165,
+      "overrun": -0.037,
+      "speedup_total": 0.95,
+      "heard": {
+       "sensevoice": "让你的鸽子",
+       "paraformer": "唱你的鸽子"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     },
+     {
+      "text": "小点声",
+      "t0": 5.889,
+      "slot": 0.721,
+      "natural": 0.915,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.2,
+      "final": 0.73,
+      "overrun": 0.009,
+      "speedup_total": 1.27,
+      "heard": {
+       "sensevoice": "小点声",
+       "paraformer": "脚点声"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "道播说让你的鸽子小点声",
+     "paraformer": "导播说让你的鸽子脚点声"
+    },
+    "line_cer": 0.091,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，《耳朵里有人》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 8.544,
+      "slot": 0.721,
+      "natural": 0.685,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 0.92,
+      "final": 0.68,
+      "overrun": -0.041,
+      "speedup_total": 1.01,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "下一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     },
+     {
+      "text": "耳朵里有人",
+      "t0": 9.461,
+      "slot": 1.202,
+      "natural": 1.33,
+      "strategy": "line",
+      "tts_speed": 1.05,
+      "stretch": 1.04,
+      "final": 1.205,
+      "overrun": 0.003,
+      "speedup_total": 1.11,
+      "heard": {
+       "sensevoice": "耳朵里有人",
+       "paraformer": "耳朵里有人"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个耳朵里有人",
+     "paraformer": "嫁一个耳朵里有人"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 21,
+  "cache_hits": 2,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -6.75,
+  "onsets": {
+   "checked": 6,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 5.0,
+   "within_tol": 6,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 6,
+   "line_cer_mean": 0.03,
+   "line_pcer_mean": 0.0,
+   "lines_failed": [],
+   "lines_unverified": [],
+   "phrases_failed": [],
+   "phrases_at_speed_limit": [
+    {
+     "text": "小点声",
+     "slot": 0.721,
+     "natural": 0.915,
+     "speedup_total": 1.27,
+     "overrun": 0.009
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "2-3字": 0.256,
+    "4字以上": 0.244
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.251,
+   "slot_sec_per_syllable": 0.242
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -17.33,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.33,
+  "limiter_max_reduction_db": -0.1,
+  "m4a": {
+   "integrated_lufs": -16.0,
+   "lra": 4.8,
+   "true_peak_dbfs": -2.0
+  },
+  "wav": {
+   "integrated_lufs": -16.0,
+   "true_peak_dbfs": -2.0,
+   "python_lufs": -16.0
+  },
+  "dialogue_lufs": -15.45,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -16.0,
+   "at": 9.5,
+   "curve_every_5s": [
+    -20.2,
+    -17.5,
+    -23.7
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-04.m4a",
+  "bytes": 280655,
+  "duration": 13.777,
+  "bit_rate": 162970,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-04",
+ "warnings": [],
+ "build_seconds": 44.1
+}

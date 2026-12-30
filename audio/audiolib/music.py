@@ -469,6 +469,8 @@ def auto_score(ev, profile):
             feel = 'warm'                       # 温馨类：最后几拍换成暖色主题
         if i == len(beats) - 1 and b['t1'] > ev['dur'] - 9:
             feel = 'still'                      # 留给终止式
+        if any(b['t0'] <= m['t'] < b['t1'] and m.get('mood') == 'none' for m in ev.get('music', [])):
+            feel = None                         # 剧本写了 {"music": "none"}：这一拍有自己的锣鼓，配乐让开
         last_feel = feel
         tpl = TEMPLATES.get(feel)
         if not tpl or L < 3.0:

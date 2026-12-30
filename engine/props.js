@@ -5,6 +5,7 @@ const sh = (ctx, on = true) => { if (on) { ctx.shadowColor = 'rgba(8,10,30,0.35)
 const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
 
 // grip: 手里拿着时相对手腕的摆法 { k: 沿前臂伸出的距离(×手长), rot: 基础转角, follow: 跟随前臂转动的比例, dy: 垂直偏移(米), under: 画在手的下面 }
+export function dumpling(ctx, x, y, r, col = '#f6ead0') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - r, y + r * 0.4); ctx.quadraticCurveTo(x, y - r * 1.25, x + r, y + r * 0.4); ctx.quadraticCurveTo(x, y + r * 0.75, x - r, y + r * 0.4); ctx.fill(); ctx.strokeStyle = 'rgba(150,110,60,0.6)'; ctx.lineWidth = r * 0.14; ctx.beginPath(); ctx.moveTo(x - r * 0.8, y + r * 0.1); ctx.quadraticCurveTo(x, y - r * 0.85, x + r * 0.8, y + r * 0.1); ctx.stroke(); } // 一个饺子
 export const PROPS = {
   envelope: {
     name: '信封', size: 0.21, grip: { k: 1.5, rot: 0.3, follow: 0.35, under: true },
@@ -41,6 +42,32 @@ export const PROPS = {
       ctx.fillStyle = '#b4231d'; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2 + 0.004); ctx.quadraticCurveTo(0, -h / 2 + 0.075, w / 2, -h / 2 + 0.004); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f3c454'; ctx.beginPath(); ctx.arc(0, 0.012, 0.031, 0, TAU); ctx.fill();
       ctx.save(); ctx.scale(0.01, 0.01); ctx.font = '700 4.4px "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#b4231d'; ctx.fillText('福', 0, 1.3); ctx.restore(); },
   },
+  coin: { // 一枚硬币（画得比真的大一圈，远处也看得见）
+    name: '硬币', size: 0.09, grip: { k: 2.75, rot: 0, follow: 0, under: false }, ground: 0.012,
+    draw(ctx, st) { const r = 0.043; sh(ctx); ctx.fillStyle = '#e9c25a'; ctx.beginPath(); ctx.ellipse(0, 0, r, r * (st.flat ? 0.45 : 1), 0, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#a97a1e'; ctx.lineWidth = 0.006; ctx.stroke(); ctx.strokeStyle = 'rgba(255,246,200,0.9)'; ctx.lineWidth = 0.005; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.76, r * 0.76 * (st.flat ? 0.45 : 1), 0, 3.4, 5.2); ctx.stroke();
+      if (!st.flat) { ctx.save(); ctx.scale(0.01, 0.01); ctx.font = '700 5px "Noto Serif CJK SC","Songti SC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#8a5f12'; ctx.fillText('1', 0, 0.3); ctx.restore(); } },
+  },
+  button: { // 扣子
+    name: '扣子', size: 0.09, grip: { k: 2.75, rot: 0, follow: 0, under: false }, ground: 0.012,
+    draw(ctx) { sh(ctx); ctx.fillStyle = '#7fb2d6'; ctx.beginPath(); ctx.arc(0, 0, 0.04, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#2f5a7a'; ctx.lineWidth = 0.007; ctx.stroke(); ctx.fillStyle = '#e8e2cf'; for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.beginPath(); ctx.arc(x * 0.012, y * 0.012, 0.0065, 0, TAU); ctx.fill(); } },
+  },
+  tray: { // 盖帘：高粱秆编的圆帘子，上面码着生饺子。state.n = 几个
+    name: '盖帘', size: 0.44, big: 0.05, upright: true, twoHands: true, grip: { k: 1.4, rot: 0, follow: 0, dy: -0.01, under: false }, ground: 0.03,
+    draw(ctx, st) { sh(ctx); ctx.fillStyle = '#d9b777'; ctx.beginPath(); ctx.ellipse(0, 0, 0.23, 0.068, 0, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = 'rgba(120,82,34,0.6)'; ctx.lineWidth = 0.004; for (let i = -4; i <= 4; i++) { const y = i * 0.0135, x = 0.22 * Math.sqrt(Math.max(0, 1 - (y / 0.066) ** 2)); ctx.beginPath(); ctx.moveTo(-x, y); ctx.lineTo(x, y); ctx.stroke(); }
+      const n = Math.round(st.n ?? 0); for (let i = 0; i < n; i++) { const row = Math.floor(i / 7), x = -0.15 + (i % 7) * 0.05 + (row % 2) * 0.02, y = -0.034 + row * 0.026; dumpling(ctx, x, y, 0.028); } },
+  },
+  dove: { // 鸽子：state.flap 扇翅膀的相位（0 = 收着），state.dir 朝向
+    name: '鸽子', size: 0.24, upright: true, grip: { k: 1.4, rot: 0, follow: 0, dy: 0, under: false }, ground: 0.1,
+    draw(ctx, st) { const f = st.flap || 0, w = f ? Math.sin(f) : -0.2; ctx.save(); ctx.scale(st.dir || 1, 1); sh(ctx); ctx.fillStyle = '#e9edf4'; ctx.beginPath(); ctx.moveTo(-0.06, 0.02); ctx.lineTo(-0.17, 0.05); ctx.lineTo(-0.15, -0.005); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fbfcff'; ctx.beginPath(); ctx.ellipse(0, 0.015, 0.095, 0.06, -0.15, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(0.085, -0.055, 0.042, 0, TAU); ctx.fill(); sh(ctx, false); ctx.fillStyle = '#e8963c'; ctx.beginPath(); ctx.moveTo(0.122, -0.062); ctx.lineTo(0.158, -0.05); ctx.lineTo(0.122, -0.04); ctx.fill(); ctx.fillStyle = '#26202a'; ctx.beginPath(); ctx.arc(0.095, -0.064, 0.008, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#d5dce8'; ctx.beginPath(); if (f) { ctx.moveTo(0.04, 0); ctx.quadraticCurveTo(0.0, -0.17 * w - 0.02, -0.09, -0.2 * w); ctx.quadraticCurveTo(-0.07, -0.05 * w, -0.05, 0.02); } else ctx.ellipse(-0.02, 0.015, 0.07, 0.035, 0.1, 0, TAU); ctx.fill(); ctx.restore(); },
+  },
+  gong: { // 铜锣：state.ring 0..1 余震
+    name: '铜锣', size: 0.34, big: 0.1, upright: true, grip: { k: 1.0, rot: 0, follow: 0, dy: -0.16, under: false }, ground: 0.17,
+    draw(ctx, st) { const k = st.ring || 0, dx = k * 0.012 * Math.sin((st.ring || 0) * 90); ctx.strokeStyle = '#b8261f'; ctx.lineWidth = 0.012; ctx.beginPath(); ctx.moveTo(-0.09, -0.11); ctx.quadraticCurveTo(0, -0.24, 0.09, -0.11); ctx.stroke(); ctx.save(); ctx.translate(dx, 0); sh(ctx); ctx.fillStyle = '#c98f2e'; ctx.beginPath(); ctx.arc(0, 0.01, 0.155, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#7d5413'; ctx.lineWidth = 0.012; ctx.stroke(); ctx.fillStyle = '#e4b44d'; ctx.beginPath(); ctx.arc(0, 0.01, 0.115, 0, TAU); ctx.fill(); ctx.fillStyle = '#f4d47c'; ctx.beginPath(); ctx.arc(-0.01, 0, 0.045, 0, TAU); ctx.fill(); ctx.fillStyle = '#c8322b'; ctx.fillRect(0.088, -0.12, 0.02, 0.13); ctx.restore();
+      if (k > 0.05) { ctx.strokeStyle = `rgba(255,226,140,${0.75 * k})`; ctx.lineWidth = 0.01; for (let i = 0; i < 3; i++) { const r = 0.19 + i * 0.05 + (1 - k) * 0.12; for (const s of [0, Math.PI]) { ctx.beginPath(); ctx.arc(0, 0.01, r, s - 0.5, s + 0.5); ctx.stroke(); } } } },
+  },
+  mallet: { name: '锣槌', size: 0.2, grip: { k: 1.2, rot: 0.2, follow: 0.9, under: true }, ground: 0.03, draw(ctx) { ctx.strokeStyle = '#8a5a30'; ctx.lineWidth = 0.018; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -0.03); ctx.lineTo(0, 0.12); ctx.stroke(); ctx.fillStyle = '#c8322b'; ctx.beginPath(); ctx.ellipse(0, 0.14, 0.03, 0.036, 0, 0, TAU); ctx.fill(); } },
+  cuecard: { name: '手卡', size: 0.14, grip: { k: 1.4, rot: 0.1, follow: 0.3, under: true }, draw(ctx) { sh(ctx); ctx.fillStyle = '#c23a31'; ctx.fillRect(-0.055, -0.08, 0.11, 0.16); sh(ctx, false); ctx.fillStyle = '#f3c454'; ctx.beginPath(); ctx.arc(0, -0.01, 0.028, 0, TAU); ctx.fill(); } }, // 主持人 / 舞台监督手里的卡
   dumplings: { // 一盘饺子（冒热气）
     name: '饺子', size: 0.26, upright: true, grip: { k: 1.4, rot: 0, follow: 0, dy: -0.01, under: false }, ground: 0.035,
     draw(ctx, st) { sh(ctx); ctx.fillStyle = '#f7f4ec'; ctx.beginPath(); ctx.ellipse(0, 0.02, 0.15, 0.034, 0, 0, TAU); ctx.fill(); sh(ctx, false); ctx.strokeStyle = '#4b7fb0'; ctx.lineWidth = 0.007; ctx.beginPath(); ctx.ellipse(0, 0.02, 0.138, 0.028, 0, 0, TAU); ctx.stroke();

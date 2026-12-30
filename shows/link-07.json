@@ -1,0 +1,74 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（7/10）：小北想合影",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "小北想合影", "shot": "full:push", "do": [
+    {"who": "xiaobei", "act": "say", "text": "咱俩，合个影？", "to": "xiaohe", "stress": "合个影"},
+    {"who": "xiaohe", "act": "look", "at": "dove"},
+    {"who": "xiaohe", "act": "say", "text": "你那鸽子，抢镜。", "to": "xiaobei", "stress": "抢镜", "punch": 2, "react": "xiaobei"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "下一个，《全家福》！", "to": "audience", "stress": "全家"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

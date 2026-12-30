@@ -1,0 +1,399 @@
+{
+ "id": "link-02",
+ "title": "",
+ "dur": 14.828,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:27:23",
+ "events_hash": "48c98df2b87cf666",
+ "stems": {
+  "ambience": {
+   "lufs": -48.56,
+   "peak_db": -33.88,
+   "rms_db": -48.12,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -34.12,
+   "peak_db": -20.19,
+   "rms_db": -45.8,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -25.23,
+   "peak_db": -12.7,
+   "rms_db": -30.72,
+   "dc": 4e-06
+  },
+  "voice": {
+   "lufs": -15.3,
+   "peak_db": -2.87,
+   "rms_db": -20.82,
+   "dc": 7e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-02.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 7.83,
+    "t1": 14.83,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "那机器人，得多少钱？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "那机器人",
+      "t0": 0.9,
+      "slot": 1.0,
+      "natural": 1.055,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.0,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 1.06,
+      "heard": {
+       "sensevoice": "那机器人",
+       "paraformer": "那机器人"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "得多少钱",
+      "t0": 2.1,
+      "slot": 1.0,
+      "natural": 1.055,
+      "strategy": "solo",
+      "tts_speed": 1.05,
+      "stretch": 1.015,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 1.05,
+      "heard": {
+       "sensevoice": "的多少钱",
+       "paraformer": "的多少钱"
+      },
+      "cer": 0.25,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那机器人的多少钱",
+     "paraformer": "那机器人得多少钱"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "真人的，不卖。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "真人的",
+      "t0": 3.774,
+      "slot": 0.721,
+      "natural": 0.795,
+      "strategy": "line",
+      "tts_speed": 1.1,
+      "stretch": 0.992,
+      "final": 0.725,
+      "overrun": 0.004,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "真人的",
+       "paraformer": "真人的"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "不卖",
+      "t0": 4.691,
+      "slot": 0.481,
+      "natural": 0.53,
+      "strategy": "solo",
+      "tts_speed": 1.1,
+      "stretch": 0.988,
+      "final": 0.49,
+      "overrun": 0.009,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "不卖",
+       "paraformer": "布脉"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "真人的不卖",
+     "paraformer": "真人的布迈"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，《厚红包》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 5.725,
+      "slot": 0.722,
+      "natural": 0.735,
+      "strategy": "carrier",
+      "tts_speed": 1.0,
+      "stretch": 1.018,
+      "final": 0.72,
+      "overrun": -0.002,
+      "speedup_total": 1.02,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "嫁一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "厚红包",
+      "t0": 6.643,
+      "slot": 0.721,
+      "natural": 0.97,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.3,
+      "final": 0.755,
+      "overrun": 0.034,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "凑红包",
+       "paraformer": "透红包"
+      },
+      "cer": 0.333,
+      "pcer": 0.333,
+      "fit": "ok",
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个凑红包",
+     "paraformer": "嫁一个凑红包"
+    },
+    "line_cer": 0.167,
+    "line_pcer": 0.167
+   },
+   {
+    "who": "xiaobei",
+    "text": "我这兜，薄。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我这兜",
+      "t0": 9.078,
+      "slot": 0.75,
+      "natural": 0.67,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.725,
+      "overrun": -0.025,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "我这都",
+       "paraformer": "我这都"
+      },
+      "cer": 0.333,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "薄",
+      "t0": 10.028,
+      "slot": 0.36,
+      "natural": 0.395,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.097,
+      "final": 0.36,
+      "overrun": 0.0,
+      "speedup_total": 1.1,
+      "heard": {
+       "sensevoice": "宝",
+       "paraformer": "保卫"
+      },
+      "cer": 1.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我这都保",
+     "paraformer": "我这都保"
+    },
+    "line_cer": 0.5,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 36,
+  "cache_hits": 0,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -5.57,
+  "onsets": {
+   "checked": 8,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 2.5,
+   "within_tol": 8,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 4,
+   "phrases": 8,
+   "line_cer_mean": 0.167,
+   "line_pcer_mean": 0.042,
+   "lines_failed": [
+    "下一个，《厚红包》！"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "厚红包"
+   ],
+   "phrases_at_speed_limit": [
+    {
+     "text": "厚红包",
+     "slot": 0.721,
+     "natural": 0.97,
+     "speedup_total": 1.3,
+     "overrun": 0.034
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.264,
+    "2-3字": 0.264,
+    "1字": 0.395
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.27,
+   "slot_sec_per_syllable": 0.25
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -18.02,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.6,
+   "lra": 10.2,
+   "true_peak_dbfs": -2.7
+  },
+  "wav": {
+   "integrated_lufs": -16.5,
+   "true_peak_dbfs": -2.7,
+   "python_lufs": -16.52
+  },
+  "dialogue_lufs": -15.3,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -15.0,
+   "at": 5.5,
+   "curve_every_5s": [
+    -16.9,
+    -16.0,
+    -22.9
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-02.m4a",
+  "bytes": 302563,
+  "duration": 14.828,
+  "bit_rate": 163238,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-02",
+ "warnings": [],
+ "build_seconds": 78.5
+}

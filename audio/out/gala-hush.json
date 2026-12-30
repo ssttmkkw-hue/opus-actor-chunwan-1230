@@ -4,34 +4,34 @@
  "dur": 237.089,
  "set": "spring_home",
  "sample_rate": 48000,
- "generated_at": "2026-12-30 20:54:21",
- "events_hash": "fbf1eb2d036dc5cc",
+ "generated_at": "2026-12-30 23:19:19",
+ "events_hash": "5c04ed916d4aea0c",
  "stems": {
   "ambience": {
-   "lufs": -49.61,
+   "lufs": -49.59,
    "peak_db": -35.08,
-   "rms_db": -49.16,
+   "rms_db": -49.14,
    "dc": 0.0
   },
   "sfx": {
-   "lufs": -33.37,
-   "peak_db": -14.26,
-   "rms_db": -38.97,
+   "lufs": -32.9,
+   "peak_db": -13.63,
+   "rms_db": -38.77,
    "dc": 6.3e-05
   },
   "cues": {
    "silent": true
   },
   "music": {
-   "lufs": -25.16,
+   "lufs": -24.97,
    "peak_db": -12.73,
-   "rms_db": -34.9,
+   "rms_db": -34.41,
    "dc": 0.0
   },
   "voice": {
    "lufs": -15.65,
-   "peak_db": -2.03,
-   "rms_db": -24.37,
+   "peak_db": -1.99,
+   "rms_db": -24.43,
    "dc": 0.0
   }
  },
@@ -138,6 +138,17 @@
     "tonic": 67
    },
    {
+    "id": "auto-midnight-light",
+    "t0": 202.51,
+    "t1": 216.19,
+    "key": "G",
+    "mode": "major",
+    "tempo": 104.0,
+    "bars": 2,
+    "notes": 14,
+    "tonic": 67
+   },
+   {
     "id": "auto-coda",
     "t0": 230.09,
     "t1": 237.09,
@@ -149,7 +160,7 @@
     "tonic": 67
    }
   ],
-  "notes": 135,
+  "notes": 149,
   "level_target_lufs": -22.0,
   "reverb": {
    "rt60": 2.4
@@ -173,6 +184,7 @@
    "cloth": 2,
    "sigh": 2,
    "firework": 1,
+   "shh": 3,
    "applause": 1,
    "click": 1
   },
@@ -1133,7 +1145,7 @@
       "cer": 0.0,
       "pcer": 0.0,
       "fit": "ok",
-      "onset_err": 0.0175
+      "onset_err": 0.005
      }
     ],
     "line_heard": {
@@ -1250,109 +1262,6 @@
     },
     "line_cer": 0.0,
     "line_pcer": 0.0
-   },
-   {
-    "who": "amei",
-    "text": "嘘——！",
-    "tone": "normal",
-    "voice": "kokoro-v1_1/zf_003",
-    "phrases": [
-     {
-      "text": "嘘",
-      "t0": 202.992,
-      "slot": 0.624,
-      "natural": 0.38,
-      "strategy": "solo",
-      "tts_speed": 0.95,
-      "stretch": 1.029,
-      "final": 0.415,
-      "overrun": -0.209,
-      "speedup_total": 0.92,
-      "heard": {
-       "sensevoice": "不讯",
-       "paraformer": "不去"
-      },
-      "cer": 2.0,
-      "pcer": 2.0,
-      "fit": "ok",
-      "onset_err": 0.0025
-     }
-    ],
-    "line_heard": {
-     "sensevoice": "不讯",
-     "paraformer": "不去"
-    },
-    "line_cer": 2.0,
-    "line_pcer": 2.0
-   },
-   {
-    "who": "daliu",
-    "text": "嘘——！",
-    "tone": "normal",
-    "voice": "kokoro-v1_1/zm_014",
-    "phrases": [
-     {
-      "text": "嘘",
-      "t0": 202.992,
-      "slot": 0.65,
-      "natural": 0.34,
-      "strategy": "solo",
-      "tts_speed": 1.0,
-      "stretch": 0.92,
-      "final": 0.37,
-      "overrun": -0.28,
-      "speedup_total": 0.92,
-      "heard": {
-       "sensevoice": "玉",
-       "paraformer": "继续"
-      },
-      "cer": 1.0,
-      "pcer": 1.0,
-      "fit": "ok",
-      "onset_err": 0.0025
-     }
-    ],
-    "line_heard": {
-     "sensevoice": "玉",
-     "paraformer": "继续"
-    },
-    "line_cer": 1.0,
-    "line_pcer": 1.0
-   },
-   {
-    "who": "nainai",
-    "text": "嘘——！",
-    "tone": "normal",
-    "voice": "kokoro-v1_1/zf_051",
-    "phrases": [
-     {
-      "text": "嘘",
-      "t0": 203.292,
-      "slot": 0.699,
-      "natural": 0.52,
-      "strategy": "solo",
-      "tts_speed": 0.95,
-      "stretch": 0.982,
-      "final": 0.56,
-      "overrun": -0.139,
-      "speedup_total": 0.92,
-      "heard": {
-       "sensevoice": "我旭",
-       "paraformer": "王旭"
-      },
-      "cer": 2.0,
-      "pcer": 1.0,
-      "fit": "ok",
-      "onset_err": null,
-      "onset_note": "与另一句台词重叠，无法单独测量"
-     }
-    ],
-    "line_heard": {
-     "sensevoice": "我旭",
-     "paraformer": "王旭"
-    },
-    "line_cer": 2.0,
-    "line_pcer": 1.0
    },
    {
     "who": "daliu",
@@ -1716,33 +1625,30 @@
    }
   ],
   "tts_calls": 0,
-  "cache_hits": 205,
+  "cache_hits": 193,
   "asr_models": [
    "sensevoice",
    "paraformer"
   ],
   "rubberband": true,
-  "bus_limiter_db": -7.72,
+  "bus_limiter_db": -8.0,
   "onsets": {
-   "checked": 53,
-   "overlapped_not_measured": 1,
+   "checked": 51,
+   "overlapped_not_measured": 0,
    "missing": 0,
    "max_abs_ms": 50.0,
-   "within_tol": 53,
+   "within_tol": 51,
    "tol_ms": 60.0
   },
   "summary": {
-   "lines": 29,
-   "phrases": 54,
-   "line_cer_mean": 0.255,
-   "line_pcer_mean": 0.186,
+   "lines": 26,
+   "phrases": 51,
+   "line_cer_mean": 0.092,
+   "line_pcer_mean": 0.054,
    "lines_failed": [
     "过年啦——！",
     "锅……糊了……",
     "妈？您没睡啊？",
-    "嘘——！",
-    "嘘——！",
-    "嘘——！",
     "妈，没人睡了。能出声了。",
     "那这碗，谁洗？",
     "你们听，台下，有人出声。"
@@ -1753,9 +1659,6 @@
     "锅",
     "妈",
     "妈",
-    "嘘",
-    "嘘",
-    "嘘",
     "妈",
     "台下"
    ],
@@ -1806,7 +1709,7 @@
    "natural_sec_per_syllable_by_length": {
     "4字以上": 0.285,
     "2-3字": 0.318,
-    "1字": 0.419
+    "1字": 0.422
    },
    "phrases_not_fitting": [
     {
@@ -1819,38 +1722,38 @@
      "comfortable_slot": 0.859
     }
    ],
-   "natural_sec_per_syllable": 0.304,
-   "slot_sec_per_syllable": 0.287
+   "natural_sec_per_syllable": 0.302,
+   "slot_sec_per_syllable": 0.28
   }
  },
  "loudness": {
-  "premaster_lufs": -19.75,
+  "premaster_lufs": -19.77,
   "target_lufs": -16.0,
   "master_gain_db": 1.5,
-  "limiter_max_reduction_db": -0.14,
+  "limiter_max_reduction_db": -0.17,
   "m4a": {
    "integrated_lufs": -18.3,
-   "lra": 19.5,
-   "true_peak_dbfs": -2.0
+   "lra": 19.4,
+   "true_peak_dbfs": -2.1
   },
   "wav": {
    "integrated_lufs": -18.3,
    "true_peak_dbfs": -2.0,
-   "python_lufs": -18.25
+   "python_lufs": -18.27
   },
   "dialogue_lufs": -15.65,
   "clipped_samples": 0,
   "dc_offset": 0.0,
   "dead_silence_gaps": [],
   "short_term": {
-   "max": -13.9,
+   "max": -13.8,
    "at": 195.5,
    "curve_every_5s": [
     -31.7,
-    -16.5,
-    -23.3,
+    -16.3,
+    -23.1,
     -24.5,
-    -19.7,
+    -19.5,
     -38.6,
     -22.9,
     -34.5,
@@ -1858,12 +1761,12 @@
     -33.6,
     -24.0,
     -40.6,
-    -23.1,
+    -22.8,
     -27.8,
     -33.1,
     -33.8,
     -36.3,
-    -18.1,
+    -17.9,
     -24.7,
     -32.1,
     -36.1,
@@ -1873,39 +1776,39 @@
     -34.4,
     -43.7,
     -37.0,
-    -29.2,
-    -17.3,
-    -24.0,
-    -21.8,
-    -24.0,
+    -29.0,
+    -17.2,
+    -23.7,
+    -21.6,
+    -23.9,
     -34.8,
-    -22.9,
-    -18.5,
-    -16.9,
-    -18.1,
+    -22.6,
+    -18.3,
+    -16.7,
+    -17.9,
     -49.3,
-    -18.8,
-    -14.4,
-    -34.4,
-    -18.4,
-    -16.4,
+    -18.6,
+    -14.2,
+    -31.3,
+    -17.9,
+    -16.3,
     -35.3,
-    -19.1,
-    -15.5,
+    -18.8,
+    -15.4,
     -17.6
    ]
   }
  },
  "file": {
   "path": "audio/out/gala-hush.m4a",
-  "bytes": 4871704,
+  "bytes": 4870998,
   "duration": 237.089,
-  "bit_rate": 164383,
+  "bit_rate": 164360,
   "codec": "aac",
   "sample_rate": 48000,
   "channels": 2
  },
  "spectrograms": "$AUDIO_CACHE/work/gala-hush",
  "warnings": [],
- "build_seconds": 227.1
+ "build_seconds": 416.1
 }

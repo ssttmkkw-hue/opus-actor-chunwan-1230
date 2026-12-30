@@ -1,0 +1,46 @@
+{
+ "title": "社区春晚",
+ "note": "整台晚会的顺序：每个节目前面一段报幕（link-*），由播放器连着放（?gala=1）。主持人小北一路揣着只鸽子，最后一个节目里提到的“变魔术的”就是他",
+ "order": [
+  {
+   "link": "link-01",
+   "show": "gala-robot"
+  },
+  {
+   "link": "link-02",
+   "show": "gala-redpack"
+  },
+  {
+   "link": "link-03",
+   "show": "gala-station"
+  },
+  {
+   "link": "link-04",
+   "show": "gala-earpiece"
+  },
+  {
+   "link": "link-05",
+   "show": "gala-press"
+  },
+  {
+   "link": "link-06",
+   "show": "gala-hush"
+  },
+  {
+   "link": "link-07",
+   "show": "gala-photo"
+  },
+  {
+   "link": "link-08",
+   "show": "gala-fish"
+  },
+  {
+   "link": "link-09",
+   "show": "gala-coin"
+  },
+  {
+   "link": "link-10",
+   "show": "gala-ten"
+  }
+ ]
+}

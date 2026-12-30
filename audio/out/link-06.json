@@ -1,0 +1,296 @@
+{
+ "id": "link-06",
+ "title": "",
+ "dur": 12.762,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:30:57",
+ "events_hash": "42aab7e5433db162",
+ "stems": {
+  "ambience": {
+   "lufs": -48.21,
+   "peak_db": -33.66,
+   "rms_db": -47.76,
+   "dc": 1e-06
+  },
+  "sfx": {
+   "lufs": -31.12,
+   "peak_db": -18.15,
+   "rms_db": -41.89,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -23.06,
+   "peak_db": -10.14,
+   "rms_db": -28.56,
+   "dc": 5e-06
+  },
+  "voice": {
+   "lufs": -15.25,
+   "peak_db": -1.07,
+   "rms_db": -22.46,
+   "dc": 2e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-06.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 5.76,
+    "t1": 12.76,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "shh": 1,
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   },
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaohe",
+    "text": "下一个，没几句台词。",
+    "tone": "soft",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 0.9,
+      "slot": 0.784,
+      "natural": 0.685,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 0.947,
+      "final": 0.755,
+      "overrun": -0.029,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "下一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "没几句台词",
+      "t0": 1.888,
+      "slot": 1.307,
+      "natural": 1.275,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.002,
+      "final": 1.355,
+      "overrun": 0.048,
+      "speedup_total": 0.94,
+      "heard": {
+       "sensevoice": "没几句台词",
+       "paraformer": "没几句台词"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个没几句台词",
+     "paraformer": "下一个没几句台词"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "那我能上啊！",
+    "tone": "shout",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "那我能上啊",
+      "t0": 3.793,
+      "slot": 1.25,
+      "natural": 1.18,
+      "strategy": "solo",
+      "tts_speed": 0.95,
+      "stretch": 0.996,
+      "final": 1.225,
+      "overrun": -0.025,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "那我能想啊",
+       "paraformer": "那我能上来"
+      },
+      "cer": 0.2,
+      "pcer": 0.2,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "那我能想啊",
+     "paraformer": "那我能想来"
+    },
+    "line_cer": 0.2,
+    "line_pcer": 0.2
+   },
+   {
+    "who": "xiaohe",
+    "text": "《别出声》。",
+    "tone": "whisper",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "别出声",
+      "t0": 8.79,
+      "slot": 0.801,
+      "natural": 0.88,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 1.034,
+      "final": 0.845,
+      "overrun": 0.044,
+      "speedup_total": 1.03,
+      "heard": {
+       "sensevoice": "别出声",
+       "paraformer": "别出生"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "别出声",
+     "paraformer": "别出生"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 10,
+  "cache_hits": 2,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -5.98,
+  "onsets": {
+   "checked": 4,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 5.0,
+   "within_tol": 4,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 3,
+   "phrases": 4,
+   "line_cer_mean": 0.067,
+   "line_pcer_mean": 0.067,
+   "lines_failed": [
+    "那我能上啊！"
+   ],
+   "lines_unverified": [],
+   "phrases_failed": [
+    "那我能上啊"
+   ],
+   "phrases_at_speed_limit": [],
+   "natural_sec_per_syllable_by_length": {
+    "2-3字": 0.261,
+    "4字以上": 0.245
+   },
+   "phrases_not_fitting": [],
+   "natural_sec_per_syllable": 0.251,
+   "slot_sec_per_syllable": 0.259
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -18.07,
+  "target_lufs": -16.0,
+  "master_gain_db": 1.5,
+  "limiter_max_reduction_db": -0.98,
+  "m4a": {
+   "integrated_lufs": -16.8,
+   "lra": 8.3,
+   "true_peak_dbfs": -1.9
+  },
+  "wav": {
+   "integrated_lufs": -16.7,
+   "true_peak_dbfs": -1.9,
+   "python_lufs": -16.73
+  },
+  "dialogue_lufs": -15.25,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -14.9,
+   "at": 3.5,
+   "curve_every_5s": [
+    -17.9,
+    -20.7
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-06.m4a",
+  "bytes": 260301,
+  "duration": 12.762,
+  "bit_rate": 163172,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-06",
+ "warnings": [],
+ "build_seconds": 27.5
+}

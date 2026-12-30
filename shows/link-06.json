@@ -1,0 +1,75 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（6/10）：下一个节目台词少，小北嗓门大",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "下一个节目台词少，小北嗓门大", "shot": "full:push", "do": [
+    {"who": "xiaohe", "act": "say", "text": "下一个，没几句台词。", "to": "xiaobei", "tone": "soft", "stress": "没几句"},
+    {"who": "xiaobei", "act": "say", "text": "那我能上啊！", "to": "xiaohe", "tone": "shout", "stress": "能上"},
+    {"who": "xiaohe", "act": "gesture", "name": "startle"},
+    {"who": "xiaohe", "act": "say", "text": "嘘——！", "to": "xiaobei", "punch": 2, "react": "xiaobei"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "《别出声》。", "to": "audience", "tone": "whisper", "stress": "别"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

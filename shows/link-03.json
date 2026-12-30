@@ -1,0 +1,74 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（3/10）：鸽子有点闷",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": [
+    -0.62,
+    0.45
+   ],
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "left_front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "holder": "xiaobei",
+   "hand": "L",
+   "pose": {
+    "loc": [
+     0.23,
+     -0.17,
+     -0.1
+    ],
+    "pole": [
+     -0.3,
+     -0.5,
+     0.8
+    ]
+   }
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "鸽子有点闷", "shot": "full:push", "do": [
+    {"who": "xiaobei", "act": "gesture", "name": "peek", "at": "dove"},
+    {"who": "xiaobei", "act": "say", "text": "我这鸽子，有点闷了。", "to": "xiaohe", "stress": "闷"},
+    {"who": "xiaohe", "act": "say", "text": "春运呢，谁不闷。", "to": "xiaobei", "stress": "谁不闷", "punch": 2, "react": "xiaobei"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "下一个，《接站》！", "to": "audience", "stress": "接站"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

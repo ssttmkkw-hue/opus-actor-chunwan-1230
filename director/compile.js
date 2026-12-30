@@ -11,6 +11,7 @@ import { personaOf } from './persona.js';
 import { tempoAt, replyGap, interplay, midThought, clearLine, formation } from './acting3.js';
 import { replyGap4, threads, earListen } from './acting4.js';
 import { sleepPass } from './acting5.js';
+import { workPass, hitPass, groovePass, gridStart } from './acting6.js';
 import { speechGestures, gazeAversion, microLeaks, punchReactions, habits } from './acting.js';
 
 const sgn = (x) => (x < 0 ? -1 : 1);
@@ -64,7 +65,7 @@ export function checkScript(S, env) {
       if (n.act === 'say' && !(n.text || n.line)) E.push(`${at} say 缺少 text`);
       for (const k of ['prop']) if (n[k] != null && !pids.has(n[k])) E.push(`${at} 引用了不存在的道具 "${n[k]}"`);
       if (['give', 'offer'].includes(n.act) && !ids.has(n.to)) E.push(`${at} ${n.act} 需要 to 指向一个演员`);
-      if (['hide', 'pocket', 'take_out', 'show', 'offer', 'give', 'take', 'pick_up', 'put_down', 'inspect', 'open', 'close', 'drop', 'hold_over', 'bring', 'fumble'].includes(n.act) && n.prop == null) E.push(`${at} ${n.act} 缺少 prop`);
+      if (['hide', 'pocket', 'take_out', 'show', 'offer', 'give', 'take', 'pick_up', 'put_down', 'inspect', 'open', 'close', 'drop', 'hold_over', 'bring', 'fumble', 'tuck', 'bite'].includes(n.act) && n.prop == null) E.push(`${at} ${n.act} 缺少 prop`);
     }));
   });
   return { errors: E, warnings: Wn };
@@ -77,7 +78,7 @@ export function compile(S, env) {
   if (log.errors.length) return { ok: false, log };
   const set = env.sets[S.set]; const S0 = S; S = expandGroups(S);
   const C = {
-    acting: S.acting ?? 1, shakes: [], spin: new Track(((S.spin ?? 0) * Math.PI) / 180), spins: [], bowls: [], steals: [], chews: [], tempo: 1, masks: [], punches: [], stills: [], sleeps: [], bubbles: [], mimes: [], guesses: [], peeps: [], fumbles: [], contacts: [], strains: [], photos: [], G: GESTURE_FNS, asides: [], actingStats: {},
+    acting: S.acting ?? 1, shakes: [], spin: new Track(((S.spin ?? 0) * Math.PI) / 180), spins: [], bowls: [], steals: [], chews: [], tempo: 1, masks: [], punches: [], stills: [], sleeps: [], bubbles: [], mimes: [], guesses: [], peeps: [], fumbles: [], contacts: [], strains: [], photos: [], works: [], made: [], tucks: [], bites: [], hits: [], grooves: [], gongs: [], G: GESTURE_FNS, asides: [], actingStats: {},
     script: S, set, actors: {}, st: {}, props: {}, propLoc: {}, says: [], subs: [], cues: {}, audio: [], cuts: [], handovers: [], looks: {}, acts: {}, emoLog: {}, timeline: [],
     cold: !!set.cold, log,
     warn: (m) => { log.warnings.push(m); }, note: (m) => { log.notes.push(m); },
@@ -220,7 +221,7 @@ export function compile(S, env) {
   };
   S.beats.forEach((b, bi) => {
     cursor += b.gap ?? 0; const t0 = cursor; let prev = null; let last = t0; const bInfo = { id: b.id || `b${bi}`, note: b.note || '', t0, shot: b.shot, tempo: b.tempo, acts: [] };
-    const nDo = b.do.length; let iDo = -1;
+    const nDo = b.do.length; let iDo = -1; C.grid = C.acting >= 6 && b.bpm ? { t0, b: 60 / b.bpm } : null; if (C.grid) C.grooves.push({ ...C.grid, t1: Infinity, who: b.groove });
     for (const raw of b.do) { iDo++; if (C.acting >= 3) C.tempo = tempoAt(b, iDo, nDo);
       // 无 who 的条目：舞台提示 / 切镜 / 停顿
       if (isStageItem(raw)) {
@@ -254,6 +255,7 @@ export function compile(S, env) {
       if (x.cut && prev && x.delay == null) base = prev.end - 0.12 - 0.22; // 抢话：压着对方最后一个字开口
       let start = Math.max(0.05, base + (x.delay || 0));
       if (C.acting >= 3 && x.act === 'say' && x.to && b.block !== false) clearLine(C, x, start, doWalk);
+      if (C.grid && (x.verse || x.act === 'gong' || x.on === 'beat')) start = gridStart(C.grid, start, x.on === 'beat' || x.act === 'gong' ? 1 : x.on === 'two' ? 2 : 4); // 合拍：台词从小节头开口，锣落在拍点上
       const r = runAction(x, start, bi); if (!r) continue;
       const block = x.block ?? clip.block;
       if (block) cursor = Math.max(cursor, r.end); else cursor = Math.max(cursor, r.start + 0.1);
@@ -269,11 +271,12 @@ export function compile(S, env) {
           cursor = Math.max(cursor, end + hold); last = Math.max(last, end + hold); } }
     }
     cursor = Math.max(cursor, Math.min(last, cursor + 1.5)) + (b.hold ?? 0.35);
-    bInfo.t1 = cursor; beats.push(bInfo);
+    bInfo.t1 = cursor; beats.push(bInfo); if (C.grid) C.grooves[C.grooves.length - 1].t1 = cursor;
   });
   const dur = cursor + (S.tail ?? 1.2);
 
   // —— 没写出来的表演：听、看、停顿里的呼吸 ——
+  if (C.acting >= 6) { hitPass(C); groovePass(C); workPass(C, dur); }
   if (C.acting >= 5) sleepPass(C, dur);
   if (C.acting >= 4) { threads(C, beats, dur); earListen(C); }
   listenPass(C, dur);
@@ -288,7 +291,7 @@ export function compile(S, env) {
   if (C.cold) for (const id in C.actors) { const a = C.actors[id]; for (let n = 0; n * 3.7 < dur + 4; n++) a.puff((n + a.seed % 1 + 0.55) * 3.7 - 2, 0.45); }
   for (const id in C.actors) { const a = C.actors[id]; a.tools.sort((p, q) => p.t - q.t); a.morsels.sort((p, q) => p.t - q.t); a.freeze(); }
   C.timeline.sort((p, q) => p.t0 - q.t0);
-  return { ok: true, title: S.title || '', logline: S.logline || '', script: S0, set, dur, actors: C.actors, order: S.cast.map((c) => c.id), props: C.props, cam: cam.track, shots: cam.shots, subs: C.subs, cues: C.cues, audio: C.audio, says: C.says, beats, light, cold: C.cold, timeline: C.timeline, spin: C.spin, bowls: C.bowls, sleeps: C.sleeps, bubbles: C.bubbles, photos: C.photos, seatOf: Object.fromEntries(S.cast.map((c) => [c.id, C.set.seatNames && C.set.seatNames.includes(C.st[c.id].seat) ? C.st[c.id].seat : null])), acting: { level: C.acting, ...C.actingStats }, handovers: C.handovers, log, names: Object.fromEntries(S.cast.map((c) => [c.id, C.st[c.id].name])), C };
+  return { ok: true, title: S.title || '', logline: S.logline || '', script: S0, set, dur, actors: C.actors, order: S.cast.map((c) => c.id), props: C.props, cam: cam.track, shots: cam.shots, subs: C.subs, cues: C.cues, audio: C.audio, says: C.says, beats, light, cold: C.cold, timeline: C.timeline, spin: C.spin, bowls: C.bowls, sleeps: C.sleeps, bubbles: C.bubbles, photos: C.photos, works: C.works, made: C.made, sharp: C.sharp, seatOf: Object.fromEntries(S.cast.map((c) => [c.id, C.set.seatNames && C.set.seatNames.includes(C.st[c.id].seat) ? C.st[c.id].seat : null])), acting: { level: C.acting, ...C.actingStats }, handovers: C.handovers, log, names: Object.fromEntries(S.cast.map((c) => [c.id, C.st[c.id].name])), C };
 }
 
 // 听的人：看向说话的人（除非在躲避目光或脚本另有安排），在句读处给出很小的反应

@@ -6,4 +6,6 @@ import springHome from './spring_home.js';
 import springPlatform from './spring_platform.js';
 import springTable from './spring_table.js';
 import photoStudio from './photo_studio.js';
-export const SETS = { [platform.id]: platform, [busStop.id]: busStop, [livingRoom.id]: livingRoom, [study.id]: study, [springHome.id]: springHome, [springPlatform.id]: springPlatform, [springTable.id]: springTable, [photoStudio.id]: photoStudio };
+import springDough from './spring_dough.js';
+import galaStage from './gala_stage.js';
+export const SETS = { [platform.id]: platform, [busStop.id]: busStop, [livingRoom.id]: livingRoom, [study.id]: study, [springHome.id]: springHome, [springPlatform.id]: springPlatform, [springTable.id]: springTable, [photoStudio.id]: photoStudio, [springDough.id]: springDough, [galaStage.id]: galaStage };

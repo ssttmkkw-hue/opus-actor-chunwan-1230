@@ -34,7 +34,7 @@ export function showEvents(S, id) {
     id, title: r.title, dur: +r.dur.toFixed(3), set: r.set.id, cold: !!r.cold,
     beats: r.beats.map((b) => ({ id: b.id, t0: +b.t0.toFixed(2), t1: +b.t1.toFixed(2), note: b.note || '', mood: b.mood || null })),
     shots: r.shots.map((s) => ({ t0: +s.t0.toFixed(2), t1: +s.t1.toFixed(2), type: s.type, on: s.on })),
-    says: r.says.map((s) => ({ who: s.who, name: r.names[s.who], voice: (CAST[S.cast.find((c) => c.id === s.who)?.look || s.who] || {}).voice || null, t0: +s.t0.toFixed(3), t1: +s.t1.toFixed(3), text: s.text, tone: s.tone || null, x: x(s.t0, s.who), phrases: s.plan.phrases.map((p) => ({ t0: +(s.t0 + p.t0).toFixed(3), t1: +(s.t0 + p.t1).toFixed(3), text: p.text, end: p.end })), ...delivery(r, s) })),
+    says: r.says.filter((s) => !s.vox).map((s) => ({ who: s.who, name: r.names[s.who], voice: (CAST[S.cast.find((c) => c.id === s.who)?.look || s.who] || {}).voice || null, t0: +s.t0.toFixed(3), t1: +s.t1.toFixed(3), text: s.text, tone: s.tone || null, x: x(s.t0, s.who), phrases: s.plan.phrases.map((p) => ({ t0: +(s.t0 + p.t0).toFixed(3), t1: +(s.t0 + p.t1).toFixed(3), text: p.text, end: p.end })), ...delivery(r, s) })),
     sfx: audio.filter((a) => a.type === 'sfx').map((a) => ({ ...a, t: +a.t.toFixed(3), x: a.who ? x(a.t, a.who) : (a.x ?? 0) })),
     cues: Object.fromEntries(Object.entries(r.cues).map(([k, v]) => [k, +v.toFixed(3)])),
     music: audio.filter((a) => a.type === 'music').map((a) => ({ t: +a.t.toFixed(3), mood: a.mood, ...a })),

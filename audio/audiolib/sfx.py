@@ -13,7 +13,7 @@ GAINS = {
     'laugh': -20, 'clap': -15, 'sip': -24, 'thud': -13, 'tap': -20, 'lift': -19, 'whoosh': -21,
     'creak': -22, 'stomp': -13, 'click': -24, 'door': -17, 'thunder': -11, 'sneeze': -16,
     'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20, 'cough': -20,
-    'snore': -24, 'shutter': -16, 'pop': -17, 'clang': -12,
+    'snore': -24, 'shh': -21, 'coin': -21, 'crunch': -18, 'roll': -33, 'gong': -15, 'flap': -26, 'shutter': -16, 'pop': -17, 'clang': -12,
     'spin': -23, 'clink': -21, 'chop': -27, 'static': -22,
 }
 
@@ -569,9 +569,72 @@ def snore(rng, ev, voice=None):
     return dsp.fade(_norm(_norm(a) + 0.28 * _norm(b)), 0.03, 0.1)
 
 
-SIMPLE = {'shutter': shutter, 'pop': pop, 'clang': clang, 'spin': spin, 'clink': clink, 'chop': chop, 'static': static, 'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
+def shh(rng, ev, voice=None):
+    """嘘——：真的气声，不是念“嘘”这个字。"""
+    s = _vt(voice)
+    d = float(ev.get('dur') or 0.9)
+    n = _n(d)
+    x = dsp.bp(dsp.noise(n, rng), 2400 * s, 7200 * s, 1) + 0.35 * dsp.bp(dsp.noise(n, rng), 1500 * s, 2600 * s, 1)
+    e = np.interp(np.linspace(0, 1, n), [0, 0.08, 0.7, 1], [0, 1, 0.8, 0])
+    return dsp.fade(_norm(x * e), 0.02, 0.12)
+
+
+def coin(rng, ev):
+    """硬币落在碗里 / 案板上：几个不成谐波的高频，叮一声。"""
+    n = _n(0.7)
+    tt = _t(n)
+    x = np.zeros(n)
+    for i, t0 in enumerate([0.0, 0.09, 0.15]):
+        m = tt >= t0
+        u = tt[m] - t0
+        for f, a in ((3150, 1.0), (4870, 0.7), (6900, 0.45), (8240, 0.3)):
+            x[m] += a * 0.6 ** i * np.sin(2 * math.pi * f * rng.uniform(0.995, 1.005) * u) * np.exp(-u / 0.12)
+    return dsp.fade(_norm(x), 0.0005, 0.15)
+
+
+def crunch(rng, ev):
+    """咬到硬东西：咯噔一下。"""
+    n = _n(0.16)
+    tt = _t(n)
+    x = dsp.bp(dsp.noise(n, rng), 1200, 5200, 1) * np.exp(-tt / 0.012) + 0.8 * np.sin(2 * math.pi * 2100 * tt) * np.exp(-tt / 0.02) + 0.6 * np.sin(2 * math.pi * 240 * tt) * np.exp(-tt / 0.03)
+    return dsp.fade(_norm(x), 0.0005, 0.03)
+
+
+def roll(rng, ev):
+    """擀面杖在案板上滚一下。"""
+    n = _n(0.34)
+    tt = _t(n)
+    x = dsp.bp(dsp.noise(n, rng, 'pink'), 120, 700, 1) * np.sin(math.pi * tt / 0.34) * (0.7 + 0.3 * np.sin(2 * math.pi * 23 * tt))
+    return dsp.fade(_norm(x), 0.03, 0.06)
+
+
+def gong(rng, ev):
+    """小铜锣：一敲下去音高先往上翘（京锣的味道），然后长长地嗡。"""
+    d = float(ev.get('dur') or 2.2)
+    n = _n(d)
+    tt = _t(n)
+    damp = 0.09 if d < 0.6 else d * 0.33
+    x = np.zeros(n)
+    bend = 1 + 0.07 * (1 - np.exp(-tt / 0.12))
+    for r, a in ((1.0, 1.0), (1.52, 0.7), (2.03, 0.6), (2.74, 0.5), (3.41, 0.4), (4.18, 0.3), (5.6, 0.2)):
+        f = 520 * r * rng.uniform(0.99, 1.01)
+        x += a * np.sin(2 * math.pi * np.cumsum(f * bend) / SR + rng.uniform(0, 6)) * np.exp(-tt / (damp / r ** 0.5))
+    x += 0.9 * dsp.bp(dsp.noise(n, rng), 900, 6000, 1) * np.exp(-tt / 0.05)
+    return dsp.fade(_norm(x), 0.001, min(0.3, d * 0.3))
+
+
+def flap(rng, ev):
+    """鸽子扑棱翅膀。"""
+    d = float(ev.get('dur') or 2.0)
+    n = _n(d)
+    tt = _t(n)
+    p = np.clip(np.sin(2 * math.pi * 8.3 * tt), 0, 1) ** 3
+    return dsp.fade(_norm(dsp.bp(dsp.noise(n, rng, 'pink'), 300, 2600, 1) * p * np.interp(tt, [0, 0.1, d], [0.4, 1, 0.3])), 0.01, 0.2)
+
+
+SIMPLE = {'coin': coin, 'crunch': crunch, 'roll': roll, 'gong': gong, 'flap': flap, 'shutter': shutter, 'pop': pop, 'clang': clang, 'spin': spin, 'clink': clink, 'chop': chop, 'static': static, 'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
           'whoosh': whoosh, 'creak': creak}
-VOCAL = {'snore': snore, 'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
+VOCAL = {'shh': shh, 'snore': snore, 'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
 
 
 def build(ev, profile, chars, ctx, warn):

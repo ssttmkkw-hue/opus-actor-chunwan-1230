@@ -1,0 +1,406 @@
+{
+ "id": "link-05",
+ "title": "",
+ "dur": 16.726,
+ "set": "gala_stage",
+ "sample_rate": 48000,
+ "generated_at": "2026-12-30 23:30:11",
+ "events_hash": "1e7605e2de9a47bc",
+ "stems": {
+  "ambience": {
+   "lufs": -49.29,
+   "peak_db": -33.95,
+   "rms_db": -48.86,
+   "dc": 0.0
+  },
+  "sfx": {
+   "lufs": -32.0,
+   "peak_db": -19.19,
+   "rms_db": -44.18,
+   "dc": 0.0
+  },
+  "cues": {
+   "silent": true
+  },
+  "music": {
+   "lufs": -27.38,
+   "peak_db": -14.13,
+   "rms_db": -33.33,
+   "dc": 1e-06
+  },
+  "voice": {
+   "lufs": -15.76,
+   "peak_db": -3.34,
+   "rms_db": -20.53,
+   "dc": 5e-06
+  }
+ },
+ "score": "auto（没有 audio/scores/link-05.json，按节拍说明自动编配）",
+ "music": {
+  "sections": [
+   {
+    "id": "auto-coda",
+    "t0": 9.73,
+    "t1": 16.73,
+    "key": "G",
+    "mode": "major",
+    "tempo": 108.0,
+    "bars": 1,
+    "notes": 9,
+    "tonic": 67
+   }
+  ],
+  "notes": 9,
+  "level_target_lufs": -22.0,
+  "reverb": {
+   "rt60": 2.4
+  }
+ },
+ "ambience": [
+  {
+   "type": "room",
+   "gain_db": -48
+  }
+ ],
+ "sfx": {
+  "sfx": {
+   "audience": 1
+  },
+  "skipped": {},
+  "steps": 0,
+  "surface": "wood",
+  "from_cues": []
+ },
+ "cues": [],
+ "voice": {
+  "enabled": true,
+  "characters": {
+   "xiaobei": {
+    "engine": "kokoro-v1_1",
+    "voice": "zm_009",
+    "pitch": 0.5,
+    "gender": "male",
+    "age": "young"
+   },
+   "xiaohe": {
+    "engine": "kokoro-v1_1",
+    "voice": "zf_006",
+    "pitch": 0.6,
+    "gender": "female",
+    "age": "young"
+   }
+  },
+  "lines": [
+   {
+    "who": "xiaobei",
+    "text": "我妈来电话，问了仨事。",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "我妈来电话",
+      "t0": 0.9,
+      "slot": 1.25,
+      "natural": 1.2,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.024,
+      "final": 1.25,
+      "overrun": 0.0,
+      "speedup_total": 0.96,
+      "heard": {
+       "sensevoice": "我妈来电话",
+       "paraformer": "我妈来电话"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "问了仨事",
+      "t0": 2.35,
+      "slot": 1.0,
+      "natural": 0.975,
+      "strategy": "line",
+      "tts_speed": 0.95,
+      "stretch": 1.03,
+      "final": 1.0,
+      "overrun": 0.0,
+      "speedup_total": 0.97,
+      "heard": {
+       "sensevoice": "问了三时",
+       "paraformer": "问了仨十"
+      },
+      "cer": 0.25,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "我妈来电话问了撒时",
+     "paraformer": "我妈来电话问了仨时"
+    },
+    "line_cer": 0.111,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "挣多少，有对象没，啥时候买房。",
+    "tone": "quick",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "挣多少",
+      "t0": 3.928,
+      "slot": 0.658,
+      "natural": 0.765,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.224,
+      "final": 0.625,
+      "overrun": -0.033,
+      "speedup_total": 1.22,
+      "heard": {
+       "sensevoice": "挣多少",
+       "paraformer": "挣多少"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "有对象没",
+      "t0": 4.773,
+      "slot": 0.877,
+      "natural": 0.99,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.188,
+      "final": 0.84,
+      "overrun": -0.037,
+      "speedup_total": 1.19,
+      "heard": {
+       "sensevoice": "有对象没",
+       "paraformer": "有对象没"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "啥时候买房",
+      "t0": 5.837,
+      "slot": 1.097,
+      "natural": 1.655,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.3,
+      "final": 1.275,
+      "overrun": 0.178,
+      "speedup_total": 1.3,
+      "heard": {
+       "sensevoice": "啥时候买房",
+       "paraformer": "扎实后买房"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "overrun",
+      "need_slot": 1.273,
+      "comfortable_slot": 1.505,
+      "onset_err": 0.0
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "挣多少有对象没啥时后买房",
+     "paraformer": "争多少有对象没啥实后买房"
+    },
+    "line_cer": 0.083,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaobei",
+    "text": "你咋知道？",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zm_009",
+    "phrases": [
+     {
+      "text": "你咋知道",
+      "t0": 8.172,
+      "slot": 1.0,
+      "natural": 0.985,
+      "strategy": "solo",
+      "tts_speed": 1.0,
+      "stretch": 0.985,
+      "final": 1.005,
+      "overrun": 0.005,
+      "speedup_total": 0.98,
+      "heard": {
+       "sensevoice": "你咋知道",
+       "paraformer": "你咋知道"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.005
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "你咋知道",
+     "paraformer": "你咋知道"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   },
+   {
+    "who": "xiaohe",
+    "text": "下一个，《家庭新闻发布会》！",
+    "tone": "normal",
+    "voice": "kokoro-v1_1/zf_006",
+    "phrases": [
+     {
+      "text": "下一个",
+      "t0": 11.012,
+      "slot": 0.722,
+      "natural": 0.63,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 0.92,
+      "final": 0.685,
+      "overrun": -0.037,
+      "speedup_total": 0.92,
+      "heard": {
+       "sensevoice": "下一个",
+       "paraformer": "嫁一个"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0025
+     },
+     {
+      "text": "家庭新闻发布会",
+      "t0": 11.93,
+      "slot": 1.682,
+      "natural": 1.81,
+      "strategy": "line",
+      "tts_speed": 1.0,
+      "stretch": 1.076,
+      "final": 1.67,
+      "overrun": -0.012,
+      "speedup_total": 1.08,
+      "heard": {
+       "sensevoice": "家庭新闻发布会",
+       "paraformer": "家庭新闻发布会"
+      },
+      "cer": 0.0,
+      "pcer": 0.0,
+      "fit": "ok",
+      "onset_err": 0.0125
+     }
+    ],
+    "line_heard": {
+     "sensevoice": "下一个家庭新闻发布会",
+     "paraformer": "下一个家庭新闻发布会"
+    },
+    "line_cer": 0.0,
+    "line_pcer": 0.0
+   }
+  ],
+  "tts_calls": 19,
+  "cache_hits": 2,
+  "asr_models": [
+   "sensevoice",
+   "paraformer"
+  ],
+  "rubberband": true,
+  "bus_limiter_db": -4.67,
+  "onsets": {
+   "checked": 8,
+   "overlapped_not_measured": 0,
+   "missing": 0,
+   "max_abs_ms": 12.5,
+   "within_tol": 8,
+   "tol_ms": 60.0
+  },
+  "summary": {
+   "lines": 4,
+   "phrases": 8,
+   "line_cer_mean": 0.049,
+   "line_pcer_mean": 0.0,
+   "lines_failed": [],
+   "lines_unverified": [],
+   "phrases_failed": [],
+   "phrases_at_speed_limit": [
+    {
+     "text": "啥时候买房",
+     "slot": 1.097,
+     "natural": 1.655,
+     "speedup_total": 1.3,
+     "overrun": 0.178
+    }
+   ],
+   "natural_sec_per_syllable_by_length": {
+    "4字以上": 0.261,
+    "2-3字": 0.232
+   },
+   "phrases_not_fitting": [
+    {
+     "text": "啥时候买房",
+     "fit": "overrun",
+     "slot": 1.097,
+     "natural": 1.655,
+     "final": 1.275,
+     "need_slot": 1.273,
+     "comfortable_slot": 1.505
+    }
+   ],
+   "natural_sec_per_syllable": 0.257,
+   "slot_sec_per_syllable": 0.237
+  }
+ },
+ "loudness": {
+  "premaster_lufs": -16.95,
+  "target_lufs": -16.0,
+  "master_gain_db": 0.95,
+  "limiter_max_reduction_db": 0.0,
+  "m4a": {
+   "integrated_lufs": -16.0,
+   "lra": 4.3,
+   "true_peak_dbfs": -3.2
+  },
+  "wav": {
+   "integrated_lufs": -16.0,
+   "true_peak_dbfs": -3.1,
+   "python_lufs": -16.0
+  },
+  "dialogue_lufs": -15.76,
+  "clipped_samples": 0,
+  "dc_offset": 0.0,
+  "dead_silence_gaps": [],
+  "short_term": {
+   "max": -15.5,
+   "at": 5.5,
+   "curve_every_5s": [
+    -16.9,
+    -17.5,
+    -16.7
+   ]
+  }
+ },
+ "file": {
+  "path": "audio/out/link-05.m4a",
+  "bytes": 342396,
+  "duration": 16.726,
+  "bit_rate": 163767,
+  "codec": "aac",
+  "sample_rate": 48000,
+  "channels": 2
+ },
+ "spectrograms": "$AUDIO_CACHE/work/link-05",
+ "warnings": [],
+ "build_seconds": 44.8
+}

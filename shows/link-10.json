@@ -1,0 +1,70 @@
+{
+ "title": "",
+ "logline": "社区春晚串场（10/10）：小北不见了，从台后追着鸽子跑过去",
+ "acting": 6,
+ "set": "gala_stage",
+ "env": {
+  "open": 1
+ },
+ "lead": 0.9,
+ "cast": [
+  {
+   "id": "xiaobei",
+   "look": "xiaobei",
+   "name": "小北",
+   "at": "off_left",
+   "facing": "right_front",
+   "mood": {
+    "playful": 0.7
+   }
+  },
+  {
+   "id": "xiaohe",
+   "look": "xiaohe",
+   "name": "小禾",
+   "at": [
+    0.62,
+    0.45
+   ],
+   "facing": "front",
+   "mood": {
+    "happy": 0.7
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "card",
+   "type": "cuecard",
+   "holder": "xiaohe",
+   "hand": "L"
+  },
+  {
+   "id": "dove",
+   "type": "dove",
+   "at": [
+    -4.6,
+    1.5,
+    -0.7
+   ]
+  }
+ ],
+ "beats": [
+  { "id": "link", "note": "小北不见了，从台后追着鸽子跑过去", "shot": "wide:push", "do": [
+    {"wait": 0.5},
+    {"who": "xiaohe", "act": "look", "at": "far_left"},
+    {"who": "xiaohe", "act": "say", "text": "哎？小北呢？", "to": "audience", "stress": "小北"},
+    {"who": "xiaohe", "act": "fly", "prop": "dove", "path": [[-4.6, 1.5, -0.7], [-1.6, 1.9, -0.7], [0.2, 1.55, -0.7], [1.8, 2.1, -0.7], [4.2, 2.4, -0.7]], "dur": 4.2},
+    {"who": "xiaobei", "act": "enter", "to": [-1.9, -0.5], "pace": "run", "facing": "right"},
+    {"who": "xiaobei", "act": "say", "text": "鸽子！鸽子飞了！", "to": "xiaohe", "tone": "shout", "stress": "飞了", "sync": "with", "delay": 0.5},
+    {"shot": "wide"},
+    {"who": "xiaobei", "act": "walk", "to": [2.6, -0.55], "pace": "run"},
+    {"who": "xiaohe", "act": "look", "at": "xiaobei", "sync": "with"},
+    {"who": "xiaohe", "act": "gesture", "name": "deadpan", "hold": 1.2},
+    {"laugh": 2, "react": "xiaohe"},
+    {"who": "xiaohe", "act": "look", "at": "audience"},
+    {"who": "xiaohe", "act": "say", "text": "那……最后一个，《还剩十秒》。", "to": "audience", "stress": "十秒"},
+    {"who": "xiaohe", "act": "gesture", "name": "beckon", "hand": "R"} ] }
+ ],
+ "tail": 0.9
+}

@@ -7,6 +7,7 @@ import { PROPS } from '../engine/props.js';
 import { articulate, speechTempo } from './acting3.js';
 import { TABLE_CLIPS, reachLean } from './table.js';
 import { CLIPS5, G5 } from './acting5.js';
+import { CLIPS6, G6, voxOf } from './acting6.js';
 
 const sgn = (x) => (x < 0 ? -1 : 1);
 const other = (s) => (s === 'L' ? 'R' : 'L');
@@ -19,13 +20,13 @@ const camSide = (face) => (wrapPi(face) >= 0 ? 'R' : 'L'); // 靠观众一侧的
 const PAUSE = { '，': 0.2, ',': 0.2, '、': 0.14, '。': 0.34, '.': 0.3, '！': 0.3, '!': 0.3, '？': 0.34, '?': 0.34, '…': 0.3, '—': 0.22, '；': 0.26, ';': 0.26, '：': 0.2, ':': 0.2, ' ': 0.06, '～': 0.2, '~': 0.2 };
 export function speechPlan(text, pace = 1, o = {}) { // o.patter：贯口——越说越快，句读处几乎不停；o.gapK：句读停顿的倍数
   // 每个音节 0.25 s（约每秒 4 个字）：这是量出来的——语音合成的自然语速是 0.24–0.28 s/字，排得更紧就只能把人声加速，听上去像在赶。
-  const syl = [], phrases = []; let t = 0, ph0 = null, phTxt = '', phN = 0; let sd = 0.25 / pace; const one = 0.36 / pace, gk = o.patter ? 0.3 : o.gapK ?? 1; const nHan = o.patter ? [...text].filter((c) => /[㐀-鿿]/.test(c)).length : 1; let iHan = 0;
+  const syl = [], phrases = []; let t = 0, ph0 = null, phTxt = '', phN = 0; let sd = o.grid || 0.25 / pace; const one = o.grid || 0.36 / pace, /* o.grid：合拍，每个字正好这么长；o.every：倒数，每个短语隔这么久 */ gk = o.patter ? 0.3 : o.gapK ?? 1; const nHan = o.patter ? [...text].filter((c) => /[㐀-鿿]/.test(c)).length : 1; let iHan = 0;
   const close = (end) => { if (ph0 == null) return; if (phN === 1 && t - ph0 < one) { const ext = one - (t - ph0); syl[syl.length - 1].d += ext; t += ext; } // 单字句（"爸？""谁？"）要念得出来，不能只给一个音节的时间
     phrases.push({ t0: ph0, t1: t, end, text: phTxt }); ph0 = null; phTxt = ''; phN = 0; };
   let asciiRun = 0;
   for (const ch of text) {
     if ((ch === '—' || ch === '～' || ch === '~') && ph0 != null && syl.length) { const ext = 0.2 / Math.sqrt(pace); syl[syl.length - 1].d += ext; t += ext; asciiRun = 0; continue; } // 拖长音："啊——！"是把这个字拉长，不是停顿
-    if (ch in PAUSE) { close(ch); t += (PAUSE[ch] * gk) / Math.sqrt(pace); asciiRun = 0; continue; }
+    if (ch in PAUSE) { close(ch); t = o.grid ? t + (ch === '，' ? o.grid : 0) : o.every ? Math.max(o.every, Math.ceil(t / o.every - 1e-6) * o.every) : t + (PAUSE[ch] * gk) / Math.sqrt(pace); asciiRun = 0; continue; }
     if (/[㐀-鿿]/.test(ch)) { if (o.patter) sd = 0.25 / pace / lerp(1.0, 1.22, iHan++ / nHan); if (ph0 == null) ph0 = t; phTxt += ch; phN++; syl.push({ t, d: sd, ch }); t += sd; asciiRun = 0; }
     else if (/[A-Za-z0-9]/.test(ch)) { if (ph0 == null) ph0 = t; phTxt += ch; if (asciiRun % 3 === 0) { phN++; syl.push({ t, d: sd * 0.8, ch }); t += sd * 0.8; } asciiRun++; }
   }
@@ -368,7 +369,7 @@ const G = {
   tremble(C, a, st, t, p, k) { let x = t; const n = Math.round((p.hold ?? 1.2) / 0.1); for (let i = 0; i < n; i++) { a.key('hipSide', x, x + 0.05, 0.006 * k * (i % 2 ? 1 : -1), 'linear'); a.key('shrugL', x, x + 0.05, 0.4 + 0.15 * (i % 2), 'linear'); a.key('shrugR', x, x + 0.05, 0.4 + 0.15 * ((i + 1) % 2), 'linear'); x += 0.1; } a.key('hipSide', x, x + 0.1, 0); a.key('shrugL', x, x + 0.3, 0); a.key('shrugR', x, x + 0.3, 0); return t + 0.4; },
 };
 const G_ALIAS = { nod_yes: 'nod', shake_head: 'shake', head_shake: 'shake', head_tilt: 'tilt', breathe: 'deep_breath', exhale: 'sigh', bow_head: 'hang_head', lower_head: 'hang_head', look_down: 'hang_head', flinch: 'startle', gasp: 'startle', surprise: 'startle', jump_up: 'jump', hop: 'jump', applaud: 'clap', arms_crossed: 'cross_arms', fold_arms: 'cross_arms', scratch: 'scratch_head', touch_chest: 'hand_on_chest', wipe_tears: 'wipe_eye', wipe_tear: 'wipe_eye', giggle: 'chuckle', warm_hands: 'breathe_on_hands', blow_hands: 'breathe_on_hands', rub: 'rub_hands', watch: 'check_watch', lean_forward: 'lean_in', lean_away: 'lean_back', hand_on_hip: 'hands_on_hips', pockets: 'hands_in_pockets', fist: 'clench', clench_fists: 'clench', stand_tall: 'straighten', droop: 'slump', sag: 'slump', squat: 'crouch', kneel: 'crouch', stand_up_straight: 'rise', shudder: 'shiver', shake_body: 'tremble', wave_hand: 'wave', beckoning: 'beckon', halt: 'stop_hand', cover_face: 'hide_face' };
-Object.assign(G, G5);
+Object.assign(G, G5, G6);
 export const GESTURES = Object.keys(G);
 
 // ---------- 动作片段 ----------
@@ -420,9 +421,9 @@ export const CLIPS = {
     const pace = { slow: 0.82, hesitant: 0.85, soft: 0.92, whisper: 0.9, normal: 1, quick: 1.2, fast: 1.25, loud: 1.0, shout: 1.0, cold: 0.95, shaky: 0.88 }[tone] ?? 1;
     if (p.emo) CLIPS.feel.fn(C, a, st, t - 0.15, { emo: p.emo, level: p.level, speed: 'normal' });
     if (tone === 'hesitant') t += 0.35;
-    if (p.punch && C.acting >= 2 && p.sync !== 'with') t += p.pre ?? 0.3; // 抖包袱之前垫一口气
+    if (p.punch && C.acting >= 2 && p.sync !== 'with' && !p.verse) t += p.pre ?? 0.3; // 抖包袱之前垫一口气
     const v3 = C.acting >= 3, tk = v3 ? speechTempo(C.tempo ?? 1) : 1; if (p.patter && v3) { a.pulse('bend', t, t + 0.3, t + 0.75, -0.06, 0); a.pulse('shrugL', t, t + 0.3, t + 0.7, 0.8, 0); a.pulse('shrugR', t, t + 0.3, t + 0.7, 0.8, 0); C.sfx(t + 0.02, 'breath', { who: a.id }); t += 0.4; } // 贯口之前先提一口长气
-    const plan = speechPlan(text, v3 ? Math.min(1.14, pace * tk * (a.def.voice?.pace ?? 1)) : pace * (a.def.voice?.pace ?? 1), v3 ? { patter: p.patter, gapK: 1 / Math.max(0.8, C.tempo ?? 1) } : {}); const amp = { whisper: 0.5, soft: 0.75, loud: 1.25, shout: 1.5, cold: 0.8 }[tone] ?? 1;
+    const plan = speechPlan(text, v3 ? Math.min(1.14, pace * tk * (a.def.voice?.pace ?? 1)) : pace * (a.def.voice?.pace ?? 1), v3 ? { patter: p.patter, gapK: 1 / Math.max(0.8, C.tempo ?? 1), ...(p.verse && C.grid ? { grid: C.grid.b * (p.verse === 'half' ? 1 : 0.5) } : {}), ...(p.count ? { every: +p.count || 1 } : {}) } : {}); const vox = C.acting >= 5 ? voxOf(text) : null; if (vox) C.sfx(t, vox, { who: a.id, dur: +(plan.dur + 0.15).toFixed(2) }); /* 嘘、哈哈、唉：真的声音，不念字 */ const amp = { whisper: 0.5, soft: 0.75, loud: 1.25, shout: 1.5, cold: 0.8 }[tone] ?? 1;
     const fxp = (...q) => (v3 ? a.fxPulseB(...q) : a.fxPulse(...q));
     // 重音：stress 指定的词 —— 头一点、眉一抬、手的落点都对准它
     let stressT = null, stressEnd = null; if (p.stress) { const i = text.indexOf(p.stress); if (i < 0) C.warn(`stress "${p.stress}" 不在台词里（${a.id}）`); else { const n = [...text.slice(0, i)].filter((c) => /[㐀-鿿]/.test(c)).length; const y = plan.syl[n]; if (y) { stressT = y.t; { const l = plan.syl[Math.min(plan.syl.length - 1, n + [...p.stress].filter((c) => /[㐀-鿿]/.test(c)).length - 1)]; stressEnd = l.t + l.d; } a.pulse('headPitch', t + stressT - 0.06, t + stressT + 0.1, t + stressT + 0.5, 0.12 * amp, 0); fxp(t + stressT - 0.05, { brow: 0.6, wide: 0.25 }, 0.1, 0.25, 0.35); } } }
@@ -450,9 +451,9 @@ export const CLIPS = {
       if (s) { a.hand(s, t - 0.35, 0.3, { loc: [0.19, 0.07, 0.07], pole: HAND.cheek.pole }, { ease: 'out' }); a.shape(s, t - 0.25, 'flat'); restore(a, st, s, end + 0.05, 0.4); st.busy.hands = Math.max(st.busy.hands || 0, end + 0.45); }
       a.pulse('lean', t - 0.35, t - 0.05, end + 0.5, 0.1, 0); C.asides.push({ who: a.id, t0: t - 0.4, t1: end + 0.15 }); }
     const parts = v3 && [...text].length > 20 ? subtitleParts(plan) : null; // 长台词分屏出字幕，跟着说到的地方走
-    if (parts) parts.forEach((q, i) => C.subs.push({ t0: t + q.t0 - 0.05, t1: i + 1 < parts.length ? t + parts[i + 1].t0 - 0.05 : end + 0.45, text: q.text, who: a.id }));
+    if (p.sub === false) { /* 倒数：数字在大屏上，不占字幕 */ } else if (parts) parts.forEach((q, i) => C.subs.push({ t0: t + q.t0 - 0.05, t1: i + 1 < parts.length ? t + parts[i + 1].t0 - 0.05 : end + 0.45, text: q.text, who: a.id }));
     else C.subs.push({ t0: t - 0.05, t1: end + 0.45, text: p.aside ? `（${text}）` : p.ear ? `耳机：${text}` : text, who: a.id, ...(p.aside ? { color: '#ffd98a' } : p.ear ? { color: '#a8dcff' } : {}) });
-    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}), ...(p.ear ? { ear: p.ear } : {}), ...(p.echo ? { echo: true } : {}), ...(p.peak ? { peak: true } : {}) });
+    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}), ...(p.ear ? { ear: p.ear } : {}), ...(p.echo ? { echo: true } : {}), ...(p.peak ? { peak: true } : {}), ...(vox ? { vox } : {}), ...(p.verse ? { verse: true } : {}), ...(p.count ? { count: +p.count } : {}), ...(C.acting >= 6 && p.hit ? { hit: p.hit, ripple: p.ripple, hitHold: p.hitHold, cover: p.cover } : {}) });
     return end + 0.12;
   } },
 
@@ -659,7 +660,7 @@ export const CLIPS = {
     st.hugging = id; C.sfx(t + 0.5, 'cloth'); return t + 1.2 + (p.hold ?? 0.8);
   } },
 };
-Object.assign(CLIPS, TABLE_CLIPS, CLIPS5); // 围桌坐着演：spin / pick / toast / signal
+Object.assign(CLIPS, TABLE_CLIPS, CLIPS5, CLIPS6); // 围桌坐着演：spin / pick / toast / signal
 // 别名（让模型写出的近义动作也能落到库里）
 const CLIP_ALIAS = { walk_to: 'walk', go: 'walk', move: 'walk', approach: 'walk', come: 'walk', leave: 'exit', speak: 'say', talk: 'say', gaze: 'look', look_at: 'look', glance: 'look', emote: 'feel', emotion: 'feel', mood: 'feel', sit_down: 'sit', stand_up: 'stand', pause: 'wait', hold: 'wait', hand_over: 'give', pass: 'give', receive: 'take', grab: 'take', pull_out: 'take_out', takeout: 'take_out', reveal: 'show', put: 'put_down', place: 'put_down', read: 'inspect', examine: 'inspect', look_away: 'avoid', face: 'turn', turn_to: 'turn', embrace: 'hug', pat: 'touch', hold_hand: 'touch', react: 'gesture', do: 'gesture' };
 export function clipFor(act) { if (CLIPS[act]) return act; if (CLIP_ALIAS[act]) return CLIP_ALIAS[act]; if (G[act] || G_ALIAS[act]) return 'gesture'; return null; }
