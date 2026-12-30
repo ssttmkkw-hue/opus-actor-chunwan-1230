@@ -38,6 +38,31 @@ export const PROPS = {
       const n = st.left ?? 7; [[-0.085, 0], [-0.03, 0.006], [0.03, 0.006], [0.085, 0], [-0.055, -0.03], [0.0, -0.034], [0.055, -0.03]].slice(0, n).forEach(([x, y]) => { ctx.fillStyle = '#f3e4c4'; ctx.beginPath(); ctx.moveTo(x - 0.036, y + 0.014); ctx.quadraticCurveTo(x, y - 0.044, x + 0.036, y + 0.014); ctx.quadraticCurveTo(x, y + 0.026, x - 0.036, y + 0.014); ctx.fill(); ctx.strokeStyle = 'rgba(150,110,60,0.55)'; ctx.lineWidth = 0.005; ctx.beginPath(); ctx.moveTo(x - 0.028, y + 0.003); ctx.quadraticCurveTo(x, y - 0.03, x + 0.028, y + 0.003); ctx.stroke(); });
       ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 0.009; ctx.lineCap = 'round'; for (const x of [-0.05, 0.02, 0.07]) { ctx.beginPath(); ctx.moveTo(x, -0.06); ctx.quadraticCurveTo(x + 0.02, -0.09, x, -0.12); ctx.quadraticCurveTo(x - 0.02, -0.15, x + 0.005, -0.175); ctx.stroke(); } },
   },
+  fish: { // 整条的红烧鱼：立在盘子里，头朝 state.heading（和演员的 face 同一套角度）。state.eaten 0..1：左半边被吃掉多少（露出鱼刺）
+    name: '红烧鱼', size: 0.4, upright: true, turn: true, twoHands: true, grip: { k: 1.4, rot: 0, follow: 0, dy: -0.01, under: false }, ground: 0.03,
+    draw3(ctx, P, pos, st) {
+      const h = st.heading || 0, f = [Math.sin(h), Math.cos(h)], r = [-f[1], f[0]], L = 0.27; const at = (u, y, v = 0) => [pos[0] + f[0] * u + r[0] * v, pos[1] + y, pos[2] + f[1] * u + r[1] * v];
+      { const q = P(at(0, 0)), rx = Math.hypot(f[0] * 0.32, f[1] * 0.2) * q[2], ry = 0.052 * q[2]; ctx.fillStyle = 'rgba(40,10,6,0.35)'; ctx.beginPath(); ctx.ellipse(q[0] + 3, q[1] + 4, rx, ry, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.ellipse(q[0], q[1], rx, ry, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#3f77a8'; ctx.lineWidth = 0.008 * q[2]; ctx.beginPath(); ctx.ellipse(q[0], q[1], rx * 0.9, ry * 0.8, 0, 0, TAU); ctx.stroke(); ctx.fillStyle = '#7a3418'; ctx.beginPath(); ctx.ellipse(q[0], q[1] - 1, rx * 0.72, ry * 0.55, 0, 0, TAU); ctx.fill(); }
+      const seeLeft = -r[1] > 0.12, eat = seeLeft ? st.eaten || 0 : 0; // 观众这时看见的是不是被吃的那一面（r = 鱼的右侧）
+      const rad = (u) => u > 0.62 ? 0.085 * Math.sqrt(Math.max(0.05, 1 - ((u - 0.62) / 0.42) ** 2)) : 0.03 + 0.057 * Math.sin(clamp((u + 1) / 1.62) * Math.PI * 0.5) ** 1.2; const arch = (u) => 0.035 + 0.05 * Math.max(0, u) ** 2 + 0.05 * Math.max(0, -u) ** 2;
+      const N = 15, seg = [...Array(N)].map((_, i) => { const u = -0.86 + (1.86 * i) / (N - 1); return { u, R: rad(u), p: at(u * L, arch(u) + rad(u)) }; }).sort((a, b) => a.p[2] - b.p[2]);
+      const tail = () => { ctx.beginPath(); [[-0.8, 0.0], [-1.28, 0.1], [-1.14, 0.02], [-1.26, -0.055]].forEach(([u, y], i) => { const q = P(at(u * L, arch(-0.85) + rad(-0.85) + y)); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fillStyle = '#6e2f17'; ctx.fill(); };
+      const disc = (s, k, c) => { const q = P(s.p); ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(q[0], q[1], s.R * k * q[2], s.R * k * q[2], 0, 0, TAU); ctx.fill(); };
+      if (f[1] >= 0) tail(); const bone = (u) => eat > 0 && u < 0.5 && u > 0.5 - 1.3 * eat;
+      for (const s of seg) if (!bone(s.u)) disc(s, 1.07, '#5e2712'); for (const s of seg) if (!bone(s.u)) disc(s, 0.96, s.u > 0.55 ? '#a2512a' : '#b8622f');
+      if (eat > 0) { ctx.strokeStyle = '#f5ecd8'; ctx.lineCap = 'round'; const u0 = 0.52, u1 = 0.5 - 1.3 * eat; const a = P(at(u0 * L, arch(u0) + 0.075)), b = P(at(u1 * L, arch(u1) + rad(u1))); ctx.lineWidth = 0.013 * a[2]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.lineWidth = 0.007 * a[2];
+        for (let u = 0.42; u > u1; u -= 0.14) { const y = arch(u) + rad(u); for (const e of [1, -1]) { const p = P(at(u * L, y)), q = P(at((u - 0.13) * L, y + e * rad(u) * 0.95)); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } } }
+      const side = seeLeft ? -1 : 1, prof = Math.abs(r[1]); // 花刀、葱丝
+      if (prof > 0.25) { ctx.strokeStyle = 'rgba(250,214,150,0.75)'; ctx.lineCap = 'round'; for (const u of [0.32, 0.06, -0.2, -0.46]) { if (bone(u)) continue; const y = arch(u) + rad(u), p = P(at(u * L, y + rad(u) * 0.6, side * rad(u) * 0.8)), q = P(at((u - 0.12) * L, y - rad(u) * 0.55, side * rad(u) * 0.8)); ctx.lineWidth = 0.011 * p[2]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
+      ctx.lineCap = 'round'; for (const [u, d, c] of [[0.2, 0.05, '#6fb04f'], [0.05, -0.06, '#8cc764'], [-0.12, 0.05, '#d6382c'], [-0.3, -0.04, '#6fb04f']]) { if (bone(u)) continue; const y = arch(u) + rad(u) * 2, p = P(at(u * L - 0.02, y + 0.004)), q = P(at(u * L + 0.03, y + 0.016 + d * 0.1, d)); ctx.strokeStyle = c; ctx.lineWidth = 0.009 * p[2]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+      const eye = (sd) => { const q = P(at(0.74 * L, arch(0.74) + rad(0.74) * 1.3, sd * 0.062)), s = q[2]; ctx.fillStyle = '#fff7e6'; ctx.beginPath(); ctx.arc(q[0], q[1], 0.019 * s, 0, TAU); ctx.fill(); ctx.fillStyle = '#1d1512'; ctx.beginPath(); ctx.arc(q[0], q[1], 0.01 * s, 0, TAU); ctx.fill(); };
+      if (r[1] > -0.75 && f[1] > -0.8) eye(1); if (-r[1] > -0.75 && f[1] > -0.8) eye(-1);
+      { const m = P(at(1.0 * L, arch(1) + rad(1) * 0.9)), s = m[2]; if (f[1] > -0.5) { ctx.strokeStyle = '#4a1c0c'; ctx.lineWidth = 0.011 * s; ctx.beginPath(); ctx.moveTo(m[0] - f[0] * 0.035 * s - 0.012 * s * Math.max(0, f[1]), m[1] + 0.008 * s); ctx.lineTo(m[0] + 0.012 * s * Math.max(0, f[1]), m[1]); ctx.stroke(); } }
+      if (f[1] < 0) tail();
+      { const q = P(at(0.66 * L, arch(0.66) + rad(0.66) * 2 + 0.012)), s = q[2]; for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; ctx.fillStyle = i % 2 ? '#e2402f' : '#f06a4a'; ctx.beginPath(); ctx.ellipse(q[0] + Math.cos(a) * 0.022 * s, q[1] - 0.012 * s + Math.sin(a) * 0.017 * s, 0.018 * s, 0.013 * s, a, 0, TAU); ctx.fill(); } ctx.fillStyle = '#ffd66a'; ctx.beginPath(); ctx.arc(q[0], q[1] - 0.012 * s, 0.01 * s, 0, TAU); ctx.fill(); } // 鱼头上的萝卜花：远处也认得出哪头是头
+    },
+    draw(ctx) { ctx.fillStyle = '#b8622f'; ctx.beginPath(); ctx.ellipse(0, 0, 0.2, 0.07, 0, 0, TAU); ctx.fill(); },
+  },
   letter: {
     name: '信纸', size: 0.2, grip: { k: 1.4, rot: 0.1, follow: 0.3, under: true },
     draw(ctx, st) { const w = 0.17, h = 0.22; sh(ctx); ctx.fillStyle = st.color || '#f4efe2'; ctx.fillRect(-w / 2, -h / 2, w, h); sh(ctx, false); ctx.fillStyle = 'rgba(60,60,90,0.45)'; for (let i = 0; i < 6; i++) ctx.fillRect(-w * 0.36, -h * 0.34 + i * h * 0.12, w * (i === 5 ? 0.4 : 0.72), h * 0.03); },
@@ -154,6 +179,7 @@ export function gripPoint(arm, body, k = 1.3) { const fd = norm(sub(arm.wr, arm.
 // 在世界位置 pos 画一个道具。rot: 屏幕内转角；state: 道具自身状态（open 等）；alpha: 可见度
 export function drawProp(ctx, P, type, pos, rot = 0, state = {}, alpha = 1) {
   const D = PROPS[type]; if (!D || alpha <= 0.01) return;
+  if (D.draw3) { ctx.save(); ctx.globalAlpha *= alpha; D.draw3(ctx, P, pos, state); ctx.restore(); return; }
   const q = P(pos); ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(q[0], q[1]); ctx.rotate(rot); ctx.scale(q[2], q[2]);
   D.draw(ctx, state); ctx.restore();
 }

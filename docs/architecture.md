@@ -68,6 +68,17 @@ three.js 的三维毛毡偶渲染器（路线 D），没有改演员和导演的
 
 用 acting 1、2 的十一段演出有逐帧指纹（`tests/golden-acting1.json`），升级引擎不会动到它们。
 
+## 1.7 表演层 4（`"acting": 4`）
+
+| 部分 | 在哪里 | 做什么 |
+|---|---|---|
+| 自动剪辑 | `director/editor.js` | 每 0.25 秒给每个人打"脸 / 身体值得看"的分；对约 20 个候选镜头用真实取景算得分；在约 180 个可切点上做动态规划。跳切、碎镜头、拖太久、没理由的切都是代价；剧本写的 `shot` 是硬约束 |
+| 围桌坐着演 | `director/table.js`、`sets/spring_table.js`、`engine/actor.js` 的 `_onTable` | `spin` / `pick` / `toast` / `signal`；转盘是一条全局角度轨 `show.spin`；手搁桌沿、不穿桌面；筷子和酒杯是手上的"工具"，不占道具栏 |
+| 桌子和手的前后关系 | `engine/render.js` 的 `tableTop` | 先画人，再画桌子（挡住下半身），最后只在桌子的轮廓里把手臂补画一遍 |
+| 暗线 | `director/acting4.js` 的 `threads` | 编译完之后找空当插入偷吃 / 夹菜 / 抿酒，先检查手空不空、有没有人搭话 |
+| 耳机提词 | `acting4.js` 的 `earListen` | 扶耳、放空、默念；配音走 `voice.py` 的 `telephone` |
+| 接话 | `acting4.js` 的 `replyGap4` | 按"这句话难不难说"分七种停法 |
+
 ## 2. 导演（`director/`）
 
 `compile.js` 把脚本变成时间轨。它做的事分四层：

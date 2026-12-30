@@ -4,4 +4,5 @@ import livingRoom from './living_room.js';
 import study from './study.js';
 import springHome from './spring_home.js';
 import springPlatform from './spring_platform.js';
-export const SETS = { [platform.id]: platform, [busStop.id]: busStop, [livingRoom.id]: livingRoom, [study.id]: study, [springHome.id]: springHome, [springPlatform.id]: springPlatform };
+import springTable from './spring_table.js';
+export const SETS = { [platform.id]: platform, [busStop.id]: busStop, [livingRoom.id]: livingRoom, [study.id]: study, [springHome.id]: springHome, [springPlatform.id]: springPlatform, [springTable.id]: springTable };

@@ -66,11 +66,11 @@ function actorRect(P, a) {
   return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
 }
 
-function drawActorLit(ctx, P, a, t, L) {
+function drawActorLit(ctx, P, a, t, L, part) {
   const R = actorRect(P, a); if (R.w < 2 || R.h < 2) return;
   const S = _scale; const dr = [R.x * S, R.y * S, R.w * S, R.h * S];
   const [cc, cx] = layer('char'); cx.clearRect(R.x, R.y, R.w, R.h);
-  drawPuppet(cx, a.A.body, a.A.look, a.st.sk, P, a.st.face, a.extra);
+  drawPuppet(cx, a.A.body, a.A.look, a.st.sk, P, a.st.face, part ? { ...a.extra, part } : a.extra);
   const feet = P([a.st.P.x, 0, a.st.P.z]); const head = P(a.st.sk.head);
   const mid = [(feet[0] + head[0]) / 2, (feet[1] + head[1]) / 2];
   const li = lightAt(L, P, [a.st.P.x, 0, a.st.P.z], mid); const lit = li.lit, dx = li.dx, dy = li.dy;
@@ -113,7 +113,7 @@ function drawActorLit(ctx, P, a, t, L) {
   // —— 地面投影：把剪影压扁、朝背光方向倒在地上 ——
   const al = clamp(a.st.on ?? 1); // 演员的在场度：走进门洞/车厢时淡出
   const sh = L.shadow || { color: '#0a0e2c', alpha: 0.36 };
-  if (!a.extra || !a.extra.noShadow) {
+  if (!part && (!a.extra || !a.extra.noShadow)) {
     let vx = 0.2, vy = 0, far = 1;
     if (li.key) { const g = P([li.key.pos[0], 0, li.key.pos[2]]); vx = feet[0] - g[0]; vy = feet[1] - g[1]; const vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl; far = clamp(Math.hypot(a.st.P.x - li.key.pos[0], a.st.P.z - li.key.pos[2]) / 3); }
     const [sc, sx] = layer('shadow');
@@ -150,8 +150,10 @@ export function renderFrame(ctx, t, F) {
   for (const p of (set.pieces ? set.pieces(P, t, env) : [])) list.push(p);
   for (const p of F.items || []) list.push(p);
   for (const a of F.actors) if (a.st.on > 0.01) list.push({ z: a.st.P.z, actor: a });
+  // 桌子挡住了坐在后面的人的下半身，但手是搁在桌面上的：桌子画完后，只在桌子的轮廓里把手臂补画一遍
+  if (set.tableTop) for (const a of F.actors) if (a.st.on > 0.5 && a.st.P.z < set.tableTop.z && ['armL', 'armR'].some((k) => set.tableTop.over(a.st.sk[k].wr))) list.push({ z: set.tableTop.z + 1e-4 + a.st.P.z * 1e-6, actor: a, part: 'arms' });
   list.sort((a, b) => a.z - b.z);
-  for (const it of list) { if (it.actor) drawActorLit(ctx, P, it.actor, t, L); else it.draw(ctx, P, t, env); }
+  for (const it of list) { if (it.part) { ctx.save(); set.tableTop.path(ctx, P); ctx.clip(); drawActorLit(ctx, P, it.actor, t, L, it.part); ctx.restore(); } else if (it.actor) drawActorLit(ctx, P, it.actor, t, L); else it.draw(ctx, P, t, env); }
   for (const fn of F.overlays || []) fn(ctx, P, t, env);
   if (set.drawFront) set.drawFront(ctx, P, t, env);
   // 暗角

@@ -12,7 +12,7 @@ import { SETS } from '../sets/index.js';
 const LIFT = { happy: 0.7, surprise: 1.1, playful: 0.5, fear: 0.9, angry: 0.4, proud: 0.2, nervous: 0.4, sad: -0.8, tired: -0.7, resigned: -0.6, guilty: -0.6, moved: -0.3, stern: -0.5, cold: -0.3, relief: -0.2 };
 function delivery(r, s) {
   const o = {}, A = r.actors[s.who]; if (A.tr.robot.at((s.t0 + s.t1) / 2) > 0.5) o.robot = 1; if (r.acting.level < 3) return o; // robot 是第 1 轮欠下的：只影响《机器人回家过年》
-  let e = {}; for (const k of r.C.emoLog[s.who]) if (k.t <= s.t0 + 0.3) e = k.spec; let l = 0; for (const k in e) l += (LIFT[k] || 0) * e[k]; l += { loud: 0.5, shout: 1, soft: -0.4, cold: -0.4 }[s.tone] || 0; o.lift = +Math.max(-1.2, Math.min(1.6, l)).toFixed(2);
+  if (s.ear) o.phone = 1; let e = {}; for (const k of r.C.emoLog[s.who]) if (k.t <= s.t0 + 0.3) e = k.spec; let l = 0; for (const k in e) l += (LIFT[k] || 0) * e[k]; l += { loud: 0.5, shout: 1, soft: -0.4, cold: -0.4 }[s.tone] || 0; o.lift = +Math.max(-1.2, Math.min(1.6, l)).toFixed(2);
   if (s.stressT != null) o.stress = [+(s.t0 + s.stressT).toFixed(3), +(s.t0 + s.stressEnd).toFixed(3)]; if (s.punch) o.punch = s.punch; return o;
 }
 export function showEvents(S, id) {

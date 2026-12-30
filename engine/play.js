@@ -1,6 +1,6 @@
 // 演出回放：把编译好的演出在时刻 t 画出来。render(show, t) 是纯函数，可以任意拖动、逐帧导出。
 import { renderFrame, drawSubtitle, drawTitle, drawFade, W, H } from './render.js';
-import { PROPS, drawProp } from './props.js';
+import { PROPS, drawProp, gripPoint } from './props.js';
 import { drawPuffs, drawFootprints } from './fx.js';
 import { clamp, smooth, sub, mul } from './math.js';
 
@@ -15,10 +15,17 @@ export function drawShow(ctx, show, t, opt = {}) {
   const cam = show.cam.at(t);
   const env = { cue: (n) => (n in show.cues ? t - show.cues[n] : -1), lightK: show.light.at(t), ...(show.script.env || {}) };
   const extras = {}; for (const id of show.order) { const st = poses[id]; extras[id] = { lag: st.lag, hairLag: st.hairLag, wind: Math.sin(t * 0.9) * 0.4, props: [], gripL: st.gripL, gripR: st.gripR, shapeL: st.shapeL, shapeR: st.shapeR, pad: 0 }; }
-  const items = [];
+  const items = [], T = show.set.table;
+  if (T) { env.spin = show.spin.at(t); env.places = {}; for (const id of show.order) { const n = show.seatOf[id]; if (!n) continue; const A = show.actors[id], tool = A.toolAt(t), B = show.bowls.filter((b) => b.seat === n && b.t <= t); env.places[n] = { bowl: B.length, cols: B.map((b) => b.col), cup: tool !== 'cup', chop: tool !== 'chop' }; } }
+  for (const id of show.order) { const A = show.actors[id], k = A.tools.filter((q) => q.t <= t).pop(); if (!k || !k.v) continue; const side = k.s || 'R'; // 手里的筷子 / 酒杯
+    extras[id].props.push({ hand: side, under: true, draw: (c, P, arm) => { const g = gripPoint(arm, A.body, 1.1), q = P(g), s = q[2]; if (k.v === 'cup') { c.fillStyle = 'rgba(240,248,255,0.85)'; c.fillRect(q[0] - 0.024 * s, q[1] - 0.07 * s, 0.048 * s, 0.085 * s); c.fillStyle = '#e8a53c'; c.fillRect(q[0] - 0.02 * s, q[1] - 0.04 * s, 0.04 * s, 0.05 * s); return; }
+      const w = A.tr.aim.at(t, (v) => (typeof v === 'function' ? v(t) : v) || [g[0], g[1] - 0.2, g[2] + 0.2]); const d = [w[0] - g[0], w[1] - g[1], w[2] - g[2]], l = Math.hypot(...d) || 1, Lc = clamp(l - 0.02, 0.19, 0.38), tip = P([g[0] + (d[0] / l) * Lc, g[1] + (d[1] / l) * Lc, g[2] + (d[2] / l) * Lc]), tail = P([g[0] - (d[0] / l) * 0.07, g[1] - (d[1] / l) * 0.07 + 0.01, g[2] - (d[2] / l) * 0.07]); const nx = -(tip[1] - tail[1]), ny = tip[0] - tail[0], nl = Math.hypot(nx, ny) || 1; const m = A.morselAt(t), gap = m ? 0.012 : 0.007;
+      c.strokeStyle = '#5a2d1c'; c.lineCap = 'round'; c.lineWidth = 0.011 * s; for (const e of [-1, 1]) { c.beginPath(); c.moveTo(tail[0] + (nx / nl) * e * 0.012 * s, tail[1] + (ny / nl) * e * 0.012 * s); c.lineTo(tip[0] + (nx / nl) * e * gap * s, tip[1] + (ny / nl) * e * gap * s); c.stroke(); }
+      if (m) { c.fillStyle = m; c.beginPath(); c.ellipse(tip[0], tip[1], 0.034 * s, 0.025 * s, 0.4, 0, Math.PI * 2); c.fill(); c.strokeStyle = 'rgba(90,40,20,0.5)'; c.lineWidth = 0.005 * s; c.stroke(); } } }); }
   for (const pid in show.props) {
     const inst = show.props[pid]; const r = inst.at(t); if (r.vis < 0.02) continue; const D = PROPS[inst.type]; const o = r.owner;
     if (o && o.kind === 'hand' && poses[o.actor].on <= 0.01) continue; // 拿着它的人已经不在场
+    if (D.turn) { r.state.heading = o && o.kind === 'hand' ? 1.57 * Math.sign(Math.sin(poses[o.actor].P.face) || -1) : show.spin.at(t); if (T && o && o.kind === 'world' && Math.hypot((r.p[0] - T.x) / T.rx, (r.p[2] - T.z) / T.rz) < 1 && r.p[1] < T.h + 0.12) { env.fishZ = r.p[2]; env.fish = (c, P) => drawProp(c, P, inst.type, r.p, 0, r.state, r.vis); continue; } }
     if (o && o.kind === 'hand' && D.top && (r.state.open ?? 1) > 0.5) {
       // 撑开的伞：画在撑伞人（以及伞下、伞边的人）身后，伞面不会横切过任何人的脸
       const me = poses[o.actor]; let z = me.P.z; for (const id of show.order) { const q = poses[id]; if (id === o.actor || q.on < 0.5) continue; if (Math.hypot(q.P.x - me.P.x, q.P.z - me.P.z) < 1.2) z = Math.min(z, q.P.z); }

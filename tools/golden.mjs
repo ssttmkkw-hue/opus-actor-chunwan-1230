@@ -1,4 +1,4 @@
-// 旧演出的"表演指纹"：确认引擎/导演升级没有动到用旧表演层（acting 1、2）的演出（它们的声音和视频都是按旧时间轴做的）。
+// 旧演出的"表演指纹"：确认引擎/导演升级没有动到用旧表演层（acting 1–3）的演出（它们的声音和视频都是按旧时间轴做的）。
 //   node tools/golden.mjs --write   重新记录（只有在有意改变旧演出时才用）
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { fileURLToPath } from 'url';
 import { compile } from '../director/compile.js'; import { CAST } from '../engine/cast.js'; import { SETS } from '../sets/index.js';
@@ -11,6 +11,6 @@ export function fingerprint(S) {
 }
 if (process.argv.includes('--write')) {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'shows/index.json'), 'utf8')); const o = {};
-  for (const s of list) { const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'shows', s.id + '.json'), 'utf8')); if (!(S.acting >= 3)) o[s.id] = fingerprint(S); }
+  for (const s of list) { const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'shows', s.id + '.json'), 'utf8')); if (!(S.acting >= 4)) o[s.id] = fingerprint(S); }
   fs.writeFileSync(FILE, JSON.stringify(o, null, 1) + '\n'); console.log(o);
 }

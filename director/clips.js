@@ -5,6 +5,7 @@ import { HAND, emoMix, emoName } from '../engine/actor.js';
 import { DEG, clamp, lerp, wrapPi } from '../engine/math.js';
 import { PROPS } from '../engine/props.js';
 import { articulate, speechTempo } from './acting3.js';
+import { TABLE_CLIPS, reachLean } from './table.js';
 
 const sgn = (x) => (x < 0 ? -1 : 1);
 const other = (s) => (s === 'L' ? 'R' : 'L');
@@ -112,6 +113,7 @@ function faceActor(C, a, st, t, id, dur) { // 身体转向某个演员（带借�
   if (d < 0.2 || st.sit) return t; return a.turn(t, f, dur ?? 0.35 + d * 0.28);
 }
 // 确保够得着对方：太远就上前
+const T0 = (C) => [C.set.table.x, C.set.table.z];
 function ensureReach(C, a, st, t, id, maxD = 0.8, wantD = 0.7) {
   const o = C.actors[id]; if (!o) return t; const op = o.path.at(t + 0.3); const me = a.path.posEnd(); const d = Math.hypot(op.x - me[0], op.z - me[1]);
   if (d <= maxD) return faceActor(C, a, st, t, id, 0.4);
@@ -329,7 +331,7 @@ const G = {
   big_take(C, a, st, t, p, k) { // 大惊：先往下一缩（闭眼、缩脖子）→ 再整个人弹起来 → 僵住 → 落回去。缩得越狠，弹得越高
     const h = p.hold ?? 0.7; a.key('crouchDy', t, t + 0.17, -0.1 * k, 'inOut'); a.key('bend', t, t + 0.17, 0.16 * k, 'inOut'); a.fxPulse(t, { lid: 1, squint: 0.7, brow: -0.4 }, 0.1, 0.07, 0.03); a.key('shrugL', t, t + 0.17, 1); a.key('shrugR', t, t + 0.17, 1);
     const x = t + 0.21; a.key('crouchDy', x, x + 0.15, 0.022, 'out'); a.key('bend', x, x + 0.13, -0.09 * k, 'out'); a.key('y', x, x + 0.12, 0.05 * k, 'out'); a.key('y', x + 0.12, x + 0.28, 0, 'in'); a.pulse('lean', x, x + 0.15, x + 0.7 + h, -0.1 * k, 0); a.fxPulse(x, { wide: 1.1, brow: 1.1, open: 0.8 * k, mouthW: -0.35, smile: -0.9, squint: -0.4, lid: -0.15 }, 0.07, h, 0.45);
-    for (const s of ['L', 'R']) if (!st.hold[s]) { a.hand(s, x - 0.03, 0.24, { loc: [0.1, 0.06, 0.2], pole: HAND.out.pole }, { ease: 'out' }); a.shape(s, x, 'open'); restore(a, st, s, x + 0.25 + h, 0.6); }
+    for (const s of ['L', 'R']) if (!st.hold[s]) { a.hand(s, x - 0.03, C.acting >= 4 ? 0.32 : 0.24, { loc: [0.1, 0.06, 0.2], pole: HAND.out.pole }, { ease: 'out' }); a.shape(s, x, 'open'); restore(a, st, s, x + 0.25 + h, 0.6); }
     a.tr.energy.to(x + 0.25, x + 0.3, 0); a.tr.energy.to(x + 0.2 + h, x + 0.5 + h, 1); a.key('shrugL', x + 0.15 + h, x + 0.7 + h, 0); a.key('shrugR', x + 0.15 + h, x + 0.7 + h, 0); a.key('crouchDy', x + 0.2 + h, x + 0.6 + h, 0); a.key('bend', x + 0.2 + h, x + 0.7 + h, 0);
     C.shakes.push({ t: x + 0.28, k: 0.5 * k }); C.sfx(x + 0.26, 'stomp', { who: a.id, k: 0.5 }); return x + 0.35 + h;
   },
@@ -411,6 +413,7 @@ export const CLIPS = {
 
   say: { chan: 'voice', block: true, fn(C, a, st, t, p) {
     const text = String(p.text ?? p.line ?? ''); if (!text) return t;
+    if (p.ear && C.actors[p.ear]) p = { ...p, to: p.ear, tone: p.tone || 'whisper' }; // 对着手机给戴耳机的人提词
     const tone = p.tone || p.manner || 'normal';
     const pace = { slow: 0.82, hesitant: 0.85, soft: 0.92, whisper: 0.9, normal: 1, quick: 1.2, fast: 1.25, loud: 1.0, shout: 1.0, cold: 0.95, shaky: 0.88 }[tone] ?? 1;
     if (p.emo) CLIPS.feel.fn(C, a, st, t - 0.15, { emo: p.emo, level: p.level, speed: 'normal' });
@@ -446,8 +449,8 @@ export const CLIPS = {
       a.pulse('lean', t - 0.35, t - 0.05, end + 0.5, 0.1, 0); C.asides.push({ who: a.id, t0: t - 0.4, t1: end + 0.15 }); }
     const parts = v3 && [...text].length > 20 ? subtitleParts(plan) : null; // 长台词分屏出字幕，跟着说到的地方走
     if (parts) parts.forEach((q, i) => C.subs.push({ t0: t + q.t0 - 0.05, t1: i + 1 < parts.length ? t + parts[i + 1].t0 - 0.05 : end + 0.45, text: q.text, who: a.id }));
-    else C.subs.push({ t0: t - 0.05, t1: end + 0.45, text: p.aside ? `（${text}）` : text, who: a.id, ...(p.aside ? { color: '#ffd98a' } : {}) });
-    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}) });
+    else C.subs.push({ t0: t - 0.05, t1: end + 0.45, text: p.aside ? `（${text}）` : p.ear ? `耳机：${text}` : text, who: a.id, ...(p.aside ? { color: '#ffd98a' } : p.ear ? { color: '#a8dcff' } : {}) });
+    C.says.push({ who: a.id, to, t0: t, t1: end, text, tone, plan, ...(C.acting >= 3 ? { stressEnd, patter: !!p.patter, tempo: C.tempo ?? 1 } : {}), ...(C.acting >= 2 ? { stressT, aside: !!p.aside, punch: p.punch || 0, still: !!p.still } : {}), ...(p.ear ? { ear: p.ear } : {}), ...(p.echo ? { echo: true } : {}) });
     return end + 0.12;
   } },
 
@@ -493,7 +496,7 @@ export const CLIPS = {
     if (!seat) { C.warn(`布景里没有可坐的 "${name}"（${a.id}），忽略 sit`); return t; }
     const me = a.path.posEnd(); if (Math.hypot(me[0] - seat.pos[0], me[1] - seat.pos[1]) > 0.12) t = doWalk(C, a, st, t, seat.pos, { pace: p.pace, endFace: seat.face });
     else t = a.turn(t, seat.face, 0.4);
-    const te = a.sitDown(t + 0.1, { seat: { h: seat.h * a.body.scale / 0.96, depth: seat.depth }, dur: 1.1 }); st.sit = true; st.seat = name; C.sfx(te - 0.3, 'cloth'); return te;
+    const te = a.sitDown(t + 0.1, { seat: seat.fit ? seat.fit(a.body) : { h: seat.h * a.body.scale / 0.96, depth: seat.depth }, dur: 1.1 }); st.sit = true; st.seat = name; C.sfx(te - 0.3, 'cloth'); return te;
   } },
   stand: { chan: 'loco', block: true, fn(C, a, st, t, p) { return doStand(C, a, st, t, p); } },
 
@@ -566,6 +569,10 @@ export const CLIPS = {
     const s = C.handHolding(a.id, p.prop); if (!s) { C.warn(`${a.id} 手里没有 ${p.prop}，无法放下`); return t; }
     const D = PROPS[C.props[p.prop].type]; const sf = C.surface(p.on ?? p.at ?? 'ground', a, t); const y = sf.y + (D.ground ?? 0.02); const tw = C.actors[p.toward]; const twx = tw ? clamp(clamp(tw.path.posEnd()[0] - sf.pos[0], -0.4, 0.4), a.path.posEnd()[0] - 0.45 - sf.pos[0], a.path.posEnd()[0] + 0.45 - sf.pos[0]) : 0; /* toward：放在台面上靠近某人的一侧 */ const pos = C.freeSpot([sf.pos[0] + twx, y, sf.pos[1]], p.prop);
     const low = clamp((0.8 - y) / 0.7); /* 台面越矮弯腰屈膝越多（茶几 0.42m 约一半，地面全蹲） */ a.pulse('lean', t, t + 0.55, t + 1.3, 0.5 * low, 0); a.pulse('hipDy', t, t + 0.55, t + 1.3, -0.2 * low, 0);
+    if (D.turn && C.set.table) { // 上菜：先搁在转盘靠自己这一边，再推到正中间
+      const me = a.path.posEnd(), k = clamp(0.42 / (Math.hypot(pos[0] - me[0], pos[2] - me[1]) || 1)), near = [lerp(me[0], pos[0], k), y, lerp(me[1], pos[2], k)], at = (q) => ({ world: [q[0], y + 0.04, q[2]], pole: [-0.3, -0.6, 0.6] }); const mid = [lerp(near[0], pos[0], 0.45), y, lerp(near[2], pos[2], 0.45)]; reachLean(a, pos, t + 0.2, t + 1.25, t + 2.1);
+      for (const h of ['L', 'R']) if (h === s || !st.hold[h]) { a.hand(h, t, 0.7, at(near)); a.hand(h, t + 0.85, 0.5, at(mid)); if (h !== s) restore(a, st, h, t + 1.45, 0.6); } const inst = C.props[p.prop]; inst.toWorld(t + 0.6, 0.2, near, 0); inst.toWorld(t + 0.85, 0.75, pos, 0); a.gazeAt(t, [T0(C)[0], y + 0.1, T0(C)[1]], { headW: 0.7 });
+      st.hold[s] = null; setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t + 1.45, 0.6); C.propLoc[p.prop] = { world: pos }; C.sfx(t + 0.72, 'thud', { who: a.id, k: 0.5 }); C.sfx(t + 0.85, 'spin', { dur: 0.6, k: 0.4, who: a.id }); return t + 1.7; }
     a.hand(s, t, 0.6, { world: [pos[0], y + (D.grip.dy ? -D.grip.dy : 0.03), pos[2]], pole: [-0.3, -0.6, 0.6] }); C.props[p.prop].toWorld(t + 0.55, 0.12, pos, 0);
     st.hold[s] = null; setRest(st, s, 'hang', 'relaxed'); restore(a, st, s, t + 0.75, 0.6); C.propLoc[p.prop] = { world: pos }; C.sfx(t + 0.6, D.big ? 'thud' : 'tap'); return t + 1.3;
   } },
@@ -646,6 +653,7 @@ export const CLIPS = {
     st.hugging = id; C.sfx(t + 0.5, 'cloth'); return t + 1.2 + (p.hold ?? 0.8);
   } },
 };
+Object.assign(CLIPS, TABLE_CLIPS); // 围桌坐着演：spin / pick / toast / signal
 // 别名（让模型写出的近义动作也能落到库里）
 const CLIP_ALIAS = { walk_to: 'walk', go: 'walk', move: 'walk', approach: 'walk', come: 'walk', leave: 'exit', speak: 'say', talk: 'say', gaze: 'look', look_at: 'look', glance: 'look', emote: 'feel', emotion: 'feel', mood: 'feel', sit_down: 'sit', stand_up: 'stand', pause: 'wait', hold: 'wait', hand_over: 'give', pass: 'give', receive: 'take', grab: 'take', pull_out: 'take_out', takeout: 'take_out', reveal: 'show', put: 'put_down', place: 'put_down', read: 'inspect', examine: 'inspect', look_away: 'avoid', face: 'turn', turn_to: 'turn', embrace: 'hug', pat: 'touch', hold_hand: 'touch', react: 'gesture', do: 'gesture' };
 export function clipFor(act) { if (CLIPS[act]) return act; if (CLIP_ALIAS[act]) return CLIP_ALIAS[act]; if (G[act] || G_ALIAS[act]) return 'gesture'; return null; }

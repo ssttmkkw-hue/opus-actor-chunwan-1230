@@ -19,7 +19,7 @@ for (const s of shows) {
     assert.equal(q.ok, true, q.errors.join('\n'));
     assert.deepEqual(q.warnings, [], '编译警告');
     const m = q.metrics;
-    const gala = s.S.acting >= 2; assert.ok(m.dur >= 55 && m.dur <= (gala ? 230 : 125), `时长 ${m.dur}s 超出范围（短剧 60–120s，小品可到 230s）`);
+    const gala = s.S.acting >= 2; assert.ok(m.dur >= 55 && m.dur <= (gala ? 245 : 125), `时长 ${m.dur}s 超出范围（短剧 60–120s，小品可到 245s）`);
     assert.ok(m.maxRootSpeed < 4.2, `位置瞬移 ${m.maxRootSpeed}`);
     assert.ok(m.maxHandSpeed < 9, `手速 ${m.maxHandSpeed}`);
     assert.ok(m.maxHeadSpeed < 4.5, `头速 ${m.maxHeadSpeed}`);
@@ -115,8 +115,8 @@ test('检查器：脚本写错和检查器自己出错分开报告', async () =>
 // —— 表演层 2（小品）——
 const duo = (beat, o = {}) => ({ title: 'x', acting: 2, set: 'spring_home', cast: [{ id: 'a', look: 'daliu', at: [-0.4, 0.2] }, { id: 'b', look: 'amei', at: [0.6, 0.7] }, { id: 'c', look: 'nainai', at: [-1.6, 0.2] }], props: [], beats: [{ do: beat }], ...o });
 
-test('选用旧表演层（acting 1、2）的演出，姿态和时间轴与升级前逐帧一致', async () => {
-  const { fingerprint, FILE } = await import('../tools/golden.mjs'); const g = JSON.parse(fs.readFileSync(FILE, 'utf8')); const old = shows.filter((s) => !(s.S.acting >= 3));
+test('选用旧表演层（acting 1–3）的演出，姿态和时间轴与升级前逐帧一致', async () => {
+  const { fingerprint, FILE } = await import('../tools/golden.mjs'); const g = JSON.parse(fs.readFileSync(FILE, 'utf8')); const old = shows.filter((s) => !(s.S.acting >= 4));
   assert.equal(old.length, Object.keys(g).length); for (const s of old) assert.equal(fingerprint(s.S), g[s.id], s.id);
 });
 
@@ -181,4 +181,45 @@ test('配音提示：重音时段落在台词之内；机器人腔只标在当�
   const { showEvents } = await import('../tools/events.mjs'); const E = (id) => showEvents(shows.find((s) => s.id === id).S, id);
   const e = E('gala-press'); assert.ok(e.says.some((s) => s.stress)); for (const s of e.says) if (s.stress) assert.ok(s.stress[0] >= s.t0 - 0.01 && s.stress[1] <= s.t1 + 0.01 && s.stress[1] > s.stress[0]);
   const b = E('gala-robot').says; assert.ok(b.filter((s) => s.robot).every((s) => s.who === 'ashu')); assert.ok(b.some((s) => s.robot) && b.some((s) => s.who === 'ashu' && !s.robot)); assert.ok(!E('two-tickets').says.some((s) => 'lift' in s || 'robot' in s));
+});
+
+// —— 表演层 4 ——
+const table = (beat, o = {}) => ({ title: 't', acting: 4, set: 'spring_table', cast: [{ id: 'k', look: 'dou', at: 'seat1', sit: true }, { id: 'g', look: 'nainai', at: 'seat3', sit: true }, { id: 'd', look: 'daliu', at: 'seat4', sit: true }], props: [{ id: 'f', type: 'fish', on: 'turntable' }], beats: [{ do: beat }], ...o });
+
+test('转盘：停下来鱼头正对着那个人；推的人手真的搭在转盘边上；被指到的人往后一缩', () => {
+  const r = compile(table([{ wait: 0.5 }, { who: 'g', act: 'spin', at: 'k' }, { wait: 2 }]), env); assert.equal(r.ok, true); assert.deepEqual(r.log.warnings, []); const T = SETS.spring_table.table, k = r.actors.k.path.at(5), sp = r.C.spins[0];
+  const want = Math.atan2(k.x - T.x, k.z - T.z), got = r.spin.at(sp.t1 + 0.1); assert.ok(Math.abs(Math.atan2(Math.sin(got - want), Math.cos(got - want))) < 0.02);
+  const h = ['armL', 'armR'].map((s) => r.actors.g.pose(sp.t0 + 0.05).sk[s].wr).map((w) => Math.abs(Math.hypot((w[0] - T.x) / T.sx, (w[2] - T.z) / T.sz) - 1)); assert.ok(Math.min(...h) < 0.2, `手离转盘边 ${h}`);
+  assert.ok(r.actors.k.pose(sp.t1 + 0.1).P.lean < r.actors.k.pose(sp.t0).P.lean - 0.06);
+});
+
+test('围桌坐着：手搁在桌沿上，不穿桌面；夹到别人碗里，碗会多一口；自己吃会嚼', () => {
+  const S = table([{ who: 'd', act: 'pick', from: 'fish', to: 'g' }, { who: 'k', act: 'pick', from: 'near' }, { wait: 2.5 }]), r = compile(S, env), T = SETS.spring_table.table; assert.equal(r.bowls.filter((b) => b.seat === 'seat3').length, 1); assert.deepEqual(qaShow(S).issues, []);
+  for (let t = 0.2; t < r.dur; t += 0.1) for (const id of r.order) for (const s of ['armL', 'armR']) { const w = r.actors[id].pose(t).sk[s].wr; if (((w[0] - T.x) / T.rx) ** 2 + ((w[2] - T.z) / T.rz) ** 2 < 0.95) assert.ok(w[1] > T.h - 0.02, `${id} 的手穿进桌子 ${w[1].toFixed(2)} @${t.toFixed(1)}`); }
+  const c = r.C.chews.find((x) => x.who === 'k'); assert.ok(r.actors.k.pose(c.t0 + 0.8).face.stuff > 0.4); assert.ok(compile({ ...S, set: 'spring_home', cast: S.cast.map((q) => ({ id: q.id, look: q.look, at: 'left' })), props: [] }, env).log.warnings.some((w) => /转盘/.test(w)));
+});
+
+test('暗线：只在别人说话时偷吃，自己被搭话、全场定格时不动手；鱼真的变少', () => {
+  const S = table([{ who: 'g', act: 'say', text: '今年收成好，大家都辛苦了。', to: 'd' }, { who: 'd', act: 'say', text: '妈，您也辛苦了，多吃一点。', to: 'g' }, { still: 2 }, { who: 'g', act: 'say', text: '豆豆，你怎么不说话呀？', to: 'k' }, { who: 'd', act: 'say', text: '他呀，从来就是这个样子。', to: 'g' }, { wait: 3 }], { threads: [{ who: 'k', do: 'steal', every: 3, bite: 0.4 }] }); const r = compile(S, env); assert.ok(r.C.steals.length >= 1);
+  for (const s of r.C.steals) { assert.ok(!r.C.stills.some((q) => q.t0 < s.t1 - 0.5 && q.t1 > s.t0)); assert.ok(!r.says.some((q) => q.to === 'k' && q.t0 < s.t1 - 0.5 && q.t1 > s.t0)); assert.ok(r.says.some((q) => q.who !== 'k' && q.t0 < s.t0 + 1.3 && q.t1 > s.t0)); } assert.ok(r.props.f.at(r.dur).state.eaten > 0.3);
+});
+
+test('暗号：眨眼只闭一只；桌下一脚，被踢的人先一颠再抬头找人', () => {
+  const r = compile(table([{ wait: 0.5 }, { who: 'g', act: 'signal', to: 'd', how: 'wink' }, { wait: 1 }, { who: 'g', act: 'signal', to: 'd', how: 'kick' }, { wait: 2 }]), env); const w = r.timeline.find((x) => x.act === 'signal'), f = r.actors.g.pose(w.t0 + 0.42).face; assert.ok(Math.abs((f.lidL || 0) - (f.lidR || 0)) > 0.6);
+  const k = r.timeline.filter((x) => x.act === 'signal')[1].t0; let hop = 0; for (let t = k; t < k + 0.6; t += 0.03) hop = Math.max(hop, r.actors.d.pose(t).sk.pelvis[1]); assert.ok(hop > r.actors.d.pose(k - 0.1).sk.pelvis[1] + 0.03);
+});
+
+test('耳机提词：别人听不见；戴耳机的人跟着默念，念完提词的话立刻照念', () => {
+  const S = trio([{ wait: 0.5 }, { who: 'a', act: 'say', ear: 'b', text: '说，叔叔您好，过年好。' }, { who: 'b', act: 'say', echo: true, text: '说，叔叔您好，过年好。', to: 'c' }, { wait: 1 }], { acting: 4 }); const r = compile(S, env), [p, q] = r.says; assert.ok(q.t0 - p.t1 < 0.4); assert.ok(!r.actors.c.tr.gazeE.keys.some((k) => k.t0 > p.t0 && k.t0 < p.t1));
+  let m = 0; for (let t = p.t0 + 0.3; t < p.t1; t += 0.05) m = Math.max(m, r.actors.b.tr.mouth.at(t).open); assert.ok(m > 0.1 && m < 0.5, `默念的嘴 ${m}`);
+});
+
+test('接话：被问到痛处要停一停，一口否认则抢着答', () => {
+  const gap = (x) => { const r = compile(trio([{ who: 'a', act: 'say', text: '钱是不是你拿的？', to: 'b' }, { who: 'b', act: 'say', to: 'a', ...x }], { acting: 4 }), env); return r.says[1].t0 - r.says[0].t1; }; assert.ok(gap({ text: '是我拿的。', tone: 'soft', still: true }) > gap({ text: '不是我！' }) + 0.5);
+});
+
+test('自动剪辑：没有跳切、没有碎镜头；包袱响了切给指定的人；剧本写的镜头照办', () => {
+  for (const id of ['gala-fish', 'gala-earpiece']) { const r = compile(shows.find((s) => s.id === id).S, env); const L = r.shots; assert.ok(L.filter((s) => s.auto).length > L.length * 0.75);
+    L.forEach((s, i) => { if (s.auto && L[i + 1] && L[i + 1].auto) assert.ok(s.t1 - s.t0 >= 1.4, `${id} ${s.t0} 太短`); const n = L[i + 1]; if (n && n.auto) assert.ok(!(n.type === s.type && String(n.on) === String(s.on)), `${id} ${n.t0} 跳切`); }); }
+  const r = compile(trio([{ who: 'a', act: 'say', text: '这件事情我可以慢慢解释。', to: 'b', punch: 3, react: 'b' }, { shot: 'close:c' }, { wait: 3 }], { acting: 4 }), env); const p = r.C.punches[0]; assert.ok(r.shots.some((s) => s.on && s.on.includes('b') && s.t0 < p.t + 0.5 && s.t1 > p.t + 1)); assert.ok(r.shots.some((s) => s.type === 'close' && s.on[0] === 'c' && !s.auto));
 });

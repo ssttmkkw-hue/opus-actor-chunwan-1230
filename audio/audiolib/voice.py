@@ -499,6 +499,14 @@ def robotize(x):
     return y * (np.sqrt(np.mean(x ** 2)) / (np.sqrt(np.mean(y ** 2)) + 1e-9))
 
 
+def telephone(x):
+    """耳机里的声音：只留 380–3300 Hz，轻微过载，比真人说话小一点。"""
+    y = dsp.lp(dsp.hp(x, 380.0, 2), 3300, 2)
+    r = np.sqrt(np.mean(y ** 2)) + 1e-9
+    y = np.tanh(y / (r * 3.2)) * r * 3.2
+    return y * (np.sqrt(np.mean(x ** 2)) / (np.sqrt(np.mean(y ** 2)) + 1e-9)) * 0.72
+
+
 def emphasise(x, t0, stress, db=3.5):
     """重音：剧本标了 stress 的那几个字加响一点，其余略收（TTS 自己不知道哪个词是包袱）。"""
     t = t0 + np.arange(len(x)) / SR
@@ -590,6 +598,8 @@ def build(ev, chars, models_dir, cache_dir, opts, warn):
             f_hp = 75.0 if char.get('gender') == 'male' else 110.0
             line_buf_t0 = res[0]['t0']
             for r in res:
+                if s.get('phone'):
+                    r['audio'] = telephone(r['audio'])
                 if s.get('robot'):
                     r['audio'] = robotize(r['audio'])
                 if s.get('stress'):

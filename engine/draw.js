@@ -213,6 +213,12 @@ function drawMouth(ctx, look, f) {
 
 // 脸上的可选细节：法令纹 / 雀斑 / 眼镜（都贴在球面上，跟着头转）
 function drawFaceExtras(ctx, look, face, cx, cy, R, hf, ff, facing) {
+  if ((face.stuff || 0) > 0.03) for (const sgn of [-1, 1]) { // 塞满东西的腮帮子：两边一大一小，嚼的时候换边
+    const k = face.stuff * (0.75 + 0.25 * sgn * (face.stuffSide || 0)), st = sticker(ctx, cx, cy, R, ff, sgn * 0.7, -0.52, 1.0, 0.4);
+    if (st.vis > 0.1) { ctx.globalAlpha = clamp(k * 3) * clamp(st.vis * 3); ctx.beginPath(); ctx.ellipse(0, 0, 0.12 + 0.12 * k, 0.1 + 0.12 * k, 0, 0, TAU); ctx.fillStyle = look.skin; ctx.fill(); ctx.fillStyle = rgba(look.blushCol, 0.42 * k); ctx.fill();
+      ctx.strokeStyle = rgba(look.lineCol, 0.5 * k); ctx.lineWidth = 0.022; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(0, 0, 0.12 + 0.12 * k, 0.1 + 0.12 * k, 0, sgn > 0 ? -0.9 : Math.PI - 0.7, sgn > 0 ? 1.6 : Math.PI + 1.8 - 0.0); ctx.stroke(); ctx.globalAlpha = 1; }
+    unsticker(ctx);
+  }
   if (look.smileLines && facing > 0.2) for (const sgn of [-1, 1]) {
     const st = sticker(ctx, cx, cy, R, ff, sgn * 0.3, -0.5, 1.0, 0.3);
     if (st.vis > 0.3) { ctx.strokeStyle = rgba(look.lineCol, look.smileLines === true ? 0.3 : look.smileLines); ctx.lineWidth = 0.018; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sgn * -0.035, -0.12); ctx.quadraticCurveTo(sgn * 0.045, -0.02, sgn * 0.03, 0.1); ctx.stroke(); }
@@ -358,7 +364,9 @@ export function drawHead(ctx, look, sk, P, face, opt = {}) {
   for (const sgn of [-1, 1]) if (look.ears && earVis(sgn) <= 0.25 && earOutX(sgn) > 0.6) ear(sgn);
   // 下巴：略突出球面的一小片肤色，让正面的脸有收尖、侧面有下颌
   if (look.chin && facing > 0.05) {
-    const C = look.chin; const st = sticker(ctx, cx, cy, R, hf, 0, C.lat, C.out ?? 1.0, 0.5);
+    // 头一侧转，球面上的"下巴"会甩到脸的外面，看上去像腮边托着一只拳头 —— 所以下巴只跟着头转一小部分，并往回收
+    const back = -0.8 * yawCam, cf = { f: rotAxis(hf.f, Y, back), u: rotAxis(hf.u, Y, back), r: rotAxis(hf.r, Y, back) };
+    const C = look.chin; const st = sticker(ctx, cx, cy, R, cf, 0, C.lat, (C.out ?? 1.0) * (1 - 0.1 * clamp(Math.abs(yawCam) / 0.9)), 0.5);
     ctx.globalAlpha = 1; ctx.beginPath(); ctx.ellipse(0, 0, C.rx, C.ry, 0, 0, TAU); ctx.fillStyle = look.skin; if (facing > 0.25) ctx.fill();
     unsticker(ctx);
   }
@@ -796,6 +804,7 @@ export function drawPuppet(ctx, body, look, sk, P, face, opt = {}) {
   }
 
   parts.sort((a, b) => a.z - b.z);
+  if (opt.part === 'arms') { for (const p of parts) if (p.name === 'armL' || p.name === 'armR') p.draw(); return; } // 围桌坐着：桌子画完以后，再把搁在桌面上的手臂补画一遍
   // 头/围巾相对躯干的顺序固定在后面（已通过 z 偏移实现）
   for (const p of parts) p.draw();
   // 举过头顶的道具（伞）画在最上层

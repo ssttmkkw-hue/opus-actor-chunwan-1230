@@ -78,6 +78,19 @@
 - 舞台提示 cues：`train`——背景轨道上一列火车自右向左进站，约 9 秒停稳，之后车门打开，暖光洒在站台上；`train_leave`——（列车停稳后）车门关闭，列车向左驶离，约 9 秒出画；`fireworks`——远处镇子上空放烟花（一朵接一朵，直到演出结束）
 - 门洞 portals（exit 的 to：走进去并淡出）：`train_door`——停稳的列车车门（上车）
 
+### `spring_table` 年夜饭的圆桌
+
+除夕夜，还是那间过年的客厅，中间摆着一张带转盘的大圆桌，五个座位朝观众围成半圈：从画左到画右 seat1（左侧，适合孩子）、seat2、seat3（正中主位）、seat4、seat5（右侧）。厨房在右（off_right），入户门在左（off_left）。上菜的人站在 serve_right / serve_left。转盘会转、鱼头会指着人：spin / pick / toast 只在这个布景里能用（格式文档 5.8 节）。窗外能放烟花（cue: fireworks）。
+
+- 活动范围：x -2.75..3.15，z -1.7..1（x 向右，z 朝观众；单位米）
+- 站位标记 marks：`center`[-0.9,0.3]、`left`[-1.6,0.1]、`right`[2.95,0.55]、`far_left`[-2.3,0.2]、`far_right`[3.05,0.5]、`off_left`[-4,-0.4]、`off_right`[5.7,0.4]、`front`[0.2,0.95]、`back`[1,-1.4]、`door`[-2.1,-0.4]、`window`[-0.78,-1.4]、`serve_right`[2.62,-0.5]、`serve_left`[-0.7,-0.5]、`behind_table`[1,-1.35]、`seat1`[-0.27,0.1]、`seat2`[0.36,-0.66]、`seat3`[1,-0.76]、`seat4`[1.64,-0.66]、`seat5`[2.27,0.1]
+- 可坐 seats：`seat1`（座位点：`seat1`）；`seat2`（座位点：`seat2`）；`seat3`（座位点：`seat3`）；`seat4`（座位点：`seat4`）；`seat5`（座位点：`seat5`）
+- 台面 surfaces（put_down 的 on / 道具初始 on）：`turntable`、`table`、`ground`
+- 可注视的景物 looks：`window`、`door`、`clock`、`lamp`、`ceiling`、`table`、`moon`、`far_left`、`far_right`、`fu`、`fireworks`
+- 舞台提示 cues：`door_light`——玄关灯亮：左侧门洞里亮起来，一片暖光洒进客厅地板（约 0.3 秒亮起并保持）；`door_dark`——玄关灯灭（约 0.4 秒；之后可再次 door_light）；`clock`——挂钟整点报时（默认九点，剧本 env.clockHour 可改）：分针跳到 12，响三声，钟身轻颤、两侧荡出声波纹（约 4.5 秒）；`fireworks`——窗外放烟花（一朵接一朵，直到演出结束）
+- 门洞 portals（exit 的 to：走进去并淡出）：`front_door`——入户门（出门去玄关）
+- 灯光：env.lightK 即室内灯亮度：0 = 关灯（冷蓝月光从窗来，演员是带冷色轮廓的剪影但脸可读），1 = 开灯（吊灯 + 落地灯的暖黄光）。剧本顶层 "light": 0 设初值；用 {"light": 0|1, "dur": 0.15} 开关灯。
+
 ## 角色造型 look
 
 - `xiaoman` 小满：二十岁上下的女孩：米色大衣、红围巾、短发
@@ -93,11 +106,11 @@
 
 ## 道具 type
 
-`envelope`信封、`ticket`车票、`redpack`红包、`dumplings`饺子、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`placard`接站牌、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
+`envelope`信封、`ticket`车票、`redpack`红包、`dumplings`饺子、`fish`红烧鱼、`letter`信纸、`photo`照片、`suitcase`行李箱、`umbrella`伞、`flower`花、`gift`礼物盒、`cup`杯子、`phone`手机、`book`书、`placard`接站牌、`key`钥匙、`cake`蛋糕、`bag`包、`lantern`灯笼、`casket`木盒（容器，可 open / 从里面 take_out）、`rolling_pin`擀面杖、`box`纸箱
 
 ## 动作 act
 
-`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`press`、`robot`、`tear`、`sweat`、`release`、`hug`
+`wait`、`look`、`avoid`、`feel`、`say`、`walk`、`enter`、`exit`、`step`、`turn`、`sit`、`stand`、`gesture`、`hide`、`pocket`、`take_out`、`show`、`offer`、`take`、`give`、`put_down`、`pick_up`、`inspect`、`open`、`close`、`hold_over`、`drop`、`touch`、`press`、`robot`、`tear`、`sweat`、`release`、`hug`、`spin`、`pick`、`toast`、`signal`
 
 ## 手势 gesture.name
 

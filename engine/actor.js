@@ -116,11 +116,13 @@ export class Actor {
       handL: T(HAND.hang), handR: T(HAND.hang), gripL: T(0.3), gripR: T(0.3),
       emo: T(zeroFill({})), fx: T(zeroFill({})), fxB: T(zeroFill({})), // fxB：说话带出的眉眼小动作（表演层 3），和大表情脉冲分开，互不打断
       mouth: T({ open: 0, mouthW: 0, pucker: 0 }), energy: T(1), robot: T(0), sweat: T(0), tear: T(0), on: T(start.on ?? 1),
+      jaw: T({ open: 0, mouthW: 0, pucker: 0 }), stuff: T(0), aim: T(null), // 表演层 4：咀嚼、鼓腮、筷子尖指着哪儿
       leanB: T(0), twistB: T(0), rollB: T(0), pitchB: T(0), sideB: T(0), // 附加轨（表演层 3）：叠加在剧本动作上，互不覆盖
     };
     this.acting = 1; this.persona = NOPERSONA; // 表演层版本与个性（director/persona.js），编译器在 acting ≥ 2 时设置
     this.seat = start.seat || null; // {h, depth}
     this.blinks = []; this.puffs = []; // 眨眼时刻；呼气/说话的哈气时刻 [{t,k}]
+    this.tools = []; this.morsels = [];  // 表演层 4：手里的筷子 / 酒杯 [{t, v}]；筷子上夹着的那一口 [{t, v: 颜色}]
     this.shapes = { L: [], R: [] };    // 手型的阶跃轨 [{t, v}]
     this._cacheOn = false; this._cache = new Map();
     this.gait = { stride: 0.62 * this.body.scale, lift: 0.07, bob: 0.018, sway: 0.012, armSwing: 0.13, leanK: 1, ...(def.gait || {}) };
@@ -148,7 +150,7 @@ export class Actor {
     const emo = { ...tr.emo.at(t) }; const fx = tr.fx.at(t); if (rb > 0) for (const k in emo) emo[k] *= 1 - 0.75 * rb;
     for (const k in fx) emo[k] = (emo[k] || 0) + fx[k];
     if (this.acting > 2) { const fb = tr.fxB.at(t); for (const k in fb) if (fb[k]) emo[k] = (emo[k] || 0) + fb[k]; }
-    { const m = tr.mouth.at(t); emo.open = (emo.open || 0) + m.open; emo.mouthW = (emo.mouthW || 0) + m.mouthW; emo.pucker = (emo.pucker || 0) + m.pucker; if (m.open > 0.05) emo.smile = (emo.smile || 0) * (1 - 0.35 * clamp(m.open * 2)); }
+    { const m = tr.mouth.at(t); emo.open = (emo.open || 0) + m.open; emo.mouthW = (emo.mouthW || 0) + m.mouthW; emo.pucker = (emo.pucker || 0) + m.pucker; if (this.acting > 3) { const j = tr.jaw.at(t), q = 1 - clamp(Math.abs(m.open) * 3); emo.open += j.open * q; emo.mouthW += j.mouthW * q; emo.pucker += j.pucker * q; } if (m.open > 0.05) emo.smile = (emo.smile || 0) * (1 - 0.35 * clamp(m.open * 2)); }
     const en = tr.energy.at(t) * (1 - rb), PS = this.persona, S0 = PS.stance, sw0 = PS.sway;
     P.hipDy = tr.hipDy.at(t) + tr.crouchDy.at(t); /* crouchDy：蹲/躲的深度单独一条轨，其它动作的 hipDy 小脉冲叠加在它上面 */ P.hipFwd = tr.hipFwd.at(t); P.hipSide = tr.hipSide.at(t);
     P.lean = tr.lean.at(tq) + (emo.lean || 0); P.bend = tr.bend.at(tq) + (emo.bend || 0);
@@ -246,11 +248,22 @@ export class Actor {
     P.handR = [hR[0] + sw * hangK(hR) + 0.1 * run * hangK(hR), hR[1] + (Math.abs(sw) * 0.15 + 0.16 * run) * hangK(hR), hR[2]]; P.poleR = hR.slice(3);
     // 坐着且垂手 → 手自然放在腿上
     if (sitK > 0.01) { const lap = HAND.lap.loc; for (const s of ['L', 'R']) { const h = P['hand' + s]; const k = hangK(s === 'L' ? hL : hR) * smooth(sitK); P['hand' + s] = [lerp(h[0], lap[0], k), lerp(h[1], lap[1], k), lerp(h[2], lap[2], k)]; } }
+    if (sitK > 0.01 && this.seat && this.seat.table) this._onTable(P, sk, sitK, { L: hangK(hL), R: hangK(hR) });
     sk = solve(b, P);
     const r = { P, sk };
     if (this._cacheOn) { if (this._cache.size > 64) this._cache.clear(); this._cache.set(t, r); }
     return r;
   }
+  // 围桌坐着：没事做的手搁在桌沿上（不是腿上）；往前伸的手从桌面上方过，不穿桌子
+  _onTable(P, sk, sitK, hk) {
+    const T = this.seat.table, b = this.body, f = [Math.sin(P.face), Math.cos(P.face)];
+    for (const s of ['L', 'R']) { const h = P['hand' + s], sg = s === 'R' ? 1 : -1; const k = hk[s] * smooth(sitK);
+      if (k > 0.001) { const e = T.edge(P.x, P.z, f), w = [e[0] - f[1] * sg * T.half * b.scale, T.h + 0.035, e[1] + f[0] * sg * T.half * b.scale]; const l = worldToHandLocal(b, sk, s, w); P['hand' + s] = [lerp(h[0], l[0], k), lerp(h[1], l[1], k), lerp(h[2], l[2], k)]; const q = P['pole' + s], e2 = [-0.5, -0.5, 0.9]; P['pole' + s] = q.map((v, i) => lerp(v, e2[i], k)); }
+      const g = P['hand' + s], sh = s === 'R' ? sk.shR : sk.shL, floor = (T.h + 0.035 - sh[1]) / b.scale; const over = smooth(clamp((g[0] - 0.08) / 0.1)) * smooth(sitK); if (g[1] < floor && over > 0) P['hand' + s] = [g[0], lerp(g[1], floor, over), g[2]]; }
+  }
+  toolAt(t) { let v = null; for (const k of this.tools) if (k.t <= t) v = k.v; return v; }
+  morselAt(t) { let v = null; for (const k of this.morsels) if (k.t <= t) v = k.v; return v; }
+  chew(t0, dur, k = 1) { let x = t0, i = 0; while (x < t0 + dur - 0.2) { this.tr.jaw.to(x, x + 0.13, { open: 0.1 * k, mouthW: -0.25, pucker: 0.25 }, 'inOut'); this.tr.jaw.to(x + 0.14, x + 0.3, { open: -0.05, mouthW: i % 2 ? 0.12 : -0.1, pucker: 0 }, 'inOut'); x += 0.34; i++; } this.tr.jaw.to(x, x + 0.15, { open: 0, mouthW: 0, pucker: 0 }); this.tr.stuff.to(t0, t0 + 0.15, 0.75 * k, 'out'); this.tr.stuff.to(t0 + dur * 0.6, t0 + dur, 0, 'inOut'); return t0 + dur; }
   // 手的世界坐标。别人的手可以以它为目标（接东西、牵手），所以可能互相引用：嵌套太深就退回"胸前"这个近似点，不让求值打转
   handPos(side, t) {
     if ((this._hpDepth || 0) >= 3) { const c = this.approxChest(t); return [c[0], c[1] - 0.05, c[2] + 0.12]; }
@@ -319,7 +332,7 @@ export class Actor {
     for (const k of [n - 1, n]) { const tb = (k - this.seed + 0.25 + 0.6 * hash(k * 7.7 + this.seed)) * period; bl = Math.max(bl, blinkPulse(t - tb)); }
     for (const tb of this.blinks) bl = Math.max(bl, blinkPulse(t - tb));
     bl *= 1 - rb; face.lid = clamp(face.lid + bl * (1 - face.lid)); face.sweat += tr.sweat.at(t); face.tear += tr.tear.at(t);
-    face.lookDown = clamp(gy);
+    face.lookDown = clamp(gy); if (this.acting > 3) { face.stuff = tr.stuff.at(t); face.stuffSide = Math.sin(t * 4.6); }
     // 向下看时上眼睑自然下垂
     face.lid = clamp(face.lid + Math.max(0, gy) * 0.22);
     return { P, sk, face, emo, on: tr.on.at(t), shapeL: this.shapeAt('L', t), shapeR: this.shapeAt('R', t), gripL: tr.gripL.at(t), gripR: tr.gripR.at(t) };

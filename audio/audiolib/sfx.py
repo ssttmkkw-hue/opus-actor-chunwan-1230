@@ -13,6 +13,7 @@ GAINS = {
     'laugh': -20, 'clap': -15, 'sip': -24, 'thud': -13, 'tap': -20, 'lift': -19, 'whoosh': -21,
     'creak': -22, 'stomp': -13, 'click': -24, 'door': -17, 'thunder': -11, 'sneeze': -16,
     'audience': -19, 'applause': -18, 'knock': -15, 'beep': -25, 'growl': -17, 'firework': -20, 'cough': -20,
+    'spin': -23, 'clink': -21, 'chop': -27, 'static': -22,
 }
 
 
@@ -467,7 +468,59 @@ def firework(rng, ev):
     return dsp.fade(_norm(dsp.lp(out, 3000, 1)), 0.02, 0.8)
 
 
-SIMPLE = {'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
+def spin(rng, ev):
+    """转盘：木头轴承的低滚动声，先快后慢，盘子轻轻磕碰。"""
+    d = float(ev.get('dur') or 1.0)
+    n = _n(d + 0.15)
+    u = np.linspace(0, 1, n)
+    x = dsp.sweep_bp(dsp.noise(n, rng, 'pink'), np.interp(u, [0, 0.15, 1], [260, 620, 180]), width_oct=1.0, bands=6)
+    x = _norm(x) * np.interp(u, [0, 0.08, 0.6, 1], [0, 1, 0.5, 0])
+    t = 0.08
+    while t < d * 0.85:
+        m = _n(0.08)
+        tt = _t(m)
+        k = np.sin(2 * math.pi * rng.uniform(2300, 3100) * tt) * np.exp(-tt / 0.012) * 0.16
+        i = _n(t)
+        if i + m < n:
+            x[i:i + m] += k
+        t += rng.uniform(0.09, 0.2) * (1 + 2 * t / d)
+    return dsp.fade(_norm(x), 0.01, 0.1)
+
+
+def clink(rng, ev):
+    """碰杯。"""
+    n = _n(0.7)
+    t = _t(n)
+    f = rng.uniform(2050, 2450)
+    x = sum(a * np.sin(2 * math.pi * f * r * t) * np.exp(-t / tau) for r, a, tau in ((1, 1, 0.16), (2.71, 0.5, 0.09), (5.2, 0.25, 0.04)))
+    return dsp.fade(_norm(x), 0.0008, 0.1)
+
+
+def chop(rng, ev):
+    """筷子碰到盘子：一短一轻两下。"""
+    n = _n(0.2)
+    out = np.zeros(n)
+    for t0, a in ((0.0, 1.0), (0.07, 0.45)):
+        m = _n(0.1)
+        tt = _t(m)
+        k = dsp.reson(dsp.noise(m, rng) * np.exp(-tt / 0.0012), rng.uniform(1700, 2100), 9) + 0.5 * dsp.reson(dsp.noise(m, rng) * np.exp(-tt / 0.001), 3600, 12)
+        i = _n(t0)
+        out[i:i + m] += _norm(k) * a
+    return dsp.fade(_norm(out), 0.0005, 0.03)
+
+
+def static(rng, ev):
+    """串线的电流声：断断续续的高频噪声 + 一段滑动的啸叫。"""
+    d = float(ev.get('dur') or 0.9)
+    n = _n(d)
+    gate = dsp.lp((np.repeat(rng.random(int(d * 28) + 2), _n(1 / 28.0) + 1)[:n] > 0.42).astype(float), 300, 1)
+    x = _norm(dsp.bp(dsp.noise(n, rng), 1200, 6500, 2)) * gate
+    f = np.interp(np.linspace(0, 1, n), [0, 0.4, 0.7, 1], [700, 1900, 1200, 2600])
+    x += 0.22 * np.sin(2 * math.pi * np.cumsum(f) / SR) * gate
+    return dsp.fade(_norm(x), 0.005, 0.05)
+
+
+SIMPLE = {'spin': spin, 'clink': clink, 'chop': chop, 'static': static, 'audience': audience, 'applause': applause, 'knock': knock, 'beep': beep, 'growl': growl, 'firework': firework, 'click': click, 'door': door, 'thunder': thunder, 'cloth': cloth, 'paper': paper, 'rub': rub, 'clap': clap, 'thud': thud, 'tap': tap, 'lift': lift,
           'whoosh': whoosh, 'creak': creak}
 VOCAL = {'cough': cough, 'breath': breath, 'sigh': sigh, 'sip': sip, 'laugh': laugh, 'sneeze': sneeze}
 
